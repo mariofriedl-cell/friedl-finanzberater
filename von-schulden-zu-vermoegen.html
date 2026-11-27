@@ -37,6 +37,9 @@
 .audit-preview{display:none}.form-next{margin:4px 0 14px;font-weight:650;color:var(--deep);font-size:.95rem}
 .plan-for-you ol{margin:0 0 1.2rem;padding:0;list-style:none;counter-reset:s}.plan-for-you ol li{counter-increment:s;position:relative;padding:16px 18px 16px 62px;margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:10px}.plan-for-you ol li:before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--cream);display:grid;place-items:center;font-weight:800;font-size:.9rem}
 @media(max-width:520px){.plan-for-you ol li{padding:14px 14px 14px 54px}.plan-for-you ol li:before{left:14px;top:14px}.chart .point-label{font-size:14px}.chart .event-label{font-size:14px}}
+
+.about-grid{grid-template-columns:1fr 1.65fr;grid-template-areas:"photo head" "photo intro" "photo rest";grid-template-rows:auto auto 1fr;column-gap:50px;row-gap:0;align-items:start}.about-head{grid-area:head}.about-intro{grid-area:intro}.about-rest{grid-area:rest}.about-rest>:last-child{margin-bottom:0}.photo-portrait{grid-area:photo;align-self:start}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr;grid-template-areas:"head" "intro" "photo" "rest";grid-template-rows:auto;row-gap:0}.photo-portrait{width:240px;max-width:100%;margin:8px auto 28px;position:static}.photo-portrait .pimg{max-height:none}.photo-portrait figcaption{padding:12px 14px;text-align:center}.photo-portrait figcaption strong{font-size:1.1rem}}
 </style>
 </head>
 <body>
@@ -105,10 +108,10 @@
 </section>
 <section class="section" id="mario">
   <div class="wrap about-grid">
+    <h2 class="about-head">Warum das für dich wichtig ist</h2>
+    <p class="about-intro">Bei mir hat’s mit einem kleinen Kredit angefangen. Dann ist beim Auto etwas kaputtgegangen, und ich hatte für die Reparatur zu wenig Geld auf der Seite. Also hab ich den Kredit aufgestockt. Und beim nächsten Mal wieder.</p>
     <figure class="photo photo-portrait"><div class="pimg"><img src="/mario-profil-umschuldung.jpg" width="900" height="913" loading="lazy" alt="Mario Friedl, Finanzberater in Graz."></div><figcaption><strong>Mario Friedl</strong><span>Finanzberater in Graz</span></figcaption></figure>
-    <div class="page-copy">
-      <h2>Warum das für dich wichtig ist</h2>
-      <p>Bei mir hat’s mit einem kleinen Kredit angefangen. Dann ist beim Auto etwas kaputtgegangen, und ich hatte für die Reparatur zu wenig Geld auf der Seite. Also hab ich den Kredit aufgestockt. Und beim nächsten Mal wieder.</p>
+    <div class="about-rest">
       <p>Ich bin arbeiten gegangen, hab meine Raten gezahlt und nebenbei sogar gespart. Trotzdem hatte ich das Gefühl, dass ich finanziell kaum weiterkomm. Erst in einem Beratungsgespräch hab ich mir beides nebeneinander angeschaut. Damals hab ich rund <strong>9 bis 10 Prozent Kreditzinsen</strong> gezahlt. Beim Sparen hab ich <strong>circa 1 Prozent</strong> bekommen. Der Unterschied hat mich zum Nachdenken gebracht.</p>
       <p>Die drei Fragen, die ich mir damals gestellt hab, kannst du dir auch heute stellen:</p>
       <ul class="questions">
@@ -136,9 +139,8 @@
   <div class="wrap contact-grid">
 <form class="form" id="contactForm" tabindex="-1" aria-labelledby="form-title" action="https://formspree.io/f/mykwlnok" method="POST" novalidate><h2 id="form-title">Dein kostenloses Erstgespräch</h2><p>Wir schauen, wo du mit deinem Kredit gerade stehst und welche Fragen du klären möchtest. Das Gespräch ist unverbindlich. Über mögliche Kosten weiterer Leistungen sprechen wir vorab.</p><div class="field"><label for="name">Dein Name</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div><div class="field"><label for="email">Deine E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="250"></div><div class="field"><label for="phone">Telefon <span class="optional">(optional)</span></label><input id="phone" name="telefon" type="tel" autocomplete="tel" maxlength="60"></div><div class="field"><label for="topic">Was möchtest du klären? <span class="optional">(optional)</span></label><select name="anliegen" id="topic"><option value="">Bitte auswählen</option><option value="A">Geplante Finanzierung</option><option value="B">Bestehende Kredite</option><option value="C">Rücklagen und Vermögensaufbau</option><option value="other">Anderes Anliegen</option></select></div><div class="field"><label for="message">Deine Nachricht <span class="optional">(optional)</span></label><textarea name="nachricht" id="message" maxlength="1200" placeholder="Worum geht es dir? Bitte keine sensiblen Finanzdaten."></textarea></div><input type="hidden" name="_subject" value="Neue Anfrage: Von Schulden zu Vermögen – finanzberater-friedl.info"><input type="hidden" name="quelle" value="von-schulden-zu-vermoegen"><div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div><p class="hint" id="form-privacy">Mit dem Absenden schickst du deine Angaben an mich, damit ich mich bei dir melden kann. Zur Übermittlung nutze ich Formspree. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a> und im <a href="/impressum.html">Impressum</a>.</p><p class="form-next">Ich melde mich bei dir, damit wir einen Termin fürs Erstgespräch ausmachen.</p><button class="btn primary" id="submit" type="submit" disabled>Anfrage absenden</button><div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div></form>
     <div class="contact-info">
-      <h2>Möchtest du deine Situation besprechen?</h2>
-      <p>Vielleicht liegt schon ein Angebot fürs Auto am Tisch. Oder du zahlst seit ein paar Jahren einen Kredit und möchtest wissen, welche Möglichkeiten du heute hast.</p>
-      <p>Schreib mir kurz, worum’s bei dir geht und welche Frage du gerade klären möchtest. Für die erste Nachricht reichen ein paar Sätze.</p>
+      <h2>Lieber direkt Kontakt aufnehmen?</h2>
+      <p>Du erreichst mich telefonisch oder per E-Mail.</p>
       
       <p class="direct-contact"><strong>Mario Friedl · Graz</strong><br><span class="address">Herrgottwiesgasse 119/1, 8020 Graz</span><br><a href="tel:+436605256328">+43 660 5256328</a><br><a href="mailto:mario.friedl@equality-co.at">mario.friedl@equality-co.at</a><span class="reg">GISA 35679738 · EQUALITY EH GmbH</span></p>
     </div>
