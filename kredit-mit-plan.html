@@ -7,8 +7,10 @@
 <meta name="description" content="Kredit mit Plan: So planst du eine Anschaffung oder prüfst einen bestehenden Kredit, ohne später in Geldnot zu geraten oder aufstocken zu müssen. Mario Friedl, Finanzberater in Graz.">
 <meta name="theme-color" content="#173B35">
 <link rel="canonical" href="https://finanzberater-friedl.info/kredit-mit-plan">
-<!-- Einwilligung: muss vor allen anderen Skripten stehen (gemeinsame Steuerung für alle Seiten) -->
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<!-- Content Security Policy: erlaubt nur den Formularversand an Formspree und (erst nach Einwilligung geladen) die Google-Analytics-Übertragung. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action https://formspree.io; object-src 'none'; base-uri 'self'">
+<!-- Einwilligung: zentrale consent.js, muss vor allen anderen Skripten stehen (gemeinsame Steuerung für alle Seiten) -->
+<script src="/consent.js" defer></script>
 <script>document.documentElement.className+=" js"</script>
 <title>Kredit planen oder prüfen in Graz | Mario Friedl</title>
 <!-- Schriften (eingebettet): Fraunces, Bricolage Grotesque. Beide unter SIL Open Font License 1.1, freie Nutzung auch kommerziell. Details: Schriftlizenzen.txt -->
@@ -68,6 +70,7 @@ strong{font-weight:700}
 .n-to{white-space:nowrap;color:var(--gold);opacity:.7;text-decoration:line-through;text-decoration-thickness:.06em;text-decoration-color:var(--gold)}
 .hero .hero-lead{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.2vw,1.55rem);line-height:1.35;color:var(--sand);margin-bottom:1rem}
 .hero .hero-lead strong{color:var(--cream);font-weight:600}
+.hero .credit-warning{border:2px solid var(--gold);background:rgba(255,255,255,.07);padding:10px 16px;margin:0 0 1.1rem;color:var(--cream);font-size:clamp(1.05rem,1.8vw,1.25rem);line-height:1.35}
 .hero p{max-width:620px;color:#e9e8df}
 .hero-action{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin:26px 0 0}
 .hero-link{color:var(--sand);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;text-decoration-thickness:2px;padding:12px 4px;line-height:1.35}
@@ -252,6 +255,7 @@ details p{margin:.8rem 0 0}
 .field{margin-bottom:15px}
 label{display:block;font-size:.92rem;font-weight:700;margin-bottom:5px}
 .optional{font-weight:400;font-size:.85rem}
+.req{color:var(--red);font-weight:700}
 input,select,textarea{width:100%;font:inherit;font-size:16px;border:1px solid #8a9288;background:#fff;color:var(--ink);border-radius:2px;padding:11px 12px;min-height:46px}
 textarea{min-height:96px;resize:vertical}
 .form .btn{width:100%}
@@ -300,6 +304,7 @@ textarea{min-height:96px;resize:vertical}
 .hero-photo figcaption{padding:10px 24px 0;flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}
 .hero h1{order:1;margin:14px 0 4px}
 .hero .hero-lead{order:2;margin:0}
+.hero .credit-warning{order:2;margin:10px 0 0}
 .hero-action{order:3;margin:6px 0 0}
 .hero-note{order:4;margin:2px 0 0!important}
 .hero .hero-text{order:5;margin:8px 0 0}
@@ -355,7 +360,6 @@ body{padding-bottom:76px}
 </style>
 </head>
 <body>
-<div style="padding:.5rem;text-align:center;background:#D9C8AF;color:#173B35">Vorschau · Formularversand deaktiviert</div>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="header"><div class="wrap nav"><a class="brand" href="#main"><img class="logo-mark" src="https://finanzberater-friedl.info/logo-mf-monogramm.png" width="56" height="43" alt="" aria-hidden="true"><span>Mario Friedl<small>Kredit mit Plan</small></span></a><nav class="navlinks" aria-label="Hauptnavigation"><a href="#mario">Über mich</a><a href="#vergleich">Der Unterschied</a><a href="#konzept">Das Konzept</a><a href="#kundenstimmen">Kundenstimmen</a><a class="btn primary smallbtn" href="#contactForm" data-cta="nav">Erstgespräch</a></nav></div></header>
@@ -364,18 +368,19 @@ body{padding-bottom:76px}
   <div class="wrap hero-grid2"><div class="hero-copy">
     <h1>Kredit mit Plan: damit aus <span class="n-from">10.000&nbsp;€</span> Kredit nicht <span class="n-to">15.000&nbsp;€</span> Schulden werden.</h1>
     <p class="hero-lead">Du willst einen Kredit aufnehmen? <strong>Dann ist diese Seite für dich.</strong></p>
+    <p class="credit-warning" role="note"><strong>Achtung! Kreditaufnahme kostet Geld.</strong></p>
     <p class="hero-text">Du brauchst Geld für etwas Wichtiges: eine Reparatur, ein Auto, neue Möbel oder einen Wunsch. <strong>Ein Kredit kostet Geld.</strong> Plane deshalb vorher, wie du wieder herauskommst. Denn eine unerwartete Reparatur kann das Budget schnell eng machen: Entweder wird die Rate zur Belastung, oder der Kredit muss aufgestockt werden.</p>
     <div class="hero-action"><a class="btn light" href="#contactForm" data-cta="hero-erstgespraech">Erstgespräch vereinbaren</a><a class="hero-link" href="#bestehender-kredit" data-cta="hero-bestehend">Du zahlst schon einen Kredit?</a></div>
     
   </div>
-  <figure class="hero-photo"><div class="pimg"><img src="https://finanzberater-friedl.info/mario-vortrag-buehne.jpg" width="1100" height="1375" alt="Mario Friedl bei einem Vortrag" fetchpriority="high"></div><figcaption><strong>Mario Friedl</strong><span>Unabhängiger Finanzberater in Graz</span></figcaption></figure>
+  <figure class="hero-photo"><div class="pimg"><img src="https://finanzberater-friedl.info/mario-vortrag-buehne.jpg" width="1100" height="1375" alt="Mario Friedl bei einem Vortrag" fetchpriority="high"></div><figcaption><strong>Mario Friedl</strong><span>Finanzberater in Graz</span></figcaption></figure>
   </div>
 </section>
 <section class="section" id="mario">
   <div class="wrap about-grid">
     <h2 class="about-head">Warum ich das so genau weiß</h2>
     <p class="about-intro">Bei mir hat es mit einem kleinen Kredit angefangen. Dann ging beim Auto etwas kaputt, und für die Reparatur fehlte mir das Geld. Also habe ich den Kredit aufgestockt. Und beim nächsten Mal wieder.</p>
-    <figure class="photo photo-portrait"><div class="pimg"><img src="https://finanzberater-friedl.info/mario-profil-schreibtisch.jpg" width="900" height="847" alt="Mario Friedl am Schreibtisch, Finanzberater in Graz" loading="lazy"></div><figcaption><strong>Mario Friedl</strong><span>Unabhängiger Finanzberater in Graz</span></figcaption></figure>
+    <figure class="photo photo-portrait"><div class="pimg"><img src="https://finanzberater-friedl.info/mario-profil-schreibtisch.jpg" width="900" height="847" alt="Mario Friedl am Schreibtisch, Finanzberater in Graz" loading="lazy"></div><figcaption><strong>Mario Friedl</strong><span>Finanzberater in Graz</span></figcaption></figure>
     <div class="about-rest">
       <p>Mit Anfang 20 hatte ich 30.000&nbsp;€ Schulden. Ich habe brav meine Raten gezahlt und nebenbei gespart. Trotzdem kam ich kaum weiter: Mein Erspartes hat viel weniger gebracht, als mich der Kredit gekostet hat.</p>
     </div>
@@ -526,8 +531,8 @@ body{padding-bottom:76px}
       </ul>
     </div>
     <div class="indep">
-      <h3>Unabhängig, damit du nicht von Bank zu Bank musst</h3>
-      <p>Ich bin unabhängiger Finanzberater und an keine Bank gebunden. Ich hole mehrere Angebote ein und schaue sie mir für dich an. Du musst nicht selbst vergleichen.</p>
+      <h3>Nicht an eine Bank gebunden, damit du nicht von Bank zu Bank musst</h3>
+      <p>Als Kreditvermittler bin ich nicht an eine einzelne Bank gebunden. Ich hole mehrere Angebote ein und schaue sie mir für dich an. Du musst nicht selbst vergleichen.</p>
     </div>
     <!-- GO-LIVE: Risikohinweis zum Sparplan bewusst kurz. Details zu Entwicklung und Kosten im Erstgespräch; Wortlaut mit dem Haftungsdach abstimmen. -->
     <p class="fine sparplan-hint">Ein Sparplan kann im Wert schwanken. Wie sich das entwickeln kann und was er kostet, erkläre ich dir im Erstgespräch.</p>
@@ -549,7 +554,7 @@ body{padding-bottom:76px}
 </section>
 <section class="section softcta"><div class="wrap"><div class="cpath"><div><h3>Bereit für den ersten Schritt?</h3><p>Das Erstgespräch ist kostenlos und unverbindlich.</p></div><a class="btn primary" href="#contactForm" data-cta="nach-beweis">Erstgespräch vereinbaren</a></div></div></section>
 <section class="section existing" id="bestehender-kredit">
-  <div class="wrap"><div class="cpath"><div><h3>Du zahlst schon einen Kredit?</h3><p>Dann schauen wir uns an, was er dich insgesamt kostet und ob sich ein Wechsel lohnt.</p><p>Vielleicht lässt sich die monatliche Rate senken, und du hast jeden Monat wieder etwas mehr Luft. Oder du baust nebenbei eine Reserve auf, damit du bei Unerwartetem nicht aufstocken musst. Was bei dir möglich ist, hängt von deinem Vertrag ab.</p></div><a class="btn outline" href="#contactForm" data-topic="B" data-cta="bestehend">Bestehenden Kredit prüfen lassen</a></div></div>
+  <div class="wrap"><div class="cpath"><div><h3>Du zahlst schon einen Kredit?</h3><p>Dann schauen wir uns an, was er dich insgesamt kostet und ob sich ein Wechsel lohnt.</p><p>Vielleicht lässt sich die monatliche Rate senken, und du hast jeden Monat wieder etwas mehr Luft. Oder du baust nebenbei eine Reserve auf, damit du bei Unerwartetem nicht aufstocken musst. Was bei dir möglich ist, hängt von deinem Vertrag ab.</p></div><a class="btn outline" href="#contactForm" data-topic="Bestehenden Kredit überprüfen" data-cta="bestehend">Bestehenden Kredit prüfen lassen</a></div></div>
 </section>
 <!-- GO-LIVE: Antworten zu Provision, Reaktionszeit, Sparplan-Kosten und freiwilligem Sparplan vor Veröffentlichung bestätigen. -->
 <section class="section faq" id="fragen" aria-labelledby="faq-titel">
@@ -560,18 +565,19 @@ body{padding-bottom:76px}
       <details><summary>Und wenn der Kurs fällt, wenn ich das Geld brauche?</summary><p>Dann kann dein Sparplan weniger wert sein, als du eingezahlt hast. Darum muss die Rate auch ohne ihn bezahlbar bleiben.</p></details>
       <details><summary>Was, wenn die Bank Nein sagt?</summary><p>Dann klären wir zuerst, woran es lag, bevor irgendwo neu angefragt wird.</p></details>
       <details><summary>Ich zahle schon einen Kredit. Kannst du mir helfen?</summary><p>Ja. Wir schauen, was er dich insgesamt kostet und ob sich ein Wechsel lohnt. Das hängt von deinem Vertrag ab.</p></details>
+      <details><summary>Was kostet mich die Beratung?</summary><p>Das Erstgespräch ist kostenlos und unverbindlich. Eine Provision gibt es für mich erst nach Abschluss eines Kredits, und sie ist im Kredit enthalten.</p></details>
       <details><summary>Wie erreiche ich dich?</summary><p>Direkt, telefonisch oder per E-Mail. Nach deiner Anfrage melde ich mich innerhalb von 24 Stunden.</p></details>
     </div>
   </div>
 </section>
 <section class="section contact" id="kontakt">
   <div class="wrap contact-grid">
-<form class="form" id="contactForm" tabindex="-1" aria-labelledby="form-title" method="POST" novalidate><h2 id="form-title">Dein kostenloses Erstgespräch</h2><p>Im Erstgespräch schauen wir, wo du gerade stehst und was du als Nächstes klären möchtest.</p><div class="field"><label for="name">Dein Name</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div><div class="field"><label for="email">Deine E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="250"></div><div class="field"><label for="phone">Telefon <span class="optional">(optional)</span></label><input id="phone" name="telefon" type="tel" autocomplete="tel" maxlength="60"></div><div class="field"><label for="topic">Was möchtest du klären? <span class="optional">(optional)</span></label><select name="anliegen" id="topic"><option value="">Bitte auswählen</option><option value="A">Geplante Finanzierung</option><option value="B">Bestehende Kredite</option><option value="C">Reserve und Vermögensaufbau</option><option value="other">Anderes Anliegen</option></select></div><div class="field"><label for="message">Deine Nachricht <span class="optional">(optional)</span></label><textarea name="nachricht" id="message" maxlength="1200" aria-describedby="message-privacy-hint" placeholder="Worum geht es dir?"></textarea><p class="hint" id="message-privacy-hint">Bitte gib hier keine Kontonummern oder vertraulichen Vertragsdaten an.</p></div><input type="hidden" name="_subject" value="Neue Anfrage: Kredit mit Plan – finanzberater-friedl.info"><input type="hidden" name="quelle" value="kredit-mit-plan"><div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div><p class="hint" id="form-privacy">Mit dem Absenden schickst du deine Angaben an mich, damit ich mich bei dir melden kann. Zur Übermittlung nutze ich Formspree. Mehr dazu in der <a href="https://finanzberater-friedl.info/datenschutz.html">Datenschutzerklärung</a> und im <a href="https://finanzberater-friedl.info/impressum.html">Impressum</a>.</p><p class="form-next">Ich melde mich innerhalb von 24 Stunden bei dir, damit wir einen Termin fürs Erstgespräch ausmachen.</p><button class="btn primary" id="submit" type="submit" disabled>Erstgespräch anfragen</button><div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div></form>
+<form class="form" id="contactForm" tabindex="-1" aria-labelledby="form-title" action="https://formspree.io/f/mykwlnok" method="POST" novalidate><h2 id="form-title">Dein kostenloses Erstgespräch</h2><p>Im Erstgespräch schauen wir, wo du gerade stehst und was du als Nächstes klären möchtest.</p><p class="hint">Mit <span class="req" aria-hidden="true">*</span> gekennzeichnete Felder sind Pflichtfelder.</p><div class="field"><label for="name">Dein Name <span class="req" aria-hidden="true">*</span><span class="sr-only"> (Pflichtfeld)</span></label><input id="name" name="name" autocomplete="name" required aria-required="true" maxlength="120"></div><div class="field"><label for="email">Deine E-Mail <span class="req" aria-hidden="true">*</span><span class="sr-only"> (Pflichtfeld)</span></label><input id="email" name="email" type="email" autocomplete="email" required aria-required="true" maxlength="250" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.at"></div><div class="field"><label for="phone">Telefon <span class="optional">(optional)</span></label><input id="phone" name="telefon" type="tel" autocomplete="tel" maxlength="60"></div><div class="field"><label for="topic">Was möchtest du klären? <span class="optional">(optional)</span></label><select name="anliegen" id="topic"><option value="">Bitte auswählen</option><option value="Geplante Finanzierung">Geplante Finanzierung</option><option value="Bestehenden Kredit überprüfen">Bestehenden Kredit überprüfen</option><option value="Reserve und Vermögensaufbau">Reserve und Vermögensaufbau</option><option value="Anderes Anliegen">Anderes Anliegen</option></select></div><div class="field"><label for="message">Deine Nachricht <span class="optional">(optional)</span></label><textarea name="nachricht" id="message" maxlength="1200" aria-describedby="message-privacy-hint" placeholder="Worum geht es dir?"></textarea><p class="hint" id="message-privacy-hint">Bitte gib hier keine Kontonummern, vertraulichen Vertragsdaten oder sonstigen sensiblen personenbezogenen Finanzdaten an.</p></div><input type="hidden" name="_subject" value="Neue Anfrage: Kredit mit Plan – finanzberater-friedl.info"><input type="hidden" name="quelle" value="kredit-mit-plan"><div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div><p class="hint" id="form-privacy">Ich verwende deine Angaben zur Bearbeitung deiner Anfrage und zur Kontaktaufnahme. Zur technischen Übermittlung nutze ich Formspree (USA). Weitere Informationen zur Datenverarbeitung findest du in meiner <a href="https://finanzberater-friedl.info/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p><p class="form-next">Ich melde mich innerhalb von 24 Stunden bei dir, damit wir einen Termin fürs Erstgespräch ausmachen.</p><button class="btn primary" id="submit" type="submit">Erstgespräch anfragen</button><div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div></form>
     <div class="contact-info">
       <h2>Lieber direkt Kontakt aufnehmen?</h2>
       <p>Ruf einfach an oder schreib mir eine E-Mail.</p>
       
-      <p class="direct-contact"><strong>Mario Friedl · Graz</strong><br><span class="address">Herrgottwiesgasse 119/1, 8020 Graz</span><br><a href="tel:+436605256328">+43 660 5256328</a><br><a href="mailto:mario.friedl@equality-co.at">mario.friedl@equality-co.at</a><span class="reg">GISA 35679738 · EQUALITY EH GmbH</span></p>
+      <p class="direct-contact"><strong>Mario Friedl · Graz</strong><br><span class="address">Herrgottwiesgasse 119/1, 8020 Graz</span><br><a href="tel:+436605256328" data-cta="telefon">+43 660 5256328</a><br><a href="mailto:mario.friedl@equality-co.at" data-cta="email">mario.friedl@equality-co.at</a><span class="reg">GISA 35679738 · EQUALITY EH GmbH</span></p>
     </div>
 </div></section>
 </main>
@@ -585,16 +591,15 @@ body{padding-bottom:76px}
 <a class="sticky-cta" id="stickyCta" href="#contactForm" data-cta="sticky" tabindex="-1" aria-hidden="true">Erstgespräch vereinbaren</a>
 <footer class="foot"><div class="wrap"><img class="foot-logo" src="https://finanzberater-friedl.info/logo-mario-friedl.png" width="104" height="104" alt="Logo Mario Friedl" loading="lazy"><span class="foot-copy">Mario Friedl · Kredit mit Plan</span><nav aria-label="Fußbereich"><a href="https://finanzberater-friedl.info/">Hauptseite</a><a href="https://finanzberater-friedl.info/impressum.html">Impressum</a><a href="https://finanzberater-friedl.info/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen ändern</a></nav></div></footer>
 <script>
-const CONFIG = { endpoint: "", timeoutMs: 12000 };
+const CONFIG = { endpoint: "https://formspree.io/f/mykwlnok", timeoutMs: 12000, leadSource: "kredit-mit-plan" };
 /* GA4-Ereignisse nur nach Statistik-Einwilligung (zentrale Steuerung in consent.js), ohne Formularinhalte und ohne personenbezogene Angaben. */
-function mfTrack(name, params){try{return !!(window.mfConsent && window.mfConsent.track && window.mfConsent.track(name, params));}catch(e){return false;}}
+function mfTrack(name, params){try{var p=params||{};p.lead_source=CONFIG.leadSource;return !!(window.mfConsent && window.mfConsent.track && window.mfConsent.track(name, p));}catch(e){return false;}}
 document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-cta]"):null;if(el)mfTrack("debt_cta_click",{cta_position:el.getAttribute("data-cta")});});
 const form = document.getElementById("contactForm");
 const topic = document.getElementById("topic");
 const statusBox = document.getElementById("status");
 const submit = document.getElementById("submit");
-submit.disabled = false;
-const hashTopics = {"#vor-kredit":"A","#bestehende-kredite":"B","#vermoegen":"C"};
+const hashTopics = {"#vor-kredit":"Geplante Finanzierung","#bestehende-kredite":"Bestehenden Kredit überprüfen","#vermoegen":"Reserve und Vermögensaufbau"};
 function selectFromHash(){const value=hashTopics[location.hash];if(value && !topic.value)topic.value=value;}
 window.addEventListener("hashchange",selectFromHash);selectFromHash();
 document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("[data-topic]"):null;if(t)topic.value=t.getAttribute("data-topic");});
@@ -609,22 +614,34 @@ function formStart(e){
 }
 form.addEventListener("input",formStart);form.addEventListener("change",formStart);
 let sending=false,sent=false;
+/* Kampagnenangaben (nur utm_source, utm_medium, utm_campaign, utm_content, bereinigt) werden mit der Anfrage mitgesendet, damit echte Anfragen je Kanal erkennbar sind. Keine personenbezogenen Angaben. */
+function addCampaign(data){
+  try{
+    const q=new URLSearchParams(location.search);
+    ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){
+      const v=(q.get(k)||"").replace(/[^A-Za-z0-9_.~ -]/g,"").slice(0,100);
+      if(v)data.append(k,v);
+    });
+  }catch(e){}
+}
 form.addEventListener("submit",async event=>{
   event.preventDefault();
   if(sending||sent)return;
   if(!form.reportValidity())return;
   const hp=form.querySelector('[name="_gotcha"]');if(hp&&hp.value)return;
-  if(!CONFIG.endpoint){showStatus("Test bestanden: Die Eingaben sind vollständig. Es wurde keine Anfrage versendet.");return;}
-  sending=true;submit.disabled=true;submit.textContent="Wird gesendet …";
+  sending=true;submit.disabled=true;submit.setAttribute("aria-busy","true");submit.textContent="Wird gesendet …";
+  const data=new FormData(form);addCampaign(data);
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),CONFIG.timeoutMs);
   try{
-    const response=await fetch(CONFIG.endpoint,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"},signal:controller.signal});
-    if(!response.ok)throw new Error("Anfrage fehlgeschlagen");
+    const response=await fetch(CONFIG.endpoint,{method:"POST",body:data,headers:{Accept:"application/json"},signal:controller.signal});
+    let result=null;try{result=await response.json();}catch(e){}
+    /* Erfolg erst nach bestätigter Annahme durch Formspree (HTTP 2xx und ok:true). */
+    if(!response.ok||!result||result.ok!==true)throw new Error("Anfrage nicht bestätigt");
     sent=true;form.reset();submit.textContent="Anfrage gesendet";
     showStatus("Danke für deine Anfrage. Ich melde mich innerhalb von 24 Stunden bei dir, damit wir einen Termin fürs Erstgespräch ausmachen.");
-    mfTrack("debt_inquiry_success");
-  }catch(error){showStatus("Die Zustellung konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten. Bitte versuche es später erneut oder nutze den direkten Kontakt.",true);}
-  finally{clearTimeout(timeout);sending=false;if(!sent){submit.disabled=false;submit.textContent="Erstgespräch anfragen";}}
+    mfTrack("generate_lead");
+  }catch(error){showStatus("Die Zustellung konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten. Bitte versuche es gleich noch einmal oder ruf mich direkt an: +43 660 5256328, oder schreib mir an mario.friedl@equality-co.at.",true);}
+  finally{clearTimeout(timeout);sending=false;submit.removeAttribute("aria-busy");if(!sent){submit.disabled=false;submit.textContent="Erstgespräch anfragen";}}
 });
 
 /* Mobiler Sticky-CTA: sichtbar, sobald der Hero verlassen ist und solange das Formular nicht im Bild ist. */

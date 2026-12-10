@@ -10,6 +10,9 @@
  *  - Google Analytics 4 wird NUR geladen, wenn die gespeicherte Entscheidung "analytics = true" lautet.
  *  - Ohne Entscheidung, bei Ablehnung oder wenn der Browser-Speicher nicht verfügbar ist: kein GA.
  *  - Widerruf: GA wird abgeschaltet (ga-disable-Flag), GA-Cookies werden gelöscht, Script wird entfernt.
+ *  - Google Consent Mode v2 (Basic): Vor der Einwilligung wird KEIN Google-Skript geladen und keine Verbindung zu Google aufgebaut.
+ *    Die Voreinstellung "alles abgelehnt" liegt nur lokal im Browser (dataLayer). Erst nach "Akzeptieren" wird analytics_storage
+ *    auf "granted" gesetzt und das Tag geladen; Werbe-Einwilligungen (ad_*) bleiben immer "denied".
  *  - Alte Einwilligungen (andere Schlüssel/Versionen) gelten nicht und werden gelöscht -> erneute Abfrage.
  *  - Bei geänderten Datenschutz-Texten CONSENT_VERSION erhöhen -> alle werden erneut gefragt.
  *
@@ -30,6 +33,16 @@
 
   /* GA ist standardmäßig AUS – bevor irgendetwas anderes passiert. */
   window['ga-disable-' + GA_ID] = true;
+
+  /* Consent Mode v2 (Basic): Standard "denied" nur lokal vormerken. Es wird nichts geladen und nichts gesendet. */
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
 
   /* ───────────── Speicher ───────────── */
   function readChoice() {
@@ -60,8 +73,14 @@
     if (gaLoaded) return;
     gaLoaded = true;
     window['ga-disable-' + GA_ID] = false;
-    window.dataLayer = [];
+    window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, {
       allow_google_signals: false,
@@ -94,6 +113,9 @@
 
   function disableGA() {
     window['ga-disable-' + GA_ID] = true;
+    if (gaLoaded && typeof window.gtag === 'function') {
+      try { window.gtag('consent', 'update', { analytics_storage: 'denied' }); } catch (e) { /* ignorieren */ }
+    }
     window.gtag = function () { /* nach Widerruf: nichts mehr senden */ };
     var s = document.getElementById('mf-ga-script');
     if (s && s.parentNode) s.parentNode.removeChild(s);
