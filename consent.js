@@ -149,7 +149,7 @@
     '#mfc-fab{position:fixed;left:12px;bottom:12px;z-index:99990;font-family:"Outfit",system-ui,sans-serif;font-size:.78rem;font-weight:600;color:#1a3555;background:#fff;border:1px solid rgba(26,53,85,.3);border-radius:20px;padding:7px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}' +
     '#mfc-fab:hover{background:#f0ede8}' +
     '#mfc-fab:focus-visible{outline:3px solid #D4AF37;outline-offset:2px}' +
-    '@media(max-width:640px){#mfc-box{padding:18px}#mfc-actions{width:100%}.mfc-btn{flex:1 1 0;min-width:0}}';
+    '@media(max-width:640px){#mfc-banner{padding:8px}#mfc-box{padding:14px;gap:10px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto}#mfc-title{font-size:1rem;margin:0 0 4px}#mfc-text p{font-size:.8rem;line-height:1.42;margin:0 0 4px}#mfc-status{font-size:.74rem!important}#mfc-actions{width:100%;gap:10px}.mfc-btn{flex:1 1 0;min-width:0;padding:14px 10px}}';
 
   function ensureStyle() {
     if (document.getElementById('mfc-style')) return;
