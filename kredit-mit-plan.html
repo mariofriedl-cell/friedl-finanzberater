@@ -4,13 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- v28: gekürzte Fassung (ca. -25 % Text). GO-LIVE: Die nächste Zeile (noindex) erst nach Freigabe entfernen und die Seite in sitemap.xml aufnehmen. -->
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Kredit mit Plan: So planst du eine Anschaffung oder prüfst einen bestehenden Kredit mit klarem Blick auf Rate, Laufzeit und Gesamtkosten. Mario Friedl, Finanzberater in Graz.">
+<meta name="description" content="Kredit mit Plan: So planst du eine Anschaffung oder prüfst einen bestehenden Kredit, ohne später in Geldnot zu geraten oder aufstocken zu müssen. Mario Friedl, Finanzberater in Graz.">
 <meta name="theme-color" content="#173B35">
 <link rel="canonical" href="https://finanzberater-friedl.info/kredit-mit-plan">
-<!-- Content Security Policy: erlaubt nur den Formularversand an Formspree und (erst nach Einwilligung geladen) die Google-Analytics-Übertragung. -->
-<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action https://formspree.io; object-src 'none'; base-uri 'self'">
-<!-- Einwilligung: zentrale consent.js, muss vor allen anderen Skripten stehen (gemeinsame Steuerung für alle Seiten) -->
-<script src="/consent.js" defer></script>
+<!-- Einwilligung: muss vor allen anderen Skripten stehen (gemeinsame Steuerung für alle Seiten) -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
 <script>document.documentElement.className+=" js"</script>
 <title>Kredit planen oder prüfen in Graz | Mario Friedl</title>
 <!-- Schriften (eingebettet): Fraunces, Bricolage Grotesque. Beide unter SIL Open Font License 1.1, freie Nutzung auch kommerziell. Details: Schriftlizenzen.txt -->
@@ -254,7 +252,6 @@ details p{margin:.8rem 0 0}
 .field{margin-bottom:15px}
 label{display:block;font-size:.92rem;font-weight:700;margin-bottom:5px}
 .optional{font-weight:400;font-size:.85rem}
-.req{color:var(--red);font-weight:700}
 input,select,textarea{width:100%;font:inherit;font-size:16px;border:1px solid #8a9288;background:#fff;color:var(--ink);border-radius:2px;padding:11px 12px;min-height:46px}
 textarea{min-height:96px;resize:vertical}
 .form .btn{width:100%}
@@ -288,6 +285,25 @@ textarea{min-height:96px;resize:vertical}
 .js :is(.section h2,.intro p,.step,.quote-card,.chart-card,.rate-pair,.result,.plan-for-you li,.cpath,.must-not,.indep,.benefits,.about-intro,.about-rest,.faq-list details).in{opacity:1;transform:none}
 .js .chart-card .chart2{clip-path:inset(-40px 100% -40px -40px);transition:clip-path 1.8s cubic-bezier(.3,.6,.2,1) .25s}
 .js .chart-card.in .chart2{clip-path:inset(-40px -40px -40px -40px)}
+
+/* Fotos im Text */
+.inphoto{margin:0;position:relative}
+.inphoto:before{content:"";position:absolute;inset:12px -10px -10px 12px;border:1px solid var(--gold);z-index:0}
+.inphoto img{position:relative;z-index:1;display:block;width:100%;height:auto;object-fit:cover}
+.note-split{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:36px;align-items:start;margin-bottom:10px}
+.note-split .audit-chart-note{max-width:none}
+.note-split .inphoto img{aspect-ratio:4/3;object-position:center 35%}
+.intro-split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:6px 56px;align-items:start;max-width:none}
+.intro-split>.eyebrow{grid-column:1}.intro-split>h2{grid-column:1}.intro-split>p{grid-column:1;max-width:620px}
+.intro-split>.inphoto{grid-column:2;grid-row:1/4;align-self:center}
+.benefits-split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0 54px;align-items:center;max-width:none}
+.benefits-split>h3,.benefits-split>.check{grid-column:1;max-width:680px}
+.benefits-split>.inphoto{grid-column:2;grid-row:1/3}
+@media(max-width:800px){
+.note-split{grid-template-columns:minmax(0,1fr) 120px;gap:16px}
+.intro-split,.benefits-split{display:block}
+.intro-split>.inphoto,.benefits-split>.inphoto{width:min(300px,82%);margin:22px 0 24px 8px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* Tablet und Mobil */
@@ -358,6 +374,7 @@ body{padding-bottom:76px}
 </style>
 </head>
 <body>
+<div style="padding:.5rem;text-align:center;background:#D9C8AF;color:#173B35">Vorschau · Formularversand deaktiviert</div>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="header"><div class="wrap nav"><a class="brand" href="#main"><img class="logo-mark" src="https://finanzberater-friedl.info/logo-mf-monogramm.png" width="56" height="43" alt="" aria-hidden="true"><span>Mario Friedl<small>Kredit mit Plan</small></span></a><nav class="navlinks" aria-label="Hauptnavigation"><a href="#mario">Über mich</a><a href="#vergleich">Der Unterschied</a><a href="#konzept">Das Konzept</a><a href="#kundenstimmen">Kundenstimmen</a><a class="btn primary smallbtn" href="#contactForm" data-cta="nav">Erstgespräch</a></nav></div></header>
@@ -365,19 +382,19 @@ body{padding-bottom:76px}
 <section class="hero hero-question">
   <div class="wrap hero-grid2"><div class="hero-copy">
     <h1>Kredit mit Plan: damit aus <span class="n-from">10.000&nbsp;€</span> Kredit nicht <span class="n-to">15.000&nbsp;€</span> Schulden werden.</h1>
-    <p class="hero-lead">Du möchtest einen neuen Kredit aufnehmen oder einen bestehenden Kredit überprüfen? <strong>Dann ist diese Seite für dich.</strong></p>
+    <p class="hero-lead">Du willst einen Kredit aufnehmen? <strong>Dann ist diese Seite für dich.</strong></p>
     <p class="hero-text">Du brauchst Geld für etwas Wichtiges: eine Reparatur, ein Auto, neue Möbel oder einen Wunsch. <strong>Ein Kredit kostet Geld.</strong> Plane deshalb vorher, wie du wieder herauskommst. Denn eine unerwartete Reparatur kann das Budget schnell eng machen: Entweder wird die Rate zur Belastung, oder der Kredit muss aufgestockt werden.</p>
     <div class="hero-action"><a class="btn light" href="#contactForm" data-cta="hero-erstgespraech">Erstgespräch vereinbaren</a><a class="hero-link" href="#bestehender-kredit" data-cta="hero-bestehend">Du zahlst schon einen Kredit?</a></div>
     
   </div>
-  <figure class="hero-photo"><div class="pimg"><img src="https://finanzberater-friedl.info/mario-vortrag-buehne.jpg" width="1100" height="1375" alt="Mario Friedl bei einem Vortrag" fetchpriority="high"></div><figcaption><strong>Mario Friedl</strong><span>Finanzberater in Graz</span></figcaption></figure>
+  <figure class="hero-photo"><div class="pimg"><img src="https://finanzberater-friedl.info/mario-vortrag-buehne.jpg" width="1100" height="1375" alt="Mario Friedl bei einem Vortrag" fetchpriority="high"></div><figcaption><strong>Mario Friedl</strong><span>Unabhängiger Finanzberater in Graz</span></figcaption></figure>
   </div>
 </section>
 <section class="section" id="mario">
   <div class="wrap about-grid">
     <h2 class="about-head">Warum ich das so genau weiß</h2>
     <p class="about-intro">Bei mir hat es mit einem kleinen Kredit angefangen. Dann ging beim Auto etwas kaputt, und für die Reparatur fehlte mir das Geld. Also habe ich den Kredit aufgestockt. Und beim nächsten Mal wieder.</p>
-    <figure class="photo photo-portrait"><div class="pimg"><img src="https://finanzberater-friedl.info/mario-profil-schreibtisch.jpg" width="900" height="847" alt="Mario Friedl am Schreibtisch, Finanzberater in Graz" loading="lazy"></div><figcaption><strong>Mario Friedl</strong><span>Finanzberater in Graz</span></figcaption></figure>
+    <figure class="photo photo-portrait"><div class="pimg"><img src="https://finanzberater-friedl.info/mario-profil-schreibtisch.jpg" width="900" height="847" alt="Mario Friedl am Schreibtisch, Finanzberater in Graz" loading="lazy"></div><figcaption><strong>Mario Friedl</strong><span>Unabhängiger Finanzberater in Graz</span></figcaption></figure>
     <div class="about-rest">
       <p>Mit Anfang 20 hatte ich 30.000&nbsp;€ Schulden. Ich habe brav meine Raten gezahlt und nebenbei gespart. Trotzdem kam ich kaum weiter: Mein Erspartes hat viel weniger gebracht, als mich der Kredit gekostet hat.</p>
     </div>
@@ -386,24 +403,24 @@ body{padding-bottom:76px}
 <section class="section rates" id="zinsschere" aria-label="Kredit- und Sparzinsen im Vergleich">
   <div class="wrap">
     <div class="page-copy">
-      <h2>Meine Erfahrung damals</h2>
+      <h2>Meine Zahlen damals</h2>
     </div>
     <div class="pair rate-pair">
-      <div class="card"><span class="eyebrow">Mein Kredit damals</span><p class="bignum bignum-debt">Hoch</p><p>Zinsen auf meinen Kredit</p></div>
-      <div class="card"><span class="eyebrow">Mein Sparen damals</span><p class="bignum bignum-save">Niedrig</p><p>Zinsen auf mein Erspartes</p></div>
+      <div class="card"><span class="eyebrow">Mein Kredit damals</span><p class="bignum bignum-debt">9–10&nbsp;%</p><p>Zinsen pro Jahr</p></div>
+      <div class="card"><span class="eyebrow">Mein Sparen damals</span><p class="bignum bignum-save">ca. 1&nbsp;%</p><p>Zinsen pro Jahr</p></div>
     </div>
     <div class="result">
       <h3>Was das für dich heißt</h3>
       <ul>
-        <li>Auf einen Kredit zahlst du Zinsen. Auf Erspartes bekommst du oft deutlich weniger.</li>
-        <li>Wichtig ist darum, beides zusammen zu sehen: was dein Kredit kostet und was dein Erspartes bringt.</li>
+        <li>10.000&nbsp;€ Kredit zu 9&nbsp;% kosten dich rund <strong>900&nbsp;€</strong> Zinsen pro Jahr.</li>
+        <li>10.000&nbsp;€ Erspartes zu 1&nbsp;% bringen dir rund <strong>100&nbsp;€</strong>.</li>
       </ul>
-      <p class="result-close"><strong>Bei mir kostete der Kredit damals deutlich mehr, als mein Erspartes brachte.</strong> Darum gehören Kredit und Sparen gemeinsam geplant.</p>
+      <p class="result-close"><strong>Dein Kredit kostet dich also rund neunmal so viel, wie dein Erspartes bringt.</strong> Darum gehören Kredit und Sparen gemeinsam geplant.</p>
     </div>
     <div class="page-copy">
       <p><strong>Heute bin ich schuldenfrei und musste nie wieder aufstocken.</strong> Es war mega, endlich schuldenfrei zu sein und gleichzeitig Geld auf der Seite zu haben. Hätte mir das jemand von Anfang an erklärt, hätte ich es gleich so gemacht. Genau das gebe ich heute weiter.</p>
     </div>
-    <p class="fine">Persönliche Erfahrung aus der Vergangenheit, keine Prognose, kein Angebot. Die tatsächlichen Konditionen hängen von deiner Bonität und von der jeweiligen Bank ab.</p>
+    <p class="fine">Persönliche Zahlen aus der Vergangenheit, keine Prognose, kein Angebot. Vereinfachtes Rechenbeispiel: Bei einem Kredit sinken die Zinsen mit der Rückzahlung.</p>
   </div>
 </section>
 <section class="section softcta"><div class="wrap"><div class="cpath"><div><h3>Wie sieht das bei dir aus?</h3><p>Wir schauen uns deinen Kredit und dein Sparen gemeinsam an.</p></div><a class="btn primary" href="#contactForm" data-cta="nach-story">Erstgespräch vereinbaren</a></div></div></section>
@@ -411,11 +428,11 @@ body{padding-bottom:76px}
   <div class="wrap">
     <span id="situationen"></span><span id="vor-kredit"></span><span id="bestehende-kredite"></span>
 <h2>Aus 10.000&nbsp;€ Schulden können 15.000&nbsp;€ werden.</h2>
-<p class="audit-chart-note">Beide starten mit 10.000&nbsp;€ Kredit. Zuerst geht die Waschmaschine kaputt, später das Auto. Der Unterschied: Einmal baust du nebenbei einen Sparplan auf, einmal nicht. Ohne Rücklage wird die Rate bei Unerwartetem schnell zur Belastung, oder der Kredit wird aufgestockt. Hier siehst du die Aufstockung als Beispiel.</p>
-<div class="chart-legend" aria-label="Legende"><span><i class="legend-debt"></i> Deine Schulden</span><span><i class="legend-assets"></i> Dein Sparplan-Depot (Wert schwankt)</span></div>
+<div class="note-split"><p class="audit-chart-note">Beide starten mit 10.000&nbsp;€ Kredit. Zuerst geht die Waschmaschine kaputt, später das Auto. Der Unterschied: Einmal baust du nebenbei eine Reserve auf, einmal nicht. Ohne Reserve wird die Rate bei Unerwartetem schnell zur Belastung, oder der Kredit wird aufgestockt. Hier siehst du die Aufstockung als Beispiel.</p><figure class="inphoto"><img src="https://finanzberater-friedl.info/foto-waschmaschine.jpg" width="510" height="605" alt="Offene Waschmaschine mit Wäsche" loading="lazy"></figure></div>
+<div class="chart-legend" aria-label="Legende"><span><i class="legend-debt"></i> Deine Schulden</span><span><i class="legend-assets"></i> Dein Depot (Reserve für Unerwartetes)</span></div>
 <div class="pair charts">
-<figure class="chart-card cycle-card"><figcaption><span class="eyebrow">Variante 1 · Ohne Sparplan, ohne Rücklage</span><h3>Jeder Notfall wird zur Belastung.</h3></figcaption>
-<svg class="chart2" viewBox="0 0 560 410" role="img" aria-label="Ohne Rücklage: Die Schulden steigen bei jedem unerwarteten Ausfall durch Aufstocken">
+<figure class="chart-card cycle-card"><figcaption><span class="eyebrow">Variante 1 · Ohne Reserve</span><h3>Jeder Notfall wird zur Belastung.</h3></figcaption>
+<svg class="chart2" viewBox="0 0 560 410" role="img" aria-label="Ohne Reserve: Die Schulden steigen bei jedem unerwarteten Ausfall durch Aufstocken">
         <defs>
           <marker id="arrR" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b726f"/></marker>
         </defs>
@@ -449,14 +466,14 @@ body{padding-bottom:76px}
         <text x="540" y="62" text-anchor="end" font-size="36" font-weight="900" fill="#b23a35">15.000 €</text>
         <text x="540" y="84" text-anchor="end" font-size="17" font-weight="700" fill="#b23a35">Schulden</text>
 
-        <text x="480" y="350" text-anchor="end" font-size="17" font-weight="800" fill="#6b726f">Keine Rücklage</text>
+        <text x="480" y="350" text-anchor="end" font-size="17" font-weight="800" fill="#6b726f">Keine Reserve</text>
 
         <text x="60" y="390" font-size="17" font-weight="700" fill="#4c5451">Heute</text>
         <text x="300" y="390" text-anchor="middle" font-size="17" font-weight="700" fill="#4c5451">Zeit →</text>
       </svg>
-<p class="outcome outcome-red">Am Ende: 15.000 € Schulden und keine Rücklage.</p></figure>
-<figure class="chart-card plan-card"><figcaption><span class="eyebrow">Variante 2 · Mit Sparplan</span><h3>Du zahlst zurück und baust nebenbei Vermögen auf.</h3></figcaption>
-<svg class="chart2" viewBox="0 0 560 410" role="img" aria-label="Mit Sparplan (Beispiel): Die Schulden sinken stetig, bei Notfällen wird im Beispiel aus dem Depot entnommen, dessen Wert nicht garantiert ist">
+<p class="outcome outcome-red">Am Ende: 15.000 € Schulden und keine Reserve.</p></figure>
+<figure class="chart-card plan-card"><figcaption><span class="eyebrow">Variante 2 · Mit Sparplan-Reserve</span><h3>Du zahlst zurück und baust dir etwas Eigenes auf.</h3></figcaption>
+<svg class="chart2" viewBox="0 0 560 410" role="img" aria-label="Mit Reserve: Die Schulden sinken stetig, bei Notfällen wird aus dem Depot entnommen">
         <defs>
           <marker id="arrG" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b726f"/></marker>
         </defs>
@@ -478,7 +495,7 @@ body{padding-bottom:76px}
         <line x1="200" y1="295" x2="200" y2="124" stroke="#1f7a63" stroke-width="2.5" stroke-dasharray="5 5"/>
         <rect x="125" y="64" width="150" height="60" rx="10" fill="#fff" stroke="#1f7a63" stroke-width="2.5"/>
         <text x="200" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b27">Waschmaschine</text>
-        <text x="200" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a63">Beispiel: Entnahme</text>
+        <text x="200" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a63">Entnahme aus Depot</text>
         <circle cx="200" cy="295" r="17" fill="#1f7a63" stroke="#fff" stroke-width="3"/>
         <text x="200" y="301" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">1</text>
 
@@ -486,61 +503,55 @@ body{padding-bottom:76px}
         <line x1="355" y1="252" x2="355" y2="124" stroke="#1f7a63" stroke-width="2.5" stroke-dasharray="5 5"/>
         <rect x="280" y="64" width="150" height="60" rx="10" fill="#fff" stroke="#1f7a63" stroke-width="2.5"/>
         <text x="355" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b27">Autoreparatur</text>
-        <text x="355" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a63">Beispiel: Entnahme</text>
+        <text x="355" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a63">Wieder Entnahme</text>
         <circle cx="355" cy="252" r="17" fill="#1f7a63" stroke="#fff" stroke-width="3"/>
         <text x="355" y="258" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">2</text>
 
         <!-- Endwerte -->
         <circle cx="520" cy="360" r="11" fill="#b23a35" stroke="#fff" stroke-width="3"/>
-        <text x="540" y="140" text-anchor="end" font-size="19" font-weight="900" fill="#1f7a63">Beispiel: Depot</text>
-        <text x="540" y="161" text-anchor="end" font-size="19" font-weight="900" fill="#1f7a63">bleibt übrig</text>
+        <text x="540" y="140" text-anchor="end" font-size="19" font-weight="900" fill="#1f7a63">Depot bleibt</text>
+        <text x="540" y="161" text-anchor="end" font-size="19" font-weight="900" fill="#1f7a63">für dich übrig</text>
 
         <text x="60" y="390" font-size="17" font-weight="700" fill="#4c5451">Heute</text>
         <text x="300" y="390" text-anchor="middle" font-size="17" font-weight="700" fill="#4c5451">Zeit →</text>
         <text x="540" y="390" text-anchor="end" font-size="20" font-weight="900" fill="#1f7a63">Schuldenfrei</text>
       </svg>
-<p class="outcome outcome-green">Am Ende im Beispiel: schuldenfrei und mit einem Depot. Sein Wert ist nicht garantiert.</p></figure></div>
-<p class="fine diagram-note">Fiktive, schematische Verläufe, keine Prognose. Das Beispiel unterstellt, dass der Depotwert bei jeder Entnahme ausreicht. Das ist nicht garantiert. Die Entwicklung eines Depots ist nicht vorhersehbar, und Anlagen können an Wert verlieren, auch dann, wenn du das Geld gerade brauchst. Ein Sparplan ersetzt keine Rücklage, auf die du jederzeit zugreifen kannst.</p>
+<p class="outcome outcome-green">Am Ende: schuldenfrei und mit einer Summe im Depot.</p></figure></div>
+<p class="fine diagram-note">Fiktive, schematische Verläufe, keine Prognose. Die Entwicklung eines Depots ist nicht vorhersehbar und nicht garantiert. Anlagen können an Wert verlieren, auch dann, wenn du das Geld gerade brauchst.</p>
   </div>
 </section>
 <section class="section method" id="konzept" aria-labelledby="konzept-titel">
   <div class="wrap">
-    <div class="intro">
+    <div class="intro intro-split">
       <span class="eyebrow">Das Gespräch in einfachen Worten</span>
-      <h2 id="konzept-titel">Kredit abzahlen und nebenbei Vermögen aufbauen.</h2>
+      <h2 id="konzept-titel">Kredit abzahlen und nebenbei Reserve aufbauen.</h2>
       <p>So läuft dein Erstgespräch: Ich zeige dir, wie es auch anders gehen kann. Ob du es so machen möchtest, entscheidest du.</p>
+      <figure class="inphoto"><img src="https://finanzberater-friedl.info/foto-paar-kredit.jpg" width="900" height="784" alt="Ein Paar geht gemeinsam Unterlagen zu ihrer Finanzierung durch" loading="lazy"></figure>
     </div>
     <div class="steps">
       <div class="step"><b>Schritt 1</b><h3>Wir klären, worum es geht</h3><p>Etwa eine Stunde, vor Ort oder online. Wir klären, was du brauchst und was dir dabei wichtig ist.</p></div>
-      <div class="step"><b>Schritt 2</b><h3>Ich zeige dir einen Weg</h3><p>Ich zeige dir, wie du abzahlst und nebenbei einen Sparplan aufbauen kannst. Rate, Laufzeit und Gesamtkosten siehst du in Euro.</p></div>
+      <div class="step"><b>Schritt 2</b><h3>Ich zeige dir einen Weg</h3><p>Ich zeige dir, wie du abzahlst und nebenbei eine Reserve aufbaust. Rate, Laufzeit und Gesamtkosten siehst du in Euro.</p></div>
       <div class="step"><b>Schritt 3</b><h3>Du entscheidest in Ruhe</h3><p>Danach weißt du, was möglich ist. Willst du es so machen, gut. Wenn nicht, ist das genauso in Ordnung.</p></div>
     </div>
     <div class="must-not">
       <strong>Der Sparplan ist kein Muss. Du entscheidest selbst.</strong>
       <p>Du entscheidest getrennt vom Kredit, ob du ihn willst. Und die Rate muss auch ohne ihn passen.</p>
     </div>
-    <div class="benefits">
+    <div class="benefits benefits-split">
       <h3>Was dir das bringt</h3>
       <ul class="check">
-        <li><strong>Du planst mit Puffer.</strong> Für Unerwartetes zählt zuerst Geld, auf das du sofort zugreifen kannst. Ein Sparplan kann dazukommen, ersetzt diese Rücklage aber nicht.</li>
-        <li><strong>Du zahlst ab und kannst nebenbei aufbauen.</strong> Was am Ende im Sparplan steht, hängt von der Wertentwicklung ab und ist nicht garantiert.</li>
+        <li><strong>Du bleibst flexibel.</strong> Bei einer Reparatur oder Rechnung hast du eigenes Geld, statt in Zahlungsschwierigkeiten zu geraten oder den Kredit aufzustocken.</li>
+        <li><strong>Du zahlst nicht nur ab, du baust auch auf.</strong> Am Ende ist der Kredit zurückgezahlt, und du hast eine Reserve.</li>
         <li><strong>Eine Rate, die auch im schlechten Monat passt.</strong> Wir planen mit Puffer und legen den Ausstieg von Anfang an fest.</li>
       </ul>
-    </div>
-    <div class="benefits kinds">
-      <h3>Rücklage, Tilgung und Sparplan sind nicht dasselbe</h3>
-      <ul class="check">
-        <li><strong>Liquide Rücklage:</strong> Geld auf einem Konto, sofort verfügbar und im Wert stabil. Das ist dein Puffer für Unerwartetes.</li>
-        <li><strong>Direkte Tilgung:</strong> Du zahlst den Kredit schneller zurück und sparst dir damit Zinsen. Das Geld ist danach im Kredit gebunden. Ob Sondertilgungen möglich sind und was sie kosten, steht im Vertrag.</li>
-        <li><strong>Sparplan:</strong> Du baust über die Zeit Vermögen auf. Der Wert schwankt und ist nicht garantiert. Er ist keine sichere Notfallreserve.</li>
-      </ul>
+      <figure class="inphoto"><img src="https://finanzberater-friedl.info/foto-ruecklagen.jpg" width="610" height="530" alt="Hände halten ein Glas mit Münzen und der Aufschrift Rücklagen" loading="lazy"></figure>
     </div>
     <div class="indep">
-      <h3>Nicht an eine Bank gebunden, damit du nicht von Bank zu Bank musst</h3>
-      <p>Als Kreditvermittler bin ich nicht an eine einzelne Bank gebunden. Ich hole mehrere Angebote ein und schaue sie mir für dich an. Du musst nicht selbst vergleichen.</p>
+      <h3>Unabhängig, damit du nicht von Bank zu Bank musst</h3>
+      <p>Ich bin unabhängiger Finanzberater und an keine Bank gebunden. Ich hole mehrere Angebote ein und schaue sie mir für dich an. Du musst nicht selbst vergleichen.</p>
     </div>
     <!-- GO-LIVE: Risikohinweis zum Sparplan bewusst kurz. Details zu Entwicklung und Kosten im Erstgespräch; Wortlaut mit dem Haftungsdach abstimmen. -->
-    <p class="fine sparplan-hint">Ein Sparplan kann im Wert schwanken und ist nicht garantiert. Er ersetzt keine Rücklage, auf die du jederzeit zugreifen kannst. Wie sich das entwickeln kann und was er kostet, erkläre ich dir im Erstgespräch.</p>
+    <p class="fine sparplan-hint">Ein Sparplan kann im Wert schwanken. Wie sich das entwickeln kann und was er kostet, erkläre ich dir im Erstgespräch.</p>
   </div>
 </section>
 <!-- GO-LIVE: Wortlaut der Zitate und 5-Sterne-Bewertung mit schriftlichem Einverständnis der Kunden bestätigen (müssen echt sein), sonst Abschnitt entfernen. -->
@@ -555,35 +566,33 @@ body{padding-bottom:76px}
       <figure class="quote-card"><div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„Ich bin froh, den Kredit über Mario statt über die Hausbank gemacht zu haben. Dank seines Konzepts konnte ich dringend benötigtes Geld aus dem Depot entnehmen, ohne aufzustocken.“</blockquote><figcaption><strong>Jennifer K.</strong><span>Kundin</span></figcaption></figure>
       <figure class="quote-card"><div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„Ehrlich, kompetent und ohne Druck: Mario zeigt Punkte auf, an die man sonst nicht denkt. Nach drei Jahren ist es ein gutes Gefühl, Geld auf der Seite zu haben.“</blockquote><figcaption><strong>Thomas S.</strong><span>Kunde</span></figcaption></figure>
     </div>
-    <p class="fine quotes-note">Persönliche Erfahrungen einzelner Kunden, keine Garantie für deinen Verlauf. Ein Sparplan kann im Wert schwanken und ist keine garantiert verfügbare Reserve.</p>
   </div>
 </section>
 <section class="section softcta"><div class="wrap"><div class="cpath"><div><h3>Bereit für den ersten Schritt?</h3><p>Das Erstgespräch ist kostenlos und unverbindlich.</p></div><a class="btn primary" href="#contactForm" data-cta="nach-beweis">Erstgespräch vereinbaren</a></div></div></section>
 <section class="section existing" id="bestehender-kredit">
-  <div class="wrap"><div class="cpath"><div><h3>Du zahlst schon einen Kredit?</h3><p>Dann schauen wir uns an, was er dich insgesamt kostet und ob sich ein Wechsel lohnt.</p><p>Vielleicht lässt sich die monatliche Rate senken, und du hast jeden Monat wieder etwas mehr Luft. Oder du baust nebenbei Vermögen auf. Für Unerwartetes bleibt eine sofort verfügbare Rücklage wichtig, damit du nicht aufstocken musst. Was bei dir möglich ist, hängt von deinem Vertrag ab.</p></div><a class="btn outline" href="#contactForm" data-topic="Bestehenden Kredit überprüfen" data-cta="bestehend">Bestehenden Kredit prüfen lassen</a></div></div>
+  <div class="wrap"><div class="cpath"><div><h3>Du zahlst schon einen Kredit?</h3><p>Dann schauen wir uns an, was er dich insgesamt kostet und ob sich ein Wechsel lohnt.</p><p>Vielleicht lässt sich die monatliche Rate senken, und du hast jeden Monat wieder etwas mehr Luft. Oder du baust nebenbei eine Reserve auf, damit du bei Unerwartetem nicht aufstocken musst. Was bei dir möglich ist, hängt von deinem Vertrag ab.</p></div><a class="btn outline" href="#contactForm" data-topic="B" data-cta="bestehend">Bestehenden Kredit prüfen lassen</a></div></div>
 </section>
 <!-- GO-LIVE: Antworten zu Provision, Reaktionszeit, Sparplan-Kosten und freiwilligem Sparplan vor Veröffentlichung bestätigen. -->
 <section class="section faq" id="fragen" aria-labelledby="faq-titel">
   <div class="wrap">
     <div class="faq-list">
       <h2 id="faq-titel">Häufige Fragen</h2>
-      <details><summary>Warum nicht einfach den Kredit schneller zurückzahlen?</summary><p>Das ist eine Möglichkeit. Ob schneller tilgen oder tilgen und nebenbei sparen besser passt, hängt von deinem Budget ab. Wir rechnen beides durch, und du entscheidest.</p></details>
-      <details><summary>Und wenn der Kurs fällt, wenn ich das Geld brauche?</summary><p>Dann kann dein Sparplan weniger wert sein, als du eingezahlt hast. Darum muss die Rate auch ohne ihn bezahlbar bleiben. Ein Sparplan ersetzt außerdem keine Rücklage, auf die du jederzeit zugreifen kannst.</p></details>
+      <details><summary>Warum nicht einfach den Kredit schneller zurückzahlen?</summary><p>Das ist eine Möglichkeit. Ob schneller tilgen oder tilgen mit Reserve besser passt, hängt von deinem Budget ab. Wir rechnen beides durch, und du entscheidest.</p></details>
+      <details><summary>Und wenn der Kurs fällt, wenn ich das Geld brauche?</summary><p>Dann kann dein Sparplan weniger wert sein, als du eingezahlt hast. Darum muss die Rate auch ohne ihn bezahlbar bleiben.</p></details>
       <details><summary>Was, wenn die Bank Nein sagt?</summary><p>Dann klären wir zuerst, woran es lag, bevor irgendwo neu angefragt wird.</p></details>
       <details><summary>Ich zahle schon einen Kredit. Kannst du mir helfen?</summary><p>Ja. Wir schauen, was er dich insgesamt kostet und ob sich ein Wechsel lohnt. Das hängt von deinem Vertrag ab.</p></details>
-      <details><summary>Was kostet mich die Beratung?</summary><p>Das Erstgespräch ist kostenlos und unverbindlich. Eine Provision gibt es für mich erst nach Abschluss eines Kredits, und sie ist im Kredit enthalten.</p></details>
-      <details><summary>Wie erreiche ich dich?</summary><p>Direkt, telefonisch oder per E-Mail. Nach deiner Anfrage melde ich mich an Werktagen in der Regel innerhalb von 24 Stunden.</p></details>
+      <details><summary>Wie erreiche ich dich?</summary><p>Direkt, telefonisch oder per E-Mail. Nach deiner Anfrage melde ich mich innerhalb von 24 Stunden.</p></details>
     </div>
   </div>
 </section>
 <section class="section contact" id="kontakt">
   <div class="wrap contact-grid">
-<form class="form" id="contactForm" tabindex="-1" aria-labelledby="form-title" action="https://formspree.io/f/mykwlnok" method="POST" novalidate><h2 id="form-title">Dein kostenloses Erstgespräch</h2><p>Im Erstgespräch schauen wir, wo du gerade stehst und was du als Nächstes klären möchtest.</p><p class="hint">Mit <span class="req" aria-hidden="true">*</span> gekennzeichnete Felder sind Pflichtfelder.</p><div class="field"><label for="name">Dein Name <span class="req" aria-hidden="true">*</span><span class="sr-only"> (Pflichtfeld)</span></label><input id="name" name="name" autocomplete="name" required aria-required="true" maxlength="120"></div><div class="field"><label for="email">Deine E-Mail <span class="req" aria-hidden="true">*</span><span class="sr-only"> (Pflichtfeld)</span></label><input id="email" name="email" type="email" autocomplete="email" required aria-required="true" maxlength="250" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.at"></div><div class="field"><label for="phone">Telefon <span class="optional">(optional)</span></label><input id="phone" name="telefon" type="tel" autocomplete="tel" maxlength="60"></div><div class="field"><label for="topic">Was möchtest du klären? <span class="optional">(optional)</span></label><select name="anliegen" id="topic"><option value="">Bitte auswählen</option><option value="Geplante Finanzierung">Geplante Finanzierung</option><option value="Bestehenden Kredit überprüfen">Bestehenden Kredit überprüfen</option><option value="Reserve und Vermögensaufbau">Reserve und Vermögensaufbau</option><option value="Anderes Anliegen">Anderes Anliegen</option></select></div><div class="field"><label for="message">Deine Nachricht <span class="optional">(optional)</span></label><textarea name="nachricht" id="message" maxlength="1200" aria-describedby="message-privacy-hint" placeholder="Worum geht es dir?"></textarea><p class="hint" id="message-privacy-hint">Bitte gib hier keine Kontonummern, vertraulichen Vertragsdaten oder sonstigen sensiblen personenbezogenen Finanzdaten an.</p></div><input type="hidden" name="_subject" value="Neue Anfrage: Kredit mit Plan – finanzberater-friedl.info"><input type="hidden" name="quelle" value="kredit-mit-plan"><div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div><p class="hint" id="form-privacy">Ich verwende deine Angaben zur Bearbeitung deiner Anfrage und zur Kontaktaufnahme. Zur technischen Übermittlung nutze ich Formspree (USA). Weitere Informationen zur Datenverarbeitung findest du in meiner <a href="https://finanzberater-friedl.info/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>. <span id="campaign-note" hidden>Wenn du über einen Kampagnenlink gekommen bist, sende ich dessen Kanalbezeichnung (zum Beispiel „instagram“) mit, damit ich sehe, woher die Anfrage kommt.</span></p><p class="form-next">Ich melde mich an Werktagen in der Regel innerhalb von 24 Stunden bei dir, damit wir einen Termin fürs Erstgespräch ausmachen.</p><button class="btn primary" id="submit" type="submit">Erstgespräch anfragen</button><div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div></form>
+<form class="form" id="contactForm" tabindex="-1" aria-labelledby="form-title" method="POST" novalidate><h2 id="form-title">Dein kostenloses Erstgespräch</h2><p>Im Erstgespräch schauen wir, wo du gerade stehst und was du als Nächstes klären möchtest.</p><div class="field"><label for="name">Dein Name</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div><div class="field"><label for="email">Deine E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="250"></div><div class="field"><label for="phone">Telefon <span class="optional">(optional)</span></label><input id="phone" name="telefon" type="tel" autocomplete="tel" maxlength="60"></div><div class="field"><label for="topic">Was möchtest du klären? <span class="optional">(optional)</span></label><select name="anliegen" id="topic"><option value="">Bitte auswählen</option><option value="A">Geplante Finanzierung</option><option value="B">Bestehende Kredite</option><option value="C">Reserve und Vermögensaufbau</option><option value="other">Anderes Anliegen</option></select></div><div class="field"><label for="message">Deine Nachricht <span class="optional">(optional)</span></label><textarea name="nachricht" id="message" maxlength="1200" aria-describedby="message-privacy-hint" placeholder="Worum geht es dir?"></textarea><p class="hint" id="message-privacy-hint">Bitte gib hier keine Kontonummern oder vertraulichen Vertragsdaten an.</p></div><input type="hidden" name="_subject" value="Neue Anfrage: Kredit mit Plan – finanzberater-friedl.info"><input type="hidden" name="quelle" value="kredit-mit-plan"><div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div><p class="hint" id="form-privacy">Mit dem Absenden schickst du deine Angaben an mich, damit ich mich bei dir melden kann. Zur Übermittlung nutze ich Formspree. Mehr dazu in der <a href="https://finanzberater-friedl.info/datenschutz.html">Datenschutzerklärung</a> und im <a href="https://finanzberater-friedl.info/impressum.html">Impressum</a>.</p><p class="form-next">Ich melde mich innerhalb von 24 Stunden bei dir, damit wir einen Termin fürs Erstgespräch ausmachen.</p><button class="btn primary" id="submit" type="submit" disabled>Erstgespräch anfragen</button><div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div></form>
     <div class="contact-info">
       <h2>Lieber direkt Kontakt aufnehmen?</h2>
       <p>Ruf einfach an oder schreib mir eine E-Mail.</p>
       
-      <p class="direct-contact"><strong>Mario Friedl · Graz</strong><br><span class="address">Herrgottwiesgasse 119/1, 8020 Graz</span><br><a href="tel:+436605256328" data-cta="telefon">+43 660 5256328</a><br><a href="mailto:mario.friedl@equality-co.at" data-cta="email">mario.friedl@equality-co.at</a><span class="reg">GISA 35679738 · EQUALITY EH GmbH</span></p>
+      <p class="direct-contact"><strong>Mario Friedl · Graz</strong><br><span class="address">Herrgottwiesgasse 119/1, 8020 Graz</span><br><a href="tel:+436605256328">+43 660 5256328</a><br><a href="mailto:mario.friedl@equality-co.at">mario.friedl@equality-co.at</a><span class="reg">GISA 35679738 · EQUALITY EH GmbH</span></p>
     </div>
 </div></section>
 </main>
@@ -597,15 +606,16 @@ body{padding-bottom:76px}
 <a class="sticky-cta" id="stickyCta" href="#contactForm" data-cta="sticky" tabindex="-1" aria-hidden="true">Erstgespräch vereinbaren</a>
 <footer class="foot"><div class="wrap"><img class="foot-logo" src="https://finanzberater-friedl.info/logo-mario-friedl.png" width="104" height="104" alt="Logo Mario Friedl" loading="lazy"><span class="foot-copy">Mario Friedl · Kredit mit Plan</span><nav aria-label="Fußbereich"><a href="https://finanzberater-friedl.info/">Hauptseite</a><a href="https://finanzberater-friedl.info/impressum.html">Impressum</a><a href="https://finanzberater-friedl.info/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen ändern</a></nav></div></footer>
 <script>
-const CONFIG = { endpoint: "https://formspree.io/f/mykwlnok", timeoutMs: 12000, leadSource: "kredit-mit-plan" };
+const CONFIG = { endpoint: "", timeoutMs: 12000 };
 /* GA4-Ereignisse nur nach Statistik-Einwilligung (zentrale Steuerung in consent.js), ohne Formularinhalte und ohne personenbezogene Angaben. */
-function mfTrack(name, params){try{var p=params||{};p.lead_source=CONFIG.leadSource;return !!(window.mfConsent && window.mfConsent.track && window.mfConsent.track(name, p));}catch(e){return false;}}
+function mfTrack(name, params){try{return !!(window.mfConsent && window.mfConsent.track && window.mfConsent.track(name, params));}catch(e){return false;}}
 document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-cta]"):null;if(el)mfTrack("debt_cta_click",{cta_position:el.getAttribute("data-cta")});});
 const form = document.getElementById("contactForm");
 const topic = document.getElementById("topic");
 const statusBox = document.getElementById("status");
 const submit = document.getElementById("submit");
-const hashTopics = {"#vor-kredit":"Geplante Finanzierung","#bestehende-kredite":"Bestehenden Kredit überprüfen","#vermoegen":"Reserve und Vermögensaufbau"};
+submit.disabled = false;
+const hashTopics = {"#vor-kredit":"A","#bestehende-kredite":"B","#vermoegen":"C"};
 function selectFromHash(){const value=hashTopics[location.hash];if(value && !topic.value)topic.value=value;}
 window.addEventListener("hashchange",selectFromHash);selectFromHash();
 document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("[data-topic]"):null;if(t)topic.value=t.getAttribute("data-topic");});
@@ -620,44 +630,22 @@ function formStart(e){
 }
 form.addEventListener("input",formStart);form.addEventListener("change",formStart);
 let sending=false,sent=false;
-/* Kampagnenangaben: Es werden nur Werte aus dieser festen Liste mit der Anfrage mitgesendet (Datenminimierung). Alles andere in der Adresszeile wird verworfen. Neue Kanäle oder Kampagnen hier bewusst ergänzen. */
-const CAMPAIGN_ALLOWED={
-  utm_source:["instagram","facebook","whatsapp","linkedin","newsletter","google","youtube"],
-  utm_medium:["organic_social","paid_social","social","email","cpc","referral","qr"],
-  utm_campaign:["kredit_mit_plan"],
-  utm_content:["einzelpost","karussell","reel","story","link_in_bio","video"]
-};
-function campaignValues(){
-  const out={};
-  try{
-    const q=new URLSearchParams(location.search);
-    Object.keys(CAMPAIGN_ALLOWED).forEach(function(k){
-      const v=(q.get(k)||"").trim().toLowerCase();
-      if(v&&CAMPAIGN_ALLOWED[k].indexOf(v)!==-1)out[k]=v;
-    });
-  }catch(e){}
-  return out;
-}
-function addCampaign(data){const c=campaignValues();Object.keys(c).forEach(function(k){data.append(k,c[k]);});}
-(function(){const n=document.getElementById("campaign-note");if(n&&Object.keys(campaignValues()).length)n.hidden=false;})();
 form.addEventListener("submit",async event=>{
   event.preventDefault();
   if(sending||sent)return;
   if(!form.reportValidity())return;
   const hp=form.querySelector('[name="_gotcha"]');if(hp&&hp.value)return;
-  sending=true;submit.disabled=true;submit.setAttribute("aria-busy","true");submit.textContent="Wird gesendet …";
-  const data=new FormData(form);addCampaign(data);
+  if(!CONFIG.endpoint){showStatus("Test bestanden: Die Eingaben sind vollständig. Es wurde keine Anfrage versendet.");return;}
+  sending=true;submit.disabled=true;submit.textContent="Wird gesendet …";
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),CONFIG.timeoutMs);
   try{
-    const response=await fetch(CONFIG.endpoint,{method:"POST",body:data,headers:{Accept:"application/json"},signal:controller.signal});
-    let result=null;try{result=await response.json();}catch(e){}
-    /* Erfolg erst nach bestätigter Annahme durch Formspree (HTTP 2xx und ok:true). */
-    if(!response.ok||!result||result.ok!==true)throw new Error("Anfrage nicht bestätigt");
+    const response=await fetch(CONFIG.endpoint,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"},signal:controller.signal});
+    if(!response.ok)throw new Error("Anfrage fehlgeschlagen");
     sent=true;form.reset();submit.textContent="Anfrage gesendet";
-    showStatus("Danke für deine Anfrage. Ich melde mich an Werktagen in der Regel innerhalb von 24 Stunden bei dir, damit wir einen Termin fürs Erstgespräch ausmachen.");
-    mfTrack("generate_lead");
-  }catch(error){showStatus("Die Zustellung konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten. Bitte versuche es gleich noch einmal oder ruf mich direkt an: +43 660 5256328, oder schreib mir an mario.friedl@equality-co.at.",true);}
-  finally{clearTimeout(timeout);sending=false;submit.removeAttribute("aria-busy");if(!sent){submit.disabled=false;submit.textContent="Erstgespräch anfragen";}}
+    showStatus("Danke für deine Anfrage. Ich melde mich innerhalb von 24 Stunden bei dir, damit wir einen Termin fürs Erstgespräch ausmachen.");
+    mfTrack("debt_inquiry_success");
+  }catch(error){showStatus("Die Zustellung konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten. Bitte versuche es später erneut oder nutze den direkten Kontakt.",true);}
+  finally{clearTimeout(timeout);sending=false;if(!sent){submit.disabled=false;submit.textContent="Erstgespräch anfragen";}}
 });
 
 /* Mobiler Sticky-CTA: sichtbar, sobald der Hero verlassen ist und solange das Formular nicht im Bild ist. */
