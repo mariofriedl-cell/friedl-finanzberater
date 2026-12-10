@@ -293,7 +293,7 @@ textarea{min-height:96px;resize:vertical}
 .inphoto{margin:0;position:relative}
 .inphoto:before{content:"";position:absolute;inset:12px -10px -10px 12px;border:1px solid var(--gold);z-index:0}
 .inphoto img{position:relative;z-index:1;display:block;width:100%;height:auto;object-fit:cover}
-.note-split{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:36px;align-items:start;margin-bottom:10px}
+.note-split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start;margin-bottom:10px}
 .note-split .audit-chart-note{max-width:none}
 .note-split .inphoto img{aspect-ratio:4/3;object-position:center 35%}
 .intro-split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:6px 56px;align-items:start;max-width:none}
@@ -303,10 +303,15 @@ textarea{min-height:96px;resize:vertical}
 .benefits-split>h3,.benefits-split>.check{grid-column:1;max-width:680px}
 .benefits-split>.inphoto{grid-column:2;grid-row:1/3}
 @media(max-width:800px){
-.note-split{grid-template-columns:minmax(0,1fr) 120px;gap:16px}
+.note-split{display:block}
+.note-split .inphoto{width:min(320px,88%);margin:20px 0 14px 8px}
 .intro-split,.benefits-split{display:block}
 .intro-split>.inphoto,.benefits-split>.inphoto{width:min(300px,82%);margin:22px 0 24px 8px}
 }
+.existing .cpath{display:grid;grid-template-columns:250px minmax(0,1fr) auto;gap:40px;align-items:center}
+.existing .cpath .inphoto img{aspect-ratio:4/5;object-position:center 60%}
+@media(max-width:800px){.existing .cpath{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.existing .cpath .inphoto{width:min(320px,88%);margin:0 0 8px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* Tablet und Mobil */
@@ -405,19 +410,18 @@ body{padding-bottom:76px}
 <section class="section rates" id="zinsschere" aria-label="Kredit- und Sparzinsen im Vergleich">
   <div class="wrap">
     <div class="page-copy">
-      <h2>Meine Erfahrung damals</h2>
+      <h2>Warum ich damals kaum aus den Schulden kam</h2>
     </div>
     <div class="pair rate-pair">
-      <div class="card"><span class="eyebrow">Mein Kredit damals</span><p class="bignum bignum-debt">Hoch</p><p>Zinsen auf meinen Kredit</p></div>
-      <div class="card"><span class="eyebrow">Mein Sparen damals</span><p class="bignum bignum-save">Niedrig</p><p>Zinsen auf mein Erspartes</p></div>
+      <div class="card"><span class="eyebrow">Mein Kredit damals</span><p class="bignum bignum-debt">Teure Zinsen</p><p>Mein Kredit hat mich viel extra gekostet.</p></div>
+      <div class="card"><span class="eyebrow">Mein Erspartes damals</span><p class="bignum bignum-save">Fast nichts</p><p>Mein Erspartes hat mir kaum etwas gebracht.</p></div>
+    </div>
+    <div class="page-copy">
+      <p><strong>Ich habe pünktlich gezahlt und nebenbei gespart. Trotzdem ging es kaum voran, weil ich für den Kredit viel mehr aufbringen musste, als ich beim Sparen dazubekam.</strong></p>
     </div>
     <div class="result">
       <h3>Was das für dich heißt</h3>
-      <ul>
-        <li>Auf einen Kredit zahlst du Zinsen. Auf Erspartes bekommst du oft deutlich weniger.</li>
-        <li>Wichtig ist darum, beides zusammen zu sehen: was dein Kredit kostet und was dein Erspartes bringt.</li>
-      </ul>
-      <p class="result-close"><strong>Bei mir kostete der Kredit damals deutlich mehr, als mein Erspartes brachte.</strong> Darum gehören Kredit und Sparen gemeinsam geplant.</p>
+      <p>Kredit und Sparen müssen zusammenpassen. Dein Kredit sollte nicht mehr Geld verschlingen, als dein Erspartes abwirft. Das schauen wir uns gemeinsam an.</p>
     </div>
     <div class="page-copy">
       <p><strong>Heute bin ich schuldenfrei und musste nie wieder aufstocken.</strong> Es war mega, endlich schuldenfrei zu sein und gleichzeitig Geld auf der Seite zu haben. Hätte mir das jemand von Anfang an erklärt, hätte ich es gleich so gemacht. Genau das gebe ich heute weiter.</p>
@@ -519,7 +523,7 @@ body{padding-bottom:76px}
         <text x="540" y="390" text-anchor="end" font-size="20" font-weight="900" fill="#1f7a63">Schuldenfrei</text>
       </svg>
 <p class="outcome outcome-green">Am Ende im Beispiel: schuldenfrei und mit einem Depot. Sein Wert ist nicht garantiert.</p></figure></div>
-<p class="fine diagram-note">Fiktive, schematische Verläufe, keine Prognose. Das Beispiel unterstellt, dass der Depotwert bei jeder Entnahme ausreicht. Das ist nicht garantiert. Die Entwicklung eines Depots ist nicht vorhersehbar, und Anlagen können an Wert verlieren, auch dann, wenn du das Geld gerade brauchst. Ein Sparplan ersetzt keine Rücklage, auf die du jederzeit zugreifen kannst.</p>
+<p class="fine diagram-note">Schematisches Beispiel, keine Prognose. Wertentwicklungen der Vergangenheit sind kein verlässlicher Hinweis auf die Zukunft. Alles Weitere erklären wir im Gespräch.</p>
   </div>
 </section>
 <section class="section method" id="konzept" aria-labelledby="konzept-titel">
@@ -545,23 +549,16 @@ body{padding-bottom:76px}
         <li><strong>Du planst mit Puffer.</strong> Für Unerwartetes zählt zuerst Geld, auf das du sofort zugreifen kannst. Ein Sparplan kann dazukommen, ersetzt diese Rücklage aber nicht.</li>
         <li><strong>Du zahlst ab und kannst nebenbei aufbauen.</strong> Was am Ende im Sparplan steht, hängt von der Wertentwicklung ab und ist nicht garantiert.</li>
         <li><strong>Eine Rate, die auch im schlechten Monat passt.</strong> Wir planen mit Puffer und legen den Ausstieg von Anfang an fest.</li>
+        <li><strong>Du entscheidest, wie schnell du zurückzahlst.</strong> Du kannst den Kredit früher abzahlen und dir damit Zinsen sparen. Wie das genau aussieht, zeige ich dir im Gespräch.</li>
       </ul>
       <figure class="inphoto"><img src="https://finanzberater-friedl.info/foto-ruecklagen.jpg" width="610" height="530" alt="Hände halten ein Glas mit Münzen und der Aufschrift Rücklagen" loading="lazy"></figure>
-    </div>
-    <div class="benefits kinds">
-      <h3>Rücklage, Tilgung und Sparplan sind nicht dasselbe</h3>
-      <ul class="check">
-        <li><strong>Liquide Rücklage:</strong> Geld auf einem Konto, sofort verfügbar und im Wert stabil. Das ist dein Puffer für Unerwartetes.</li>
-        <li><strong>Direkte Tilgung:</strong> Du zahlst den Kredit schneller zurück und sparst dir damit Zinsen. Das Geld ist danach im Kredit gebunden. Ob Sondertilgungen möglich sind und was sie kosten, steht im Vertrag.</li>
-        <li><strong>Sparplan:</strong> Du baust über die Zeit Vermögen auf. Der Wert schwankt und ist nicht garantiert. Er ist keine sichere Notfallreserve.</li>
-      </ul>
     </div>
     <div class="indep">
       <h3>Nicht an eine Bank gebunden, damit du nicht von Bank zu Bank musst</h3>
       <p>Als Kreditvermittler bin ich nicht an eine einzelne Bank gebunden. Ich hole mehrere Angebote ein und schaue sie mir für dich an. Du musst nicht selbst vergleichen.</p>
     </div>
     <!-- GO-LIVE: Risikohinweis zum Sparplan bewusst kurz. Details zu Entwicklung und Kosten im Erstgespräch; Wortlaut mit dem Haftungsdach abstimmen. -->
-    <p class="fine sparplan-hint">Ein Sparplan kann im Wert schwanken und ist nicht garantiert. Er ersetzt keine Rücklage, auf die du jederzeit zugreifen kannst. Wie sich das entwickeln kann und was er kostet, erkläre ich dir im Erstgespräch.</p>
+    <p class="fine sparplan-hint">Ein Sparplan kann im Wert schwanken. Wie sich das entwickeln kann, erkläre ich dir im Erstgespräch.</p>
   </div>
 </section>
 <!-- GO-LIVE: Wortlaut der Zitate und 5-Sterne-Bewertung mit schriftlichem Einverständnis der Kunden bestätigen (müssen echt sein), sonst Abschnitt entfernen. -->
@@ -576,12 +573,12 @@ body{padding-bottom:76px}
       <figure class="quote-card"><div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„Ich bin froh, den Kredit über Mario statt über die Hausbank gemacht zu haben. Dank seines Konzepts konnte ich dringend benötigtes Geld aus dem Depot entnehmen, ohne aufzustocken.“</blockquote><figcaption><strong>Jennifer K.</strong><span>Kundin</span></figcaption></figure>
       <figure class="quote-card"><div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„Ehrlich, kompetent und ohne Druck: Mario zeigt Punkte auf, an die man sonst nicht denkt. Nach drei Jahren ist es ein gutes Gefühl, Geld auf der Seite zu haben.“</blockquote><figcaption><strong>Thomas S.</strong><span>Kunde</span></figcaption></figure>
     </div>
-    <p class="fine quotes-note">Persönliche Erfahrungen einzelner Kunden, keine Garantie für deinen Verlauf. Ein Sparplan kann im Wert schwanken und ist keine garantiert verfügbare Reserve.</p>
+    
   </div>
 </section>
 <section class="section softcta"><div class="wrap"><div class="cpath"><div><h3>Bereit für den ersten Schritt?</h3><p>Das Erstgespräch ist kostenlos und unverbindlich.</p></div><a class="btn primary" href="#contactForm" data-cta="nach-beweis">Erstgespräch vereinbaren</a></div></div></section>
 <section class="section existing" id="bestehender-kredit">
-  <div class="wrap"><div class="cpath"><div><h3>Du zahlst schon einen Kredit?</h3><p>Dann schauen wir uns an, was er dich insgesamt kostet und ob sich ein Wechsel lohnt.</p><p>Vielleicht lässt sich die monatliche Rate senken, und du hast jeden Monat wieder etwas mehr Luft. Oder du baust nebenbei Vermögen auf. Für Unerwartetes bleibt eine sofort verfügbare Rücklage wichtig, damit du nicht aufstocken musst. Was bei dir möglich ist, hängt von deinem Vertrag ab.</p></div><a class="btn outline" href="#contactForm" data-topic="Bestehenden Kredit überprüfen" data-cta="bestehend">Bestehenden Kredit prüfen lassen</a></div></div>
+  <div class="wrap"><div class="cpath"><figure class="inphoto"><img src="https://finanzberater-friedl.info/foto-kaffee-plaene.jpg" width="800" height="989" alt="Kaffeetasse und Notizbuch mit der Liste Pläne: Wohnung, Einrichtung, Zukunft" loading="lazy"></figure><div><h3>Du zahlst schon einen Kredit?</h3><p>Dann schauen wir uns an, was er dich insgesamt kostet und ob sich ein Wechsel lohnt.</p><p>Vielleicht lässt sich die monatliche Rate senken, und du hast jeden Monat wieder etwas mehr Luft. Oder du baust nebenbei Vermögen auf. Für Unerwartetes bleibt eine sofort verfügbare Rücklage wichtig, damit du nicht aufstocken musst. Was bei dir möglich ist, hängt von deinem Vertrag ab.</p></div><a class="btn outline" href="#contactForm" data-topic="Bestehenden Kredit überprüfen" data-cta="bestehend">Bestehenden Kredit prüfen lassen</a></div></div>
 </section>
 <!-- GO-LIVE: Antworten zu Provision, Reaktionszeit, Sparplan-Kosten und freiwilligem Sparplan vor Veröffentlichung bestätigen. -->
 <section class="section faq" id="fragen" aria-labelledby="faq-titel">
