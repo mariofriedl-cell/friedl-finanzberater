@@ -1,0 +1,336 @@
+THIRD-PARTY-LICENSES – finanzberater-friedl.info (Hauptseite index.html)
+Stand: 15.12.2026
+
+Diese Datei listet alle Ressourcen von Dritten, die die Hauptseite verwendet,
+und kennzeichnet offene Punkte, die noch geprüft werden müssen.
+
+======================================================================
+1. SCHRIFTARTEN
+======================================================================
+
+1.1 Fraunces (normal und kursiv, variable Schrift, Gewicht 100–900)
+  Dateien:            fonts/fraunces-var-normal.woff2
+                      fonts/fraunces-var-italic.woff2
+  Urheber:            The Fraunces Project Authors (Undercase Type,
+                      https://github.com/undercasetype/Fraunces)
+  Offizielle Quelle:  https://github.com/google/fonts/tree/main/ofl/fraunces
+  Lizenz:             SIL Open Font License, Version 1.1
+  Lizenztext:         https://github.com/google/fonts/blob/main/ofl/fraunces/OFL.txt
+                      (vollständig unten, Abschnitt 5)
+  Kommerzielle Nutzung: erlaubt, auch Einbettung als Webfont, ohne Gebühren
+  Copyright laut Schriftdatei:  "Copyright 2020 The Fraunces Project Authors
+                                (github.com/undercasetype/Fraunces)"
+  Copyright laut OFL.txt:       "Copyright 2018 The Fraunces Project Authors
+                                (https://github.com/undercasetype/Fraunces)"
+  Geprüft: Die Namenstabelle der Datei nennt OFL (https://scripts.sil.org/OFL)
+           als Lizenz und Version 1.000. Die Datei ist ein Teilsatz
+           (Subset, ca. 222 Zeichen). ä ö ü Ä Ö Ü ß € „ “ – … sind enthalten.
+  ZU PRÜFEN: Woher die WOFF2-Teilsätze ursprünglich stammen, ist im Repo nicht
+           dokumentiert (vorher Base64 in index.html). Lizenz und Urheber in
+           der Datei passen zur offiziellen Quelle. Die OFL erlaubt Teilsätze.
+           Empfehlung: bei Gelegenheit direkt von der offiziellen Quelle neu
+           erzeugen.
+
+1.2 Bricolage Grotesque (variable Schrift, Gewicht 200–800)
+  Datei:              fonts/bricolage-grotesque-var.woff2
+  Urheber:            The Bricolage Grotesque Project Authors (Atelier Triay,
+                      https://github.com/ateliertriay/bricolage)
+  Offizielle Quelle:  https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque
+  Lizenz:             SIL Open Font License, Version 1.1
+  Lizenztext:         https://github.com/google/fonts/blob/main/ofl/bricolagegrotesque/OFL.txt
+                      (vollständig unten, Abschnitt 5)
+  Kommerzielle Nutzung: erlaubt, auch Einbettung als Webfont, ohne Gebühren
+  Copyright:          "Copyright 2022 The Bricolage Grotesque Project Authors
+                      (https://github.com/ateliertriay/bricolage)"
+  Geprüft: Die Namenstabelle nennt OFL und Version 1.001. Teilsatz mit ca. 226
+           Zeichen, Umlaute, ß und € sind enthalten.
+  ZU PRÜFEN: Herkunft des Teilsatzes wie bei 1.1.
+
+Einbindung: Beide Schriften liegen lokal unter /fonts/ (in der Test-HTML als
+Base64 eingebettet). font-display: swap ist gesetzt. Systemschriften dienen als
+Fallback (Georgia/Times bzw. system-ui/Segoe UI/Roboto/Arial). Es gibt keine
+Verbindung zu fonts.googleapis.com, fonts.gstatic.com, Adobe Fonts oder einem
+anderen Schrift-CDN.
+
+Hinweis: Die alte Datei fonts.css (von Unterseiten genutzt, nicht von der
+Hauptseite) verweist auf weitere Schriften (Outfit, Playfair Display,
+Cormorant Garamond, EB Garamond, Lato, Bebas Neue), deren Dateien im Repo
+fehlen. Das betrifft die Hauptseite nicht.
+
+======================================================================
+2. ICONS, GRAFIKEN, TEXTUREN
+======================================================================
+
+- Linien-Icons (Haus, Diagramm, Uhr, Bank, Person, Ort, Lupe, Häkchen,
+  Pfeil) und die Grafik „Hausbank / Netzwerk“: selbst erstellt als Inline-SVG
+  für diese Website. Keine Icon-Bibliothek, keine Drittanbieter-Grafik.
+- Papiertexturen: auf der Hauptseite nicht mehr verwendet.
+- Keine Illustrationen, Stockfotos oder Animationsbibliotheken von Dritten.
+
+======================================================================
+3. FOTOS UND LOGOS
+======================================================================
+
+Die Hauptseite verwendet nur Fotos von Mario Friedl:
+- mario-friedl-schreibtisch-600/900.webp (Hero; Original am 15.12.2026 von
+  Mario bereitgestellt)
+- mario-friedl-berge-800.webp (Über mich)
+- mario-friedl-gespraech-800.webp (Kontakt)
+- logo-mf-monogramm.png, logo-mario-friedl.png (eigenes Logo)
+- og-mario-friedl.jpg (Vorschaubild für soziale Netzwerke)
+
+ZU PRÜFEN durch Mario: Wer hat die Fotos gemacht oder bearbeitet (Fotograf,
+Agentur, KI-Bearbeitung)? Liegen die Nutzungsrechte für eine gewerbliche
+Website vor? Bei Fotograf/Agentur ggf. Namensnennung ergänzen. Auf dem
+Gespräch-Foto sind weitere Personen zu sehen. Liegt deren Einverständnis vor?
+
+BILDQUELLEN-ÜBERSICHT (Stand 15.12.2026)
+Bild | Bereich | Urheber | Quelle | Lizenz / Hinweise
+mario-friedl-schreibtisch-600/900.webp | Hero | ZU PRÜFEN | von Mario bereitgestellt | Nutzungsrecht bestätigen
+mario-friedl-berge-800.webp | Über mich | ZU PRÜFEN | bestehende Website | Nutzungsrecht bestätigen
+mario-friedl-gespraech-800.webp | Kontakt | ZU PRÜFEN | bestehende Website | Einwilligung abgebildeter Personen bestätigen
+leistung-finanzierung-600/1200.webp | Kredit & Finanzierung | Ketut Subiyanto | Pexels, Datei pexels-ketut-subiyanto-4246007.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+leistung-geldanlage-600/1200.webp | Geldanlage & Wertpapiere | Karola G | Pexels, Datei pexels-karola-g-6328884.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+leistung-pension-600/1200.webp | Pensionsplanung | Kampus Production | Pexels, Datei pexels-kampus-8170257.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+leistung-gold-600/1200.webp | Gold & Edelmetalle | sejio402 | Pexels, Datei pexels-sejio402-29336321.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+leistung-kinder-600/1000.webp | Kindersparplan | Kampus Production | Pexels, Datei pexels-kampus-7854120.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+karriere-600/1000.webp | Karriere | silverkblack | Pexels, Datei pexels-silverkblack-36733362.jpg (von Mario bereitgestellt) | Pexels-Lizenz; Personen sind Modelle, nicht Teammitglieder
+veranstaltung-infoabend-600/1200.webp | Veranstaltungen | ZU PRÜFEN | eigenes Veranstaltungsfoto (von Mario bereitgestellt) | Einwilligung der erkennbaren Teilnehmenden einholen
+veranstaltung-seminar-600/1200.webp | Veranstaltungen | ZU PRÜFEN | eigenes Veranstaltungsfoto (von Mario bereitgestellt) | Einwilligung der erkennbaren Teilnehmenden einholen; Folie mit Zahlen bewusst weggeschnitten
+
+Pexels-Lizenz (https://www.pexels.com/license/): kostenlose kommerzielle
+Nutzung, Namensnennung nicht erforderlich, Bearbeitung (Zuschnitt) erlaubt.
+Nicht erlaubt: abgebildete Personen so darstellen, dass sie ein Produkt oder
+eine Dienstleistung empfehlen oder in einem negativen Licht erscheinen.
+Die Personen auf diesen Fotos sind Modelle, keine Kunden von Mario Friedl.
+ZU PRÜFEN: Pexels gibt keine Garantie für Model Releases. Fotograf und
+Bildnummer sind aus dem Dateinamen abgeleitet; vor Veröffentlichung auf der
+jeweiligen Pexels-Seite bestätigen und Screenshot der Lizenzseite ablegen.
+Kinderfoto (Kindersparplan) besonders prüfen.
+
+Für jedes neue Foto vor dem Einbau eintragen: Urheber, Quelle (Link),
+Lizenz, Model Release ja/nein, Einschränkungen für werbliche Nutzung.
+Bei Kinderfotos: Einwilligung der Erziehungsberechtigten nötig.
+Abgebildete Personen nicht als Kunden darstellen.
+
+Nicht mehr verwendet auf der Hauptseite, Herkunft unklar: graz-uhrturm-*.webp,
+immobilienfinanzierung-800.webp, geldanlage-800.webp, pensionsvorsorge-800.webp
+und weitere Themenbilder. Diese Bilder vor einer erneuten Verwendung prüfen.
+
+======================================================================
+4. SKRIPTE UND EXTERNE DIENSTE
+======================================================================
+
+- JavaScript-Bibliotheken / CSS-Frameworks: keine. Aller Code ist eigener
+  Code (index.html, consent.js).
+- consent.js: eigenes Einwilligungs-Skript (lokal).
+
+Externe Verbindungen der Hauptseite (Aufruf ohne Einwilligung im Browser geprüft am 15.12.2026, übrige Fälle laut Code):
+- Beim Aufruf ohne Einwilligung: keine. Alle Ressourcen kommen von der eigenen
+  Domain (GitHub Pages).
+- Nur nach Klick auf „Akzeptieren“: Google Analytics 4
+  (www.googletagmanager.com, www.google-analytics.com), Consent Mode.
+- Nur beim Absenden des Formulars: Formspree (formspree.io, USA). In der
+  Test-HTML ist das Formular deaktiviert.
+- Nur bei Klick: FMA-Vermittlerliste (www.fma.gv.at), tel:/mailto:-Links.
+- Hosting: GitHub Pages (GitHub Inc., USA), siehe Datenschutzerklärung.
+
+Es wurden keine neuen externen Dienste hinzugefügt.
+
+======================================================================
+5. LIZENZTEXTE (vollständig)
+======================================================================
+
+----------------------------------------------------------------------
+5.1 Fraunces – OFL.txt
+----------------------------------------------------------------------
+Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+----------------------------------------------------------------------
+5.2 Bricolage Grotesque – OFL.txt
+----------------------------------------------------------------------
+Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
