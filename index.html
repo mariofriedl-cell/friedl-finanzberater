@@ -397,6 +397,12 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .ph{display:flex;align-items:center;justify-content:center;width:100%;background:#E9DECB;border:1px dashed #B9A580;border-radius:var(--radius);text-align:center;color:#6B5A3A;font-size:.85rem;font-weight:600;padding:var(--s2)}
 .ph small{font-weight:400;font-size:.8rem}
 .kids-photo{grid-column:1 / span 5}
+.karriere{border-top:1px solid var(--line)}
+.karriere-photo{grid-column:1 / span 4}
+.karriere-photo .ph,.karriere-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
+.karriere-text{grid-column:6 / span 7;align-self:center}
+.karriere-text h2{margin:var(--s2) 0 var(--s3)}
+.karriere-text p{margin-bottom:var(--s3);color:var(--text-2);max-width:36em}
 .kids-photo .ph,.kids-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
 .kids-text{grid-column:7 / span 6;align-self:center}
 .kids-text h2{margin:var(--s2) 0 var(--s3)}
@@ -540,7 +546,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   body{font-size:16px}
   .sec{padding:var(--s8) 0}
   .hero{padding:var(--s4) 0 var(--s6)}
-  .hero-text,.hero-photo,.story-photo,.story-text,.kids-photo,.kids-text{grid-column:1 / -1}
+  .hero-text,.hero-photo,.story-photo,.story-text,.kids-photo,.kids-text,.karriere-photo,.karriere-text{grid-column:1 / -1}
+  .karriere-photo .ph,.karriere-img{aspect-ratio:21/9;margin-bottom:var(--s3)}
   .services{grid-template-columns:1fr}
   .kids-img{aspect-ratio:21/9;object-position:50% 60%;margin-bottom:var(--s3)}
   .hero-photo img{aspect-ratio:4/3;object-position:50% 22%}
@@ -605,6 +612,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
         <li><a href="#geschichte">Über mich</a></li>
         <li><a href="#ablauf">Ablauf</a></li>
         <li><a href="#faq">Fragen</a></li>
+        <li><a href="#karriere">Karriere</a></li>
         <li><a href="#kontakt" class="btn btn-gold">Kostenloses Erstgespräch anfragen</a></li>
       </ul>
     </nav>
@@ -623,6 +631,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   <a href="#geschichte">Über mich</a>
   <a href="#ablauf">Ablauf</a>
   <a href="#faq">Fragen</a>
+  <a href="#karriere">Karriere</a>
   <a href="#kontakt" class="btn btn-gold">Kostenloses Erstgespräch anfragen</a>
 </div>
 
@@ -970,6 +979,23 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
+<!-- ══ 10. KARRIERE ══ -->
+<section class="sec karriere" id="karriere">
+  <div class="wrap">
+    <div class="grid">
+      <div class="karriere-photo">
+        <div class="ph" role="img" aria-label="Platzhalter für ein Foto zum Thema Karriere"><span>Platzhalter · Foto folgt<br><small>Bild zum Thema Karriere</small></span></div>
+      </div>
+      <div class="karriere-text">
+        <p class="eyebrow">Karriere in der Finanzbranche</p>
+        <h2>Schon einmal an einen <span class="h-em">Berufswechsel gedacht?</span></h2>
+        <p>Ich baue mein Team im Vertrieb weiter aus und suche laufend Menschen, die in der Finanzbranche arbeiten möchten. Ob das zu Ihnen passt, finden Sie mit ein paar kurzen Fragen im Karriere-Check heraus.</p>
+        <span class="soon" aria-disabled="true">Zum Karriere-Check <small>Seite folgt</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- ══ FOOTER ══ -->
@@ -986,7 +1012,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
         <span>Wertpapiere &amp; Geldanlage<small>folgt</small></span>
         <span>Pension &amp; Vorsorge<small>folgt</small></span>
         <span>Gold &amp; Edelmetalle<small>folgt</small></span>
-        <span>Karriere im Team<small>folgt</small></span>
+        <a href="#karriere">Karriere im Team</a>
       </div>
       <div class="footer-col">
         <h3>Kontakt</h3>
