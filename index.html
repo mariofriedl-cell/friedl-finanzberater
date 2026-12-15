@@ -397,12 +397,15 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .ph{display:flex;align-items:center;justify-content:center;width:100%;background:#E9DECB;border:1px dashed #B9A580;border-radius:var(--radius);text-align:center;color:#6B5A3A;font-size:.85rem;font-weight:600;padding:var(--s2)}
 .ph small{font-weight:400;font-size:.8rem}
 .kids-photo{grid-column:1 / span 5}
-.karriere{border-top:1px solid var(--line)}
-.karriere-photo{grid-column:1 / span 4}
+.karriere-photo{grid-column:1 / span 6}
 .karriere-photo .ph,.karriere-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
-.karriere-text{grid-column:6 / span 7;align-self:center}
+.karriere-text{grid-column:8 / span 5;align-self:center}
 .karriere-text h2{margin:var(--s2) 0 var(--s3)}
-.karriere-text p{margin-bottom:var(--s3);color:var(--text-2);max-width:36em}
+.karriere-text p{margin-bottom:var(--s3);color:var(--on-dark-2);max-width:36em}
+.karriere-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:var(--s2)}
+.karriere-cta small{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.btn.is-soon{cursor:default}
+.btn.is-soon:hover{background:var(--gold);transform:none}
 .kids-photo .ph,.kids-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
 .kids-text{grid-column:7 / span 6;align-self:center}
 .kids-text h2{margin:var(--s2) 0 var(--s3)}
@@ -707,7 +710,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 2b. KINDERSPARPLAN ══ -->
+<!-- ══ 3. KINDERSPARPLAN ══ -->
 <section class="sec kids" id="kindersparplan">
   <div class="wrap">
     <div class="grid">
@@ -725,7 +728,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 3. KUNDENVORTEILE ══ -->
+<!-- ══ 4. KUNDENVORTEILE ══ -->
 <section class="sec dark" id="vorteile">
   <div class="wrap">
     <div class="sec-head">
@@ -768,7 +771,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 4. VERGLEICH HAUSBANK ══ -->
+<!-- ══ 5. VERGLEICH HAUSBANK ══ -->
 <section class="sec" id="vergleich">
   <div class="wrap">
     <div class="sec-head">
@@ -820,7 +823,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 5. KUNDENSTIMMEN ══ -->
+<!-- ══ 6. KUNDENSTIMMEN ══ -->
 <section class="sec bg-beige" id="stimmen">
   <div class="wrap">
     <div class="sec-head">
@@ -844,7 +847,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 6. PERSÖNLICHE GESCHICHTE ══ -->
+<!-- ══ 7. PERSÖNLICHE GESCHICHTE ══ -->
 <section class="sec story" id="geschichte">
   <div class="wrap">
     <div class="grid">
@@ -864,7 +867,25 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 7. ABLAUF ══ -->
+<!-- ══ 8. KARRIERE ══ -->
+<section class="sec dark karriere" id="karriere">
+  <div class="wrap">
+    <div class="grid">
+      <div class="karriere-photo">
+        <img class="karriere-img" src="karriere-1000.webp" srcset="karriere-600.webp 600w, karriere-1000.webp 1000w" sizes="(max-width:768px) 100vw, 45vw" width="1000" height="750" alt="Zwei Kollegen im Gespräch in einem Büro" loading="lazy" decoding="async">
+      </div>
+      <div class="karriere-text">
+        <p class="eyebrow">Karriere in der Finanzbranche</p>
+        <h2>Wäre die Finanzbranche <span class="h-em">etwas für Sie?</span></h2>
+        <p>Ich baue mein Team weiter aus und suche Menschen, die gerne mit anderen Menschen arbeiten und sich für Finanzen interessieren.</p>
+        <p>Ob die Tätigkeit etwas für Sie sein könnte, können Sie mit ein paar kurzen Fragen herausfinden.</p>
+        <p class="karriere-cta"><span class="btn btn-gold is-soon" aria-disabled="true">Zum Karriere-Check</span> <small>Seite folgt</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 9. ABLAUF ══ -->
 <section class="sec" id="ablauf">
   <div class="wrap">
     <div class="sec-head">
@@ -891,7 +912,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 8. FAQ ══ -->
+<!-- ══ 10. FAQ ══ -->
 <section class="sec faq" id="faq">
   <div class="wrap">
     <div class="grid">
@@ -918,7 +939,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 9. KONTAKT ══ -->
+<!-- ══ 11. KONTAKT ══ -->
 <section class="sec bg-beige contact" id="kontakt">
   <div class="wrap">
     <div class="grid">
@@ -974,23 +995,6 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
           <button type="submit" class="btn btn-primary">Kostenloses Erstgespräch anfragen</button>
           <p class="req-note"><span class="req">*</span> Pflichtfeld</p>
         </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ 10. KARRIERE ══ -->
-<section class="sec karriere" id="karriere">
-  <div class="wrap">
-    <div class="grid">
-      <div class="karriere-photo">
-        <div class="ph" role="img" aria-label="Platzhalter für ein Foto zum Thema Karriere"><span>Platzhalter · Foto folgt<br><small>Bild zum Thema Karriere</small></span></div>
-      </div>
-      <div class="karriere-text">
-        <p class="eyebrow">Karriere in der Finanzbranche</p>
-        <h2>Schon einmal an einen <span class="h-em">Berufswechsel gedacht?</span></h2>
-        <p>Ich baue mein Team im Vertrieb weiter aus und suche laufend Menschen, die in der Finanzbranche arbeiten möchten. Ob das zu Ihnen passt, finden Sie mit ein paar kurzen Fragen im Karriere-Check heraus.</p>
-        <span class="soon" aria-disabled="true">Zum Karriere-Check <small>Seite folgt</small></span>
       </div>
     </div>
   </div>
