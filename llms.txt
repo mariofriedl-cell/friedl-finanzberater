@@ -17,11 +17,10 @@
 
 ## Wichtige Seiten
 
-- [Startseite und FAQ](https://finanzberater-friedl.info/): Leistungen, Ablauf, häufige Fragen, Kontakt
-- [Raus aus den Schulden](https://finanzberater-friedl.info/raus-aus-den-schulden.html): Schulden ordnen und gleichzeitig Vermögen aufbauen
-- [Umschuldung und Immobilienfinanzierung Graz](https://finanzberater-friedl.info/immobilienfinanzierung-graz.html)
-- [Pensionslücke berechnen](https://finanzberater-friedl.info/pensionsluecke.html)
-- [Historischer Inflationsrechner Österreich](https://finanzberater-friedl.info/historischer-inflationsrechner.html)
+- [Startseite](https://finanzberater-friedl.info/): was Mario Friedl macht, Ablauf, häufige Fragen, Kontakt
+- [Wertpapiere](https://finanzberater-friedl.info/wertpapiere.html): Sparplan und Geldanlage mit Chancen und Risiken
+- [Kredit & Finanzierung](https://finanzberater-friedl.info/kredit-finanzierung.html): Wohnkredit und Umschuldung, Vergleich von 15+ Banken
+- [Pension](https://finanzberater-friedl.info/pension.html): Pensionslücke verstehen und vorsorgen
 
 ## Rechtliches
 
