@@ -405,6 +405,23 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .karriere-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:var(--s2)}
 .karriere-cta small{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .btn.is-soon{cursor:default}
+.events{border-top:1px solid var(--line)}
+.event-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s6)}
+.event{display:flex;flex-direction:column}
+.event img.svc-photo{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:var(--radius);margin-bottom:var(--s3)}
+.event .cat{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7C5E25;margin-bottom:var(--s1)}
+.event h3{margin-bottom:var(--s2)}
+.event-desc{color:var(--text-2);margin-bottom:var(--s2);flex:1}
+.event-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 var(--s3);padding:var(--s2) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.95rem}
+.event-meta[hidden]{display:none}
+.event-meta dt{font-weight:600;color:var(--tanne)}
+.event-meta dd{margin:0;color:var(--text-2)}
+.event-next{font-size:.95rem;color:var(--text-2);margin-bottom:var(--s3);padding-left:12px;border-left:2px solid var(--gold)}
+.event-cta{align-self:flex-start}
+.event-teaser{margin-top:var(--s2);font-size:.95rem}
+.event-teaser a{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:8px;color:var(--text);text-decoration:none}
+.event-teaser-tag{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7C5E25;border:1px solid var(--line);border-radius:3px;padding:2px 6px}
+.event-teaser-more{font-weight:600;color:var(--tanne);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 .btn.is-soon:hover{background:var(--gold);transform:none}
 .kids-photo .ph,.kids-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
 .kids-text{grid-column:7 / span 6;align-self:center}
@@ -552,6 +569,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   .hero-text,.hero-photo,.story-photo,.story-text,.kids-photo,.kids-text,.karriere-photo,.karriere-text{grid-column:1 / -1}
   .karriere-photo .ph,.karriere-img{aspect-ratio:21/9;margin-bottom:var(--s3)}
   .services{grid-template-columns:1fr}
+  .event-cards{grid-template-columns:1fr}
   .kids-img{aspect-ratio:21/9;object-position:50% 60%;margin-bottom:var(--s3)}
   .hero-photo img{aspect-ratio:4/3;object-position:50% 22%}
   .trust ul{grid-template-columns:1fr}
@@ -615,6 +633,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
         <li><a href="#geschichte">Über mich</a></li>
         <li><a href="#ablauf">Ablauf</a></li>
         <li><a href="#faq">Fragen</a></li>
+        <li><a href="#veranstaltungen">Veranstaltungen</a></li>
         <li><a href="#karriere">Karriere</a></li>
         <li><a href="#kontakt" class="btn btn-gold">Kostenloses Erstgespräch anfragen</a></li>
       </ul>
@@ -634,6 +653,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   <a href="#geschichte">Über mich</a>
   <a href="#ablauf">Ablauf</a>
   <a href="#faq">Fragen</a>
+  <a href="#veranstaltungen">Veranstaltungen</a>
   <a href="#karriere">Karriere</a>
   <a href="#kontakt" class="btn btn-gold">Kostenloses Erstgespräch anfragen</a>
 </div>
@@ -665,6 +685,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
         <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Persönlich in Graz, telefonisch und online</span></li>
       </ul>
     </div>
+    <p class="event-teaser"><a href="#veranstaltungen"><span class="event-teaser-tag">Veranstaltungen</span> <span id="eventTeaserText">Jeden Monat in Graz: Infoabende und Business-Seminare.</span> <span class="event-teaser-more">Mehr erfahren</span></a></p>
   </div>
 </section>
 
@@ -867,7 +888,38 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 8. KARRIERE ══ -->
+<!-- ══ 8. VERANSTALTUNGEN ══ -->
+<section class="sec events" id="veranstaltungen">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Persönlich in Graz · Jeden Monat</p>
+      <h2>Manches bespricht man <span class="h-em">besser persönlich.</span></h2>
+      <p class="lead">Einmal im Monat veranstalten wir in Graz Seminare und Infoabende. Eine Gelegenheit, Fragen zu stellen, Neues zu erfahren und uns persönlich kennenzulernen.</p>
+    </div>
+    <div class="event-cards">
+      <article class="event" data-typ="infoabend">
+        <img class="svc-photo" src="veranstaltung-infoabend-1200.webp" srcset="veranstaltung-infoabend-600.webp 600w, veranstaltung-infoabend-1200.webp 1200w" sizes="(max-width:768px) 100vw, 45vw" width="1200" height="514" alt="Vortrag bei einem Infoabend in einem Seminarraum in Graz" loading="lazy" decoding="async">
+        <p class="cat">Infoabend</p>
+        <h3>Für alle, die sich für ihre Finanzen interessieren</h3>
+        <p class="event-desc">An diesen Abenden geht es um Themen rund um Geld, Finanzierung und Vorsorge. Sie können zuhören, Ihre Fragen stellen und uns kennenlernen.</p>
+        <dl class="event-meta" hidden></dl>
+        <p class="event-next">Der nächste Termin wird bald bekannt gegeben.</p>
+        <a href="#kontakt" class="btn btn-primary event-cta" data-thema="Infoabend">Für den Infoabend vormerken</a>
+      </article>
+      <article class="event" data-typ="seminar">
+        <img class="svc-photo" src="veranstaltung-seminar-1200.webp" srcset="veranstaltung-seminar-600.webp 600w, veranstaltung-seminar-1200.webp 1200w" sizes="(max-width:768px) 100vw, 45vw" width="1200" height="514" alt="Teilnehmende bei einem Business-Seminar" loading="lazy" decoding="async">
+        <p class="cat">Business-Seminar</p>
+        <h3>Für alle, die sich beruflich für die Finanzbranche interessieren</h3>
+        <p class="event-desc">Hier geht es um die Arbeit in der Finanzbranche und darum, wie unsere Zusammenarbeit im Alltag aussieht.</p>
+        <dl class="event-meta" hidden></dl>
+        <p class="event-next">Der nächste Termin wird bald bekannt gegeben.</p>
+        <a href="#kontakt" class="btn btn-primary event-cta" data-thema="Business-Seminar">Für das Seminar vormerken</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 9. KARRIERE ══ -->
 <section class="sec dark karriere" id="karriere">
   <div class="wrap">
     <div class="grid">
@@ -885,7 +937,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 9. ABLAUF ══ -->
+<!-- ══ 10. ABLAUF ══ -->
 <section class="sec" id="ablauf">
   <div class="wrap">
     <div class="sec-head">
@@ -912,7 +964,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 10. FAQ ══ -->
+<!-- ══ 11. FAQ ══ -->
 <section class="sec faq" id="faq">
   <div class="wrap">
     <div class="grid">
@@ -939,7 +991,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<!-- ══ 11. KONTAKT ══ -->
+<!-- ══ 12. KONTAKT ══ -->
 <section class="sec bg-beige contact" id="kontakt">
   <div class="wrap">
     <div class="grid">
@@ -984,6 +1036,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
               <option>Pensionsplanung</option>
               <option>Kindersparplan</option>
               <option>Gold &amp; Edelmetalle</option>
+              <option>Infoabend</option>
+              <option>Business-Seminar</option>
               <option>Allgemeines Erstgespräch</option>
             </select>
           </div>
@@ -1051,6 +1105,42 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   wrap.addEventListener('mouseleave',function(){if(window.matchMedia('(hover:hover)').matches){byHover=false;set(false);}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){set(false);btn.focus();}});
   document.addEventListener('click',function(e){if(!wrap.contains(e.target))set(false);});
+})();
+
+/* ══ VERANSTALTUNGEN: hier Termine eintragen ══
+   Ein Eintrag pro Termin. typ: "infoabend" oder "seminar". datum: JJJJ-MM-TT.
+   Abgelaufene Termine werden automatisch ausgeblendet. Ohne künftigen Termin
+   erscheint "Der nächste Termin wird bald bekannt gegeben."
+   Beispiel:
+   {typ:"infoabend", titel:"Infoabend", datum:"2027-01-21", uhrzeit:"18:30 Uhr",
+    ort:"Herrgottwiesgasse 119/1, 8020 Graz", thema:"…", beschreibung:"…",
+    bedingungen:"Anmeldung erforderlich", gebuehr:"kostenlos", anmeldung:"#kontakt"} */
+var VERANSTALTUNGEN = [];
+
+(function(){
+  var heute=new Date(); heute.setHours(0,0,0,0);
+  function fmt(d){return d.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+  function naechster(typ){
+    return VERANSTALTUNGEN.filter(function(e){return e.typ===typ&&e.datum&&new Date(e.datum+'T00:00:00')>=heute;})
+      .sort(function(a,b){return a.datum<b.datum?-1:1;})[0];
+  }
+  var naechste=[];
+  document.querySelectorAll('.event[data-typ]').forEach(function(card){
+    var e=naechster(card.getAttribute('data-typ')); if(!e) return;
+    naechste.push(e);
+    var dl=card.querySelector('.event-meta'), rows=[['Datum',fmt(new Date(e.datum+'T00:00:00'))],['Uhrzeit',e.uhrzeit],['Ort',e.ort],['Thema',e.thema],['Teilnahme',e.bedingungen],['Kosten',e.gebuehr]];
+    rows.forEach(function(r){if(!r[1])return;var dt=document.createElement('dt');dt.textContent=r[0];var dd=document.createElement('dd');dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd);});
+    dl.hidden=false;
+    if(e.titel) card.querySelector('h3').textContent=e.titel;
+    if(e.beschreibung) card.querySelector('.event-desc').textContent=e.beschreibung;
+    card.querySelector('.event-next').hidden=true;
+    if(e.anmeldung) card.querySelector('.event-cta').setAttribute('href',e.anmeldung);
+  });
+  if(naechste.length){
+    naechste.sort(function(a,b){return a.datum<b.datum?-1:1;});
+    var n=naechste[0], t=document.getElementById('eventTeaserText');
+    if(t) t.textContent='Nächster '+(n.typ==='seminar'?'Business-Seminar':'Infoabend')+' in Graz: '+fmt(new Date(n.datum+'T00:00:00'))+'.';
+  }
 })();
 
 /* Buttons mit data-thema wählen das Thema im Formular vor */
