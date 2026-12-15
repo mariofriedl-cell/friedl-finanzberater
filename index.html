@@ -393,11 +393,11 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .services{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s8) var(--s6)}
 .service{display:flex;flex-direction:column}
 .service .ico{width:22px;height:22px;color:var(--gold-d);margin-right:10px;vertical-align:-5px}
-.service .ph,.service img.svc-photo{aspect-ratio:21/9;margin-bottom:var(--s3)}
+.service .ph,.service img.svc-photo{width:100%;height:auto;object-fit:cover;border-radius:var(--radius);aspect-ratio:21/9;margin-bottom:var(--s3)}
 .ph{display:flex;align-items:center;justify-content:center;width:100%;background:#E9DECB;border:1px dashed #B9A580;border-radius:var(--radius);text-align:center;color:#6B5A3A;font-size:.85rem;font-weight:600;padding:var(--s2)}
 .ph small{font-weight:400;font-size:.8rem}
 .kids-photo{grid-column:1 / span 5}
-.kids-photo .ph{aspect-ratio:4/3}
+.kids-photo .ph,.kids-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
 .kids-text{grid-column:7 / span 6;align-self:center}
 .kids-text h2{margin:var(--s2) 0 var(--s3)}
 .kids-text p{margin-bottom:var(--s2);color:var(--text-2)}
@@ -665,14 +665,14 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
     </div>
     <div class="services">
       <article class="service">
-        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: Paar vor dem eigenen Zuhause"><span>Platzhalter · Foto folgt<br><small>Motiv: Paar vor dem eigenen Haus, österreichische Umgebung</small></span></div>
+        <img class="svc-photo" src="leistung-finanzierung-1200.webp" srcset="leistung-finanzierung-600.webp 600w, leistung-finanzierung-1200.webp 1200w" sizes="(max-width:768px) 100vw, 45vw" width="1200" height="514" alt="Ein Paar packt nach dem Umzug Kartons in der neuen Wohnung aus" loading="lazy" decoding="async">
         <p class="cat"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Kredit &amp; Finanzierung</p>
         <h3>Gibt es eine Finanzierung, die besser zu mir passt?</h3>
         <p>Für Ihr Eigenheim, eine größere Anschaffung oder einen bestehenden Kredit vergleiche ich immer mehrere Banken aus meinem Partnernetzwerk. Wir rechnen gemeinsam durch, was Sie der Kredit insgesamt kostet. Und Finanzierung muss nicht immer gleich ablaufen: Es gibt auch einen anderen Weg, Ihr Zuhause zu finanzieren.</p>
         <span class="soon" aria-disabled="true">Zur Finanzierungsseite <small>Seite folgt</small></span>
       </article>
       <article class="service">
-        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: Paar bei der gemeinsamen Planung"><span>Platzhalter · Foto folgt<br><small>Motiv: Paar plant entspannt gemeinsam am Küchentisch</small></span></div>
+        <img class="svc-photo" src="leistung-geldanlage-1200.webp" srcset="leistung-geldanlage-600.webp 600w, leistung-geldanlage-1200.webp 1200w" sizes="(max-width:768px) 100vw, 45vw" width="1200" height="514" alt="Ein Mann sitzt auf der Couch und schreibt seine Ausgaben auf" loading="lazy" decoding="async">
         <p class="cat"><svg class="ico" aria-hidden="true"><use href="#i-grow"/></svg>Geldanlage &amp; Wertpapiere</p>
         <h3>Was mache ich mit meinem ersparten Geld?</h3>
         <p>Geld am Sparbuch verliert durch die Inflation oft an Kaufkraft. Mit Investmentfonds können Sie nach und nach Vermögen aufbauen, auch mit kleineren monatlichen Beträgen. Fonds können aber auch an Wert verlieren, und sie kosten Gebühren. Beides erkläre ich Ihnen, bevor Sie sich entscheiden.</p>
@@ -680,14 +680,14 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
         <span class="soon" aria-disabled="true">Wie Fonds funktionieren <small>Seite folgt</small></span>
       </article>
       <article class="service">
-        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: älteres Paar beim Wandern"><span>Platzhalter · Foto folgt<br><small>Motiv: älteres Paar beim Wandern in den Bergen</small></span></div>
+        <img class="svc-photo" src="leistung-pension-1200.webp" srcset="leistung-pension-600.webp 600w, leistung-pension-1200.webp 1200w" sizes="(max-width:768px) 100vw, 45vw" width="1200" height="514" alt="Ein älteres Paar stößt am Strand miteinander an" loading="lazy" decoding="async">
         <p class="cat"><svg class="ico" aria-hidden="true"><use href="#i-time"/></svg>Pensionsplanung</p>
         <h3>Wie viel bleibt mir später in der Pension?</h3>
         <p>Wir schauen uns gemeinsam Ihr Pensionskonto an und rechnen, wie viel Sie im Ruhestand für das Leben brauchen, das Sie sich vorstellen. Dann sehen Sie, ob eine Lücke entstehen könnte und was Sie heute schon dafür tun können.</p>
         <span class="soon" aria-disabled="true">Zur Pensionsseite <small>Seite folgt</small></span>
       </article>
       <article class="service">
-        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: kleiner Goldbarren in einer Hand"><span>Platzhalter · Foto folgt<br><small>Motiv: kleiner Goldbarren in einer Hand, Tageslicht, Holz oder Leinen</small></span></div>
+        <img class="svc-photo" src="leistung-gold-1200.webp" srcset="leistung-gold-600.webp 600w, leistung-gold-1200.webp 1200w" sizes="(max-width:768px) 100vw, 45vw" width="1200" height="514" alt="Nahaufnahme von Goldbarren" loading="lazy" decoding="async">
         <p class="cat"><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg>Gold &amp; Edelmetalle</p>
         <h3>Nicht alles, was Sie besitzen, muss auf einem Konto stehen.</h3>
         <p>Manche möchten einen Teil ihres Vermögens auch außerhalb von Sparbuch und Depot haben. Physisches Gold ist eine Möglichkeit dafür. Ich erkläre Ihnen, worauf es beim Kauf ankommt, was Kauf, Verkauf und Aufbewahrung kosten und dass auch der Goldpreis schwankt.</p>
@@ -702,7 +702,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   <div class="wrap">
     <div class="grid">
       <div class="kids-photo">
-        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: Elternteil mit Kind beim Spazierengehen"><span>Platzhalter · Foto folgt<br><small>Motiv: Mutter oder Vater mit Kind beim Spaziergang, natürliches Licht</small></span></div>
+        <img class="kids-img" src="leistung-kinder-1000.webp" srcset="leistung-kinder-600.webp 600w, leistung-kinder-1000.webp 1000w" sizes="(max-width:768px) 100vw, 40vw" width="1000" height="750" alt="Ein Großvater gärtnert mit zwei Kindern im Park" loading="lazy" decoding="async">
       </div>
       <div class="kids-text">
         <p class="eyebrow">Kindersparplan</p>

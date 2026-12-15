@@ -89,11 +89,21 @@ Bild | Bereich | Urheber | Quelle | Lizenz / Hinweise
 mario-friedl-schreibtisch-600/900.webp | Hero | ZU PRÜFEN | von Mario bereitgestellt | Nutzungsrecht bestätigen
 mario-friedl-berge-800.webp | Über mich | ZU PRÜFEN | bestehende Website | Nutzungsrecht bestätigen
 mario-friedl-gespraech-800.webp | Kontakt | ZU PRÜFEN | bestehende Website | Einwilligung abgebildeter Personen bestätigen
-PLATZHALTER Kredit & Finanzierung | Leistungen | - | - | Foto folgt (Motiv: Paar vor dem eigenen Haus)
-PLATZHALTER Geldanlage & Wertpapiere | Leistungen | - | - | Foto folgt (Motiv: Paar plant gemeinsam)
-PLATZHALTER Pensionsplanung | Leistungen | - | - | Foto folgt (Motiv: älteres Paar beim Wandern)
-PLATZHALTER Gold & Edelmetalle | Leistungen | - | - | Foto folgt (Motiv: Goldbarren in der Hand)
-PLATZHALTER Kindersparplan | Kindersparplan | - | - | Foto folgt (Motiv: Elternteil mit Kind)
+leistung-finanzierung-600/1200.webp | Kredit & Finanzierung | cottonbro studio | Pexels, Datei pexels-cottonbro-4569291.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+leistung-geldanlage-600/1200.webp | Geldanlage & Wertpapiere | Karola G | Pexels, Datei pexels-karola-g-6328884.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+leistung-pension-600/1200.webp | Pensionsplanung | Kampus Production | Pexels, Datei pexels-kampus-8170257.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+leistung-gold-600/1200.webp | Gold & Edelmetalle | sejio402 | Pexels, Datei pexels-sejio402-29336321.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+leistung-kinder-600/1000.webp | Kindersparplan | Kampus Production | Pexels, Datei pexels-kampus-7854120.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+
+Pexels-Lizenz (https://www.pexels.com/license/): kostenlose kommerzielle
+Nutzung, Namensnennung nicht erforderlich, Bearbeitung (Zuschnitt) erlaubt.
+Nicht erlaubt: abgebildete Personen so darstellen, dass sie ein Produkt oder
+eine Dienstleistung empfehlen oder in einem negativen Licht erscheinen.
+Die Personen auf diesen Fotos sind Modelle, keine Kunden von Mario Friedl.
+ZU PRÜFEN: Pexels gibt keine Garantie für Model Releases. Fotograf und
+Bildnummer sind aus dem Dateinamen abgeleitet; vor Veröffentlichung auf der
+jeweiligen Pexels-Seite bestätigen und Screenshot der Lizenzseite ablegen.
+Kinderfoto (Kindersparplan) besonders prüfen.
 
 Für jedes neue Foto vor dem Einbau eintragen: Urheber, Quelle (Link),
 Lizenz, Model Release ja/nein, Einschränkungen für werbliche Nutzung.
