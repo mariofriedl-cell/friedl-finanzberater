@@ -390,9 +390,18 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .ico{flex:none;width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* Leistungen */
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6)}
-.service{display:flex;flex-direction:column;border-top:2px solid var(--tanne);padding-top:var(--s4)}
-.service .ico{width:40px;height:40px;color:var(--gold-d);margin-bottom:var(--s3)}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s8) var(--s6)}
+.service{display:flex;flex-direction:column}
+.service .ico{width:22px;height:22px;color:var(--gold-d);margin-right:10px;vertical-align:-5px}
+.service .ph,.service img.svc-photo{aspect-ratio:3/2;margin-bottom:var(--s3)}
+.ph{display:flex;align-items:center;justify-content:center;width:100%;background:#E9DECB;border:1px dashed #B9A580;border-radius:var(--radius);text-align:center;color:#6B5A3A;font-size:.85rem;font-weight:600;padding:var(--s2)}
+.ph small{font-weight:400;font-size:.8rem}
+.kids-photo{grid-column:1 / span 7}
+.kids-photo .ph{aspect-ratio:4/3}
+.kids-text{grid-column:9 / span 4;align-self:center}
+.kids-text h2{margin:var(--s2) 0 var(--s3)}
+.kids-text p{margin-bottom:var(--s2);color:var(--text-2)}
+.kids-text .btn{margin-top:var(--s2)}
 .service .cat{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);margin-bottom:var(--s1)}
 .service h3{margin-bottom:var(--s2)}
 .service p:not(.cat){color:var(--text-2);margin-bottom:var(--s3);flex:1}
@@ -531,7 +540,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   body{font-size:16px}
   .sec{padding:var(--s8) 0}
   .hero{padding:var(--s4) 0 var(--s6)}
-  .hero-text,.hero-photo,.story-photo,.story-text{grid-column:1 / -1}
+  .hero-text,.hero-photo,.story-photo,.story-text,.kids-photo,.kids-text{grid-column:1 / -1}
+  .services{grid-template-columns:1fr}
   .hero-photo img{aspect-ratio:4/3;object-position:50% 22%}
   .trust ul{grid-template-columns:1fr}
   .trust li + li{border-left:0;border-top:1px solid var(--line)}
@@ -586,6 +596,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
             <li>Immobilienfinanzierung <small>folgt</small></li>
             <li>Konsumkredit <small>folgt</small></li>
             <li>Wertpapiere &amp; Geldanlage <small>folgt</small></li>
+            <li>Kindersparplan <small>folgt</small></li>
             <li>Pension &amp; Vorsorge <small>folgt</small></li>
             <li>Gold &amp; Edelmetalle <small>folgt</small></li>
           </ul>
@@ -605,6 +616,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   <span>Immobilienfinanzierung <small>folgt</small></span>
   <span>Konsumkredit <small>folgt</small></span>
   <span>Wertpapiere &amp; Geldanlage <small>folgt</small></span>
+  <span>Kindersparplan <small>folgt</small></span>
   <span>Pension &amp; Vorsorge <small>folgt</small></span>
   <span>Gold &amp; Edelmetalle <small>folgt</small></span>
   <a href="#geschichte">Über mich</a>
@@ -649,31 +661,56 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
     <div class="sec-head">
       <p class="eyebrow">Leistungen</p>
       <h2>Wobei ich Ihnen <span class="h-em">helfen kann.</span></h2>
-      <p class="lead">Drei Bereiche, in denen ich arbeite. Zu jedem gibt es bald eine eigene Seite mit mehr Details.</p>
+      <p class="lead">Das sind die vier Bereiche, in denen ich arbeite. Zu jedem gibt es bald eine eigene Seite mit mehr Details.</p>
     </div>
     <div class="services">
       <article class="service">
-        <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
-        <p class="cat">Kredit &amp; Finanzierung</p>
+        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: Paar vor dem eigenen Zuhause"><span>Platzhalter · Foto folgt<br><small>Motiv: Paar vor dem eigenen Haus, österreichische Umgebung</small></span></div>
+        <p class="cat"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Kredit &amp; Finanzierung</p>
         <h3>Gibt es eine Finanzierung, die besser zu mir passt?</h3>
-        <p>Für Ihr Eigenheim, eine größere Anschaffung oder einen bestehenden Kredit schaue ich, was die Banken in meinem Netzwerk anbieten. Wir rechnen gemeinsam durch, was Sie der Kredit insgesamt kostet. Und Finanzierung muss nicht immer gleich ablaufen: Es gibt auch einen anderen Weg, Ihr Zuhause zu finanzieren.</p>
+        <p>Für Ihr Eigenheim, eine größere Anschaffung oder einen bestehenden Kredit vergleiche ich immer mehrere Banken aus meinem Partnernetzwerk. Wir rechnen gemeinsam durch, was Sie der Kredit insgesamt kostet. Und Finanzierung muss nicht immer gleich ablaufen: Es gibt auch einen anderen Weg, Ihr Zuhause zu finanzieren.</p>
         <span class="soon" aria-disabled="true">Zur Finanzierungsseite <small>Seite folgt</small></span>
       </article>
       <article class="service">
-        <svg class="ico" aria-hidden="true"><use href="#i-grow"/></svg>
-        <p class="cat">Geldanlage &amp; Wertpapiere</p>
+        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: Paar bei der gemeinsamen Planung"><span>Platzhalter · Foto folgt<br><small>Motiv: Paar plant entspannt gemeinsam am Küchentisch</small></span></div>
+        <p class="cat"><svg class="ico" aria-hidden="true"><use href="#i-grow"/></svg>Geldanlage &amp; Wertpapiere</p>
         <h3>Was mache ich mit meinem ersparten Geld?</h3>
         <p>Geld am Sparbuch verliert durch die Inflation oft an Kaufkraft. Mit Investmentfonds können Sie Schritt für Schritt Vermögen aufbauen, auch mit kleineren monatlichen Beträgen. Fonds können aber auch an Wert verlieren, und sie kosten Gebühren. Beides erkläre ich Ihnen, bevor Sie sich entscheiden.</p>
         <p class="service-legal">Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG.</p>
         <span class="soon" aria-disabled="true">Wie Fonds funktionieren <small>Seite folgt</small></span>
       </article>
       <article class="service">
-        <svg class="ico" aria-hidden="true"><use href="#i-time"/></svg>
-        <p class="cat">Pensionsplanung</p>
+        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: älteres Paar beim Wandern"><span>Platzhalter · Foto folgt<br><small>Motiv: älteres Paar beim Wandern in den Bergen</small></span></div>
+        <p class="cat"><svg class="ico" aria-hidden="true"><use href="#i-time"/></svg>Pensionsplanung</p>
         <h3>Wie viel bleibt mir später in der Pension?</h3>
-        <p>Wir schauen uns gemeinsam Ihr Pensionskonto an und rechnen, wie viel Sie im Ruhestand voraussichtlich brauchen. Dann sehen Sie, ob eine Lücke entstehen könnte und was Sie heute schon dafür tun können.</p>
+        <p>Wir schauen uns gemeinsam Ihr Pensionskonto an und rechnen, wie viel Sie im Ruhestand für das Leben brauchen, das Sie sich vorstellen. Dann sehen Sie, ob eine Lücke entstehen könnte und was Sie heute schon dafür tun können.</p>
         <span class="soon" aria-disabled="true">Zur Pensionsseite <small>Seite folgt</small></span>
       </article>
+      <article class="service">
+        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: kleiner Goldbarren in einer Hand"><span>Platzhalter · Foto folgt<br><small>Motiv: kleiner Goldbarren in einer Hand, Tageslicht, Holz oder Leinen</small></span></div>
+        <p class="cat"><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg>Gold &amp; Edelmetalle</p>
+        <h3>Nicht alles, was Sie besitzen, muss auf einem Konto stehen.</h3>
+        <p>Manche möchten einen Teil ihres Vermögens auch außerhalb von Sparbuch und Depot haben. Physisches Gold ist eine Möglichkeit dafür. Ich erkläre Ihnen, worauf es beim Kauf ankommt, was Kauf, Verkauf und Aufbewahrung kosten und dass auch der Goldpreis schwankt.</p>
+        <span class="soon" aria-disabled="true">Zur Gold-Seite <small>Seite folgt</small></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 2b. KINDERSPARPLAN ══ -->
+<section class="sec kids" id="kindersparplan">
+  <div class="wrap">
+    <div class="grid">
+      <div class="kids-photo">
+        <div class="ph" role="img" aria-label="Platzhalter für ein Foto: Elternteil mit Kind beim Spazierengehen"><span>Platzhalter · Foto folgt<br><small>Motiv: Mutter oder Vater mit Kind beim Spaziergang, natürliches Licht</small></span></div>
+      </div>
+      <div class="kids-text">
+        <p class="eyebrow">Kindersparplan</p>
+        <h2>Was möchten Sie Ihrem Kind <span class="h-em">später mitgeben?</span></h2>
+        <p>Der Führerschein, die erste eigene Wohnung, eine Ausbildung. Irgendwann kommen Ausgaben, an die heute noch keiner denkt.</p>
+        <p>Wenn Sie dafür regelmäßig etwas zur Seite legen möchten, als Eltern, Großeltern oder Pate, schauen wir uns an, welche Spar- und Anlagemöglichkeiten infrage kommen. Und was sie kosten und welche Risiken dazugehören.</p>
+        <a href="#kontakt" class="btn btn-primary" data-thema="Kindersparplan">Über einen Kindersparplan sprechen</a>
+      </div>
     </div>
   </div>
 </section>
@@ -769,7 +806,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
       </div>
     </div>
     <p class="compare-note">Ihre Hausbank kann durchaus das passende Angebot haben. Wenn Sie es schon in der Hand haben, legen wir es neben die anderen und sehen, wo die Unterschiede liegen. Ob und zu welchen Konditionen ein Kredit vergeben wird, entscheidet immer die Bank.</p>
-    <p class="compare-cta"><a href="#kontakt" class="btn btn-primary">Bestehendes Kreditangebot überprüfen lassen</a></p>
+    <p class="compare-cta"><a href="#kontakt" class="btn btn-primary" data-thema="Bestehendes Kreditangebot prüfen">Bestehendes Kreditangebot überprüfen lassen</a></p>
   </div>
 </section>
 
@@ -914,6 +951,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
               <option>Bestehendes Kreditangebot prüfen</option>
               <option>Geldanlage &amp; Wertpapiere</option>
               <option>Pensionsplanung</option>
+              <option>Kindersparplan</option>
+              <option>Gold &amp; Edelmetalle</option>
               <option>Allgemeines Erstgespräch</option>
             </select>
           </div>
@@ -982,6 +1021,9 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){set(false);btn.focus();}});
   document.addEventListener('click',function(e){if(!wrap.contains(e.target))set(false);});
 })();
+
+/* Buttons mit data-thema wählen das Thema im Formular vor */
+document.querySelectorAll('[data-thema]').forEach(function(b){b.addEventListener('click',function(){var sel=document.getElementById('f-thema');if(sel)sel.value=b.getAttribute('data-thema');});});
 
 /* Mobiles Menü */
 (function(){
