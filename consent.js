@@ -133,22 +133,22 @@
 
   /* ───────────── Banner ───────────── */
   var CSS = '' +
-    '#mfc-banner{position:fixed;left:0;right:0;bottom:0;z-index:100000;display:none;justify-content:center;padding:12px;font-family:"Outfit",system-ui,sans-serif}' +
+    '#mfc-banner{position:fixed;left:0;right:0;bottom:0;z-index:100000;display:none;justify-content:center;padding:12px;font-family:"Bricolage Grotesque","Outfit",system-ui,sans-serif}' +
     '#mfc-banner.mfc-open{display:flex}' +
-    '#mfc-box{background:#fff;color:#1a3555;max-width:980px;width:100%;border-radius:14px;box-shadow:0 -6px 32px rgba(0,0,0,.28);border:1px solid rgba(26,53,85,.15);padding:22px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}' +
+    '#mfc-box{background:#fff;color:#173B35;max-width:980px;width:100%;border-radius:14px;box-shadow:0 -6px 32px rgba(0,0,0,.28);border:1px solid rgba(23,59,53,.15);padding:22px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}' +
     '#mfc-text{flex:1 1 320px;min-width:0}' +
-    '#mfc-title{font-family:"Playfair Display",Georgia,serif;font-size:1.15rem;font-weight:700;margin:0 0 8px}' +
+    '#mfc-title{font-family:"Fraunces","Playfair Display",Georgia,serif;font-size:1.15rem;font-weight:600;margin:0 0 8px}' +
     '#mfc-text p{margin:0 0 6px;font-size:.92rem;line-height:1.55;color:#333}' +
-    '#mfc-text a{color:#1a3555;font-weight:600;text-decoration:underline;cursor:pointer}' +
-    '#mfc-status{font-size:.8rem!important;color:#6b7d95!important}' +
+    '#mfc-text a{color:#173B35;font-weight:600;text-decoration:underline;cursor:pointer}' +
+    '#mfc-status{font-size:.8rem!important;color:#4F615C!important}' +
     '#mfc-actions{display:flex;gap:12px;flex:0 0 auto;flex-wrap:wrap}' +
     /* Beide Buttons: identisches Aussehen */
-    '.mfc-btn{font-family:inherit;font-size:.95rem;font-weight:700;line-height:1;min-width:140px;padding:13px 24px;border-radius:8px;border:2px solid #1a3555;background:#1a3555;color:#fff;cursor:pointer;transition:background .15s}' +
-    '.mfc-btn:hover{background:#2a4a70;border-color:#2a4a70}' +
-    '.mfc-btn:focus-visible,#mfc-text a:focus-visible{outline:3px solid #D4AF37;outline-offset:2px}' +
-    '#mfc-fab{position:fixed;left:12px;bottom:12px;z-index:99990;font-family:"Outfit",system-ui,sans-serif;font-size:.78rem;font-weight:600;color:#1a3555;background:#fff;border:1px solid rgba(26,53,85,.3);border-radius:20px;padding:7px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}' +
-    '#mfc-fab:hover{background:#f0ede8}' +
-    '#mfc-fab:focus-visible{outline:3px solid #D4AF37;outline-offset:2px}' +
+    '.mfc-btn{font-family:inherit;font-size:.95rem;font-weight:700;line-height:1;min-width:140px;padding:13px 24px;border-radius:8px;border:2px solid #173B35;background:#173B35;color:#fff;cursor:pointer;transition:background .15s}' +
+    '.mfc-btn:hover{background:#112B27;border-color:#112B27}' +
+    '.mfc-btn:focus-visible,#mfc-text a:focus-visible{outline:3px solid #C9A45C;outline-offset:2px}' +
+    '#mfc-fab{position:fixed;left:12px;bottom:12px;z-index:99990;font-family:"Bricolage Grotesque","Outfit",system-ui,sans-serif;font-size:.78rem;font-weight:600;color:#173B35;background:#fff;border:1px solid rgba(23,59,53,.3);border-radius:20px;padding:7px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}' +
+    '#mfc-fab:hover{background:#F1EADF}' +
+    '#mfc-fab:focus-visible{outline:3px solid #C9A45C;outline-offset:2px}' +
     '@media(max-width:640px){#mfc-banner{padding:8px}#mfc-box{padding:14px;gap:10px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto}#mfc-title{font-size:1rem;margin:0 0 4px}#mfc-text p{font-size:.8rem;line-height:1.42;margin:0 0 4px}#mfc-status{font-size:.74rem!important}#mfc-actions{width:100%;gap:10px}.mfc-btn{flex:1 1 0;min-width:0;padding:14px 10px}}';
 
   function ensureStyle() {

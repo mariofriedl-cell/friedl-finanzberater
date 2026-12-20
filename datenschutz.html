@@ -11,40 +11,20 @@
 <script src="/consent.js" defer></script>
 
 <!-- Lokal gehostete Schriften (keine Verbindung zu Google) -->
-<link rel="preload" href="/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css">
 
-<style>
-:root{--gold:#D4AF37;--gold2:#E8C547;--ink:#1a3555;--ink2:#2a4a70;--off:#f8f6f3;--muted:#6b7d95;--border:rgba(26,53,85,.12)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Outfit',system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.7}
-a{color:var(--ink);text-underline-offset:2px}
-a:hover{color:var(--ink2)}
-.top{background:var(--ink);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.top img{height:40px;width:auto;display:block}
-.top a.back{color:rgba(255,255,255,.8);font-size:.9rem;font-weight:600;text-decoration:none}
-.top a.back:hover{color:var(--gold2)}
-main{max-width:780px;margin:0 auto;padding:56px 24px 72px}
-h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;line-height:1.15;margin-bottom:8px}
-.stand{color:var(--muted);font-size:.9rem;margin-bottom:36px;font-style:italic}
-h2{font-size:1.15rem;font-weight:700;margin:36px 0 12px;padding-top:6px;border-top:1px solid var(--border)}
-p{margin-bottom:14px;font-size:.98rem}
-ul{margin:0 0 16px 22px}
-li{margin-bottom:8px;font-size:.98rem}
-code{background:var(--off);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.88em}
-footer{background:#080f18;color:rgba(255,255,255,.55);padding:36px 24px;font-size:.82rem;text-align:center}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-bottom:16px}
-footer a{color:rgba(255,255,255,.7);text-decoration:none;font-weight:600}
-footer a:hover{color:var(--gold2)}
-</style>
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-var-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-var.woff2" crossorigin>
+<link rel="stylesheet" href="legal.css">
+<meta name="theme-color" content="#173B35">
+<link rel="icon" href="logo-mf-monogramm.png" type="image/png">
 </head>
 <body>
 
 <header class="top">
-  <a href="index.html"><img src="mf-logo.jpg" alt="Mario Friedl - Finanzierungsexperte"></a>
-  <a class="back" href="index.html">← Zurück zur Startseite</a>
+  <div class="top-inner">
+    <a href="/" class="top-logo" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-monogramm.png" alt="MF-Monogramm von Mario Friedl" width="260" height="198"></a>
+    <a class="back" href="/">← Zur Startseite</a>
+  </div>
 </header>
 
 <main>
@@ -164,16 +144,17 @@ footer a:hover{color:var(--gold2)}
     <p>Diese Website wird über eine verschlüsselte Verbindung (HTTPS) ausgeliefert. Ich passe diese Datenschutzerklärung an, wenn sich die Website oder die Rechtslage ändert. Stand: Dezember 2026.</p>
 </main>
 
-<footer>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="info-abend.html">Info-Abend</a>
-    <a href="business-seminar.html">Seminar</a>
-    <a href="impressum.html">Impressum</a>
-    <a href="datenschutz.html">Datenschutz</a>
-    <a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen ändern</a>
-  </nav>
-  <div>© 2026 Mario Friedl · EQUALITY EH GmbH · FN 462897 g · Herrgottwiesgasse 119/1 · 8020 Graz</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <img src="logo-mario-friedl.png" alt="Logo Mario Friedl" width="400" height="400" loading="lazy">
+    <nav aria-label="Rechtliches">
+      <a href="/">Startseite</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">© 2026 Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Herrgottwiesgasse 119/1 · 8020 Graz</div>
 </footer>
 
 </body>

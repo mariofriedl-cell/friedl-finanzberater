@@ -5,53 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Impressum - Mario Friedl | Finanzberatung in Graz</title>
 <meta name="robots" content="noindex, follow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#0f1923;--gold:#c8973b;--gold2:#f0c060;--cream:#faf8f4;--white:#fff;--muted:#6b7a8d;--border:rgba(200,151,59,.18)}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Lato',sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;-webkit-text-size-adjust:100%}
-nav{background:var(--ink);padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
-.nav-logo{text-decoration:none;display:flex;align-items:center;gap:9px}
-.nav-logo img{width:30px;height:30px;border-radius:6px}
-.nav-logo span{font-size:.95rem;font-weight:700;color:var(--white)}
-.nav-logo span span{color:var(--gold)}
-.nav-back{color:rgba(255,255,255,.5);text-decoration:none;font-size:.84rem;font-weight:600;padding:8px 16px;border:1px solid rgba(255,255,255,.15);border-radius:8px;transition:all .2s}
-.nav-back:hover{color:var(--white);border-color:var(--gold)}
-.page{max-width:820px;margin:0 auto;padding:52px 28px 80px}
-h1{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--ink);margin-bottom:32px;padding-bottom:14px;border-bottom:3px solid var(--gold);display:inline-block}
-h2{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--ink);margin:36px 0 14px;padding-bottom:8px;border-bottom:1px solid rgba(200,151,59,.2)}
-h3{font-size:.95rem;font-weight:700;color:var(--ink);margin:18px 0 8px}
-p{font-size:.92rem;color:#3d4a56;line-height:1.85;margin-bottom:10px}
-p:last-child{margin-bottom:0}
-a{color:var(--gold);text-decoration:none}
-a:hover{text-decoration:underline}
-hr{border:none;border-top:1px solid rgba(200,151,59,.15);margin:30px 0}
-ul{list-style:none;margin:10px 0;display:flex;flex-direction:column;gap:5px}
-ul li{font-size:.9rem;color:#3d4a56;padding-left:16px;position:relative;line-height:1.75}
-ul li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:.72rem;top:5px}
-/* nur für neu ergänzte Blöcke */
-.add-box{background:#fff8ee;border:1px solid #e8a830;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 20px;margin:14px 0;font-size:.9rem;color:#5a3e10;line-height:1.8}
-.add-box strong{color:#7a4e0a}
-.add-label{font-size:.6rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px}
-footer{background:var(--ink);padding:30px 28px 22px;text-align:center}
-.f-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:.8rem;margin-bottom:10px}
-.f-links a{color:rgba(255,255,255,.32);text-decoration:none}
-.f-links a:hover{color:var(--gold)}
-.f-copy{font-size:.72rem;color:rgba(255,255,255,.22);line-height:1.7}
-@media(max-width:600px){.page{padding:36px 18px 56px}nav{padding:0 16px}}
-</style>
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-var-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-var.woff2" crossorigin>
+<link rel="stylesheet" href="legal.css">
+<meta name="theme-color" content="#173B35">
+<link rel="icon" href="logo-mf-monogramm.png" type="image/png">
+<script src="/consent.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="nav-logo">
-    <img src="logo.png" alt="Logo">
-    <span>Mario <span>Friedl</span></span>
-  </a>
-  <a href="index.html" class="nav-back">← Zurück zur Startseite</a>
-</nav>
+<header class="top">
+  <div class="top-inner">
+    <a href="/" class="top-logo" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-monogramm.png" alt="MF-Monogramm von Mario Friedl" width="260" height="198"></a>
+    <a class="back" href="/">← Zur Startseite</a>
+  </div>
+</header>
 
 <div class="page">
 
@@ -180,7 +148,7 @@ footer{background:var(--ink);padding:30px 28px 22px;text-align:center}
 <div class="add-box">
   <span class="add-label">Ergänzung gemäß Art. 13 DSGVO</span>
   Die Datenschutzerklärung für diese Website (Kontaktformulare, Google Analytics, Cookies) finden Sie zusätzlich unter:<br>
-  <a href="datenschutz.html" style="color:#7a4e0a;font-weight:700">finanzberater-friedl.info/datenschutz.html</a>
+  <a href="datenschutz.html">finanzberater-friedl.info/datenschutz.html</a>
 </div>
 
 <hr>
@@ -198,21 +166,23 @@ footer{background:var(--ink);padding:30px 28px 22px;text-align:center}
 
 <p>Die EQUALITY EH GmbH übernimmt trotz sorgfältiger inhaltlicher Kontrolle keine Haftung für die Inhalte verlinkter Seiten. Ausschließlich deren Betreiber sind hierfür verantwortlich. Alle enthaltenen Angaben und Informationen beziehen sich auf die Lebensverhältnisse und Gesetze der Republik Österreich.</p>
 
-<p style="margin-top:40px;padding-top:20px;border-top:1px solid rgba(200,151,59,.15);font-size:.8rem;color:var(--muted);text-align:center">
-  Stand: Dezember 2026 · <a href="datenschutz.html">Datenschutzerklärung</a> · <a href="index.html">Startseite</a>
+<p class="page-end">
+  Stand: Dezember 2026 · <a href="datenschutz.html">Datenschutzerklärung</a> · <a href="/">Startseite</a>
 </p>
 
 </div><!-- /page -->
 
-<footer>
-  <div class="f-links">
-    <a href="index.html">Home</a>
-    <a href="info-abend.html">Info-Abend</a>
-    <a href="business-seminar.html">Seminar</a>
-    <a href="impressum.html">Impressum</a>
-    <a href="datenschutz.html">Datenschutz</a>
+<footer class="footer">
+  <div class="footer-inner">
+    <img src="logo-mario-friedl.png" alt="Logo Mario Friedl" width="400" height="400" loading="lazy">
+    <nav aria-label="Rechtliches">
+      <a href="/">Startseite</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a>
+    </nav>
   </div>
-  <div class="f-copy">© 2026 Mario Friedl · EQUALITY EH GmbH · FN 462897 g · Herrgottwiesgasse 119/1 · 8020 Graz</div>
+  <div class="footer-bottom">© 2026 Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Herrgottwiesgasse 119/1 · 8020 Graz</div>
 </footer>
 
 </body>
