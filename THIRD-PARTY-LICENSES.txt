@@ -90,6 +90,7 @@ mario-friedl-schreibtisch-600/900.webp | Hero | ZU PRÜFEN | von Mario bereitges
 mario-friedl-berge-800.webp | Über mich | ZU PRÜFEN | bestehende Website | Nutzungsrecht bestätigen
 mario-friedl-gespraech-800.webp | Kontakt | ZU PRÜFEN | bestehende Website | Einwilligung abgebildeter Personen bestätigen
 leistung-finanzierung-600/1200.webp | Kredit & Finanzierung | Ketut Subiyanto | Pexels, Datei pexels-ketut-subiyanto-4246007.jpg (von Mario bereitgestellt) | Pexels-Lizenz
+leistung-kredit-600/1200.webp | Privat- & Konsumkredite | RDNE Stock project | Pexels, Datei pexels-rdne-8292775.jpg (von Mario bereitgestellt) | Pexels-Lizenz; Personen sind Modelle, nicht Kunden
 leistung-geldanlage-600/1200.webp | Geldanlage & Wertpapiere | Karola G | Pexels, Datei pexels-karola-g-6328884.jpg (von Mario bereitgestellt) | Pexels-Lizenz
 leistung-pension-600/1200.webp | Pensionsplanung | Kampus Production | Pexels, Datei pexels-kampus-8170257.jpg (von Mario bereitgestellt) | Pexels-Lizenz
 leistung-gold-600/1200.webp | Gold & Edelmetalle | sejio402 | Pexels, Datei pexels-sejio402-29336321.jpg (von Mario bereitgestellt) | Pexels-Lizenz
