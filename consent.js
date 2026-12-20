@@ -184,13 +184,13 @@
       '<div id="mfc-box">' +
         '<div id="mfc-text">' +
           '<h2 id="mfc-title">Cookies &amp; Statistik</h2>' +
-          '<p>Mit deiner Einwilligung nutze ich Google Analytics&nbsp;4, um zu verstehen, wie diese Website genutzt wird. ' +
+          '<p>Mit Ihrer Einwilligung nutze ich Google Analytics&nbsp;4, um zu verstehen, wie diese Website genutzt wird. ' +
           'Dabei werden Cookies gesetzt und Nutzungsdaten an Google übermittelt, auch in die USA. ' +
           'Die Analytics-Daten werden 2&nbsp;Monate gespeichert, Google-Signale und personalisierte Werbung sind deaktiviert. ' +
           'Ohne Zustimmung wird Google Analytics nicht geladen.</p>' +
-          '<p>Unabhängig davon verarbeiten das Hosting (GitHub) und, wenn du ein Formular absendest, Formspree technisch notwendige Daten ' +
+          '<p>Unabhängig davon verarbeiten das Hosting (GitHub) und, wenn Sie ein Formular absenden, Formspree technisch notwendige Daten ' +
           '(Details in der <a href="' + PRIVACY_URL + '" data-mf-privacy>Datenschutzerklärung</a>). ' +
-          'Du kannst deine Entscheidung jederzeit im Footer unter „Cookie-Einstellungen ändern“ widerrufen.</p>' +
+          'Sie können Ihre Entscheidung jederzeit im Footer unter „Cookie-Einstellungen ändern“ widerrufen.</p>' +
           '<p id="mfc-status" aria-live="polite"></p>' +
         '</div>' +
         '<div id="mfc-actions">' +
