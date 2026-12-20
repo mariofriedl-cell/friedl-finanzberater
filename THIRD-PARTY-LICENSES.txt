@@ -118,6 +118,17 @@ Nicht mehr verwendet auf der Hauptseite, Herkunft unklar: graz-uhrturm-*.webp,
 immobilienfinanzierung-800.webp, geldanlage-800.webp, pensionsvorsorge-800.webp
 und weitere Themenbilder. Diese Bilder vor einer erneuten Verwendung prüfen.
 
+UNTERSEITE IMMOBILIENFINANZIERUNG (immobilienfinanzierung-graz.html, Stand 20.12.2026)
+Verwendet dieselben Schriften (lokal, OFL) und Icons wie die Hauptseite.
+Neu und selbst erstellt: Icons „Kran“ und „Umschulden“ sowie die beiden
+schematischen Grafiken zur tilgungsfreien Finanzierung (inline SVG, ohne
+Vorlage von Dritten). Fotos:
+leistung-finanzierung-600/1200.webp | Einstieg | Ketut Subiyanto | Pexels (siehe oben) | Pexels-Lizenz; Personen sind Modelle, nicht Kunden
+mario-friedl-gespraech-800.webp | Kontakt | ZU PRÜFEN | bestehende Website | wie auf der Hauptseite: Einwilligung abgebildeter Personen bestätigen
+logo-mf-monogramm.png, logo-mario-friedl.png | Navigation, Footer | eigenes Logo | – | –
+Der Vergleich „Hausbank oder Netzwerk“ (SVG) stammt aus der früheren Hauptseite
+und ist ebenfalls selbst erstellt. Keine neuen externen Dienste.
+
 ======================================================================
 4. SKRIPTE UND EXTERNE DIENSTE
 ======================================================================
