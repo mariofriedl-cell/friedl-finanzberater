@@ -477,6 +477,23 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
   .hero-photo img.hero-wide{aspect-ratio:4/3;max-height:none}
 }
 .btn{line-height:1.25;text-align:center;padding-top:10px;padding-bottom:10px}
+/* Zwei Wege */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.way{border:1px solid var(--line-d);border-radius:var(--radius);padding:var(--s4);background:rgba(247,244,238,.04)}
+.way-2{border-color:var(--gold)}
+.way-tag{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:var(--s2)}
+.way h3{font-size:1.45rem;margin-bottom:var(--s2)}
+.way p{color:var(--on-dark-2);margin-bottom:var(--s2)}
+.way p.way-q{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--on-dark);margin:var(--s3) 0 var(--s1)}
+.chart-one{max-width:640px;margin:var(--s6) auto 0}
+.tf-know{margin-top:var(--s6);max-width:52rem}
+.tf-know h3{font-size:1.35rem;margin-bottom:var(--s2)}
+.tf-know li{position:relative;padding:8px 0 8px 22px;color:var(--on-dark-2);font-size:1rem}
+.tf-know li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:1.5px;background:var(--gold)}
+.tf-close{margin-top:var(--s6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);padding:var(--s4);border-radius:var(--radius);background:rgba(201,164,92,.12);border:1px solid rgba(201,164,92,.45)}
+.tf-close-text{flex:1 1 320px;font-family:var(--serif);font-size:1.35rem;line-height:1.35;color:var(--on-dark)}
+.compare-note strong{color:var(--tanne);font-weight:600}
+@media (max-width:768px){.ways{grid-template-columns:1fr}.way{padding:var(--s3)}.tf-close{padding:var(--s3)}}
 </style>
 </head>
 <body>
@@ -549,8 +566,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
       <div class="hero-text">
         <p class="eyebrow">Immobilienfinanzierung in Graz und der Steiermark</p>
         <h1>Ihre Finanzierung. Verglichen bei mehr als 15 Banken.</h1>
-        <p class="hero-sub">Kaufen, bauen, sanieren oder umschulden.</p>
-        <p class="lead">Sie müssen nicht selbst von Bank zu Bank gehen. Über die EQUALITY EH GmbH kann ich Angebote von mehr als 15 Partnerbanken prüfen. Wir rechnen gemeinsam durch, was Sie im Monat zahlen und was die Finanzierung insgesamt kostet.</p>
+        <p class="hero-sub">Ein Zuhause, das zu Ihrem Leben passt. Und eine Rate, die das auch tut.</p>
+        <p class="lead">Vielleicht wird die Wohnung zu klein, weil ein Kind kommt. Vielleicht wollen Sie keine Miete mehr zahlen, sondern in etwas Eigenes investieren. Oder Ihr Kredit läuft schon, und die Rate drückt. Wofür auch immer Sie finanzieren: Ich hole Angebote von mehr als 15 Partnerbanken ein, und wir rechnen gemeinsam durch, was Sie sich leisten können, ohne dass für Urlaub, Auto und Rücklagen nichts mehr übrig bleibt.</p>
         <div class="hero-cta">
           <a href="#kontakt" class="btn btn-primary" data-thema="Immobilienfinanzierung">Kostenloses Erstgespräch anfragen</a>
           <p class="hero-hint">Oder <a href="#kontakt" data-thema="Bestehendes Kreditangebot prüfen">bestehendes Kreditangebot prüfen lassen</a></p>
@@ -574,30 +591,95 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 <section class="sec bg-beige" id="anlaesse">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Wofür Sie finanzieren</p>
-      <h2>Drei Anlässe, <span class="h-em">ein Gespräch.</span></h2>
+      <p class="eyebrow">Ihr Vorhaben</p>
+      <h2>Bevor wir über Zinsen reden, <span class="h-em">reden wir über Ihr Vorhaben.</span></h2>
     </div>
     <div class="cases">
       <article class="case">
         <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
-        <h3>Haus oder Wohnung kaufen</h3>
-        <p>Bevor Sie ein Kaufanbot unterschreiben, rechnen wir aus, welcher Kaufpreis zu Ihrem Einkommen passt. Die Kaufnebenkosten für Grunderwerbsteuer, Grundbuch, Vertragserrichtung und eventuell Makler gehören von Anfang an dazu.</p>
+        <h3>Endlich die eigenen vier Wände</h3>
+        <p>Ein Zimmer mehr für die Kinder, ein Balkon, ein Garten, der Ihnen gehört. Bevor Sie ein Kaufanbot unterschreiben, rechnen wir aus, welcher Kaufpreis zu Ihrem Einkommen passt. Die Kaufnebenkosten für Grunderwerbsteuer, Grundbuch und Vertragserrichtung gehören von Anfang an dazu.</p>
       </article>
       <article class="case">
         <svg class="ico" aria-hidden="true"><use href="#i-crane"/></svg>
-        <h3>Bauen oder sanieren</h3>
-        <p>Beim Bauen wird das Geld in Etappen gebraucht. Wir planen, wann welche Summe fällig wird, und rechnen einen Puffer für Mehrkosten ein. Bei einer Sanierung klären wir, ob eine Förderung des Landes infrage kommt.</p>
+        <h3>Bauen, wie Sie wohnen wollen</h3>
+        <p>Beim Bauen wird das Geld in Etappen gebraucht, und selten bleibt alles beim ersten Kostenvoranschlag. Wir planen, wann welche Summe fällig wird, und rechnen einen Puffer für Mehrkosten ein. Bei einer Sanierung klären wir, ob eine Förderung infrage kommt.</p>
       </article>
       <article class="case">
         <svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg>
-        <h3>Bestehenden Kredit umschulden</h3>
-        <p>Sie zahlen schon einen Wohnkredit, vielleicht mit variablem Zinssatz oder neben weiteren Krediten? Wir prüfen, ob sich ein Wechsel rechnet. Dabei zählen Zinsen, Restlaufzeit und die Kosten einer vorzeitigen Rückzahlung.</p>
+        <h3>Wieder Luft im Monat</h3>
+        <p>Wenn neben dem Wohnkredit noch andere Raten laufen oder der Zinssatz gestiegen ist, wird es eng. Wir prüfen, ob sich eine Umschuldung rechnet. Dabei zählen Zinsen, Restlaufzeit und die Kosten einer vorzeitigen Rückzahlung.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ══ 3. VERGLEICH ══ -->
+<!-- ══ 3. ZWEI WEGE ══ -->
+<section class="sec dark" id="zwei-wege">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Zwei Wege</p>
+      <h2>Dieselbe Rate. <span class="h-em">Zwei Arten zu finanzieren.</span></h2>
+      <p class="lead" style="color:var(--on-dark-2)">Die meisten kennen nur den klassischen Kredit. Es gibt aber zwei Wege, und der Unterschied liegt darin, wohin Ihre monatliche Rate fließt.</p>
+    </div>
+    <div class="ways">
+      <article class="way">
+        <p class="way-tag">Variante 1 · Klassisch</p>
+        <h3>Sie zahlen den Kredit Monat für Monat zurück.</h3>
+        <p>Ihre Rate besteht aus Zinsen und Tilgung. Beides geht an die Bank, und die Schuld wird mit jeder Rate kleiner.</p>
+        <p class="way-q">Und wenn etwas dazwischenkommt?</p>
+        <p>Ein Jobverlust, eine kaputte Heizung, eine teure Autoreparatur. Wer dann keine Rücklage hat, muss oft den Kredit aufstocken, und die Schuld wächst wieder.</p>
+      </article>
+      <article class="way way-2">
+        <p class="way-tag">Variante 2 · Tilgungsfrei</p>
+        <h3>An die Bank zahlen Sie nur die Zinsen.</h3>
+        <p>Der Rest Ihrer Rate wird in einem Wertpapierdepot angespart, das auf Ihren Namen läuft. Am Ende der Laufzeit zahlen Sie den Kredit mit dem Angesparten auf einmal zurück.</p>
+        <p class="way-q">Was heißt das für Sie?</p>
+        <p>Bis dahin bleibt die Kreditsumme gleich hoch. Wie viel am Ende im Depot liegt, hängt davon ab, wie sich die Wertpapiere entwickeln.</p>
+      </article>
+    </div>
+
+    <figure class="chart chart-one">
+      <h3>Wohin Ihre Monatsrate fließt</h3>
+          <svg viewBox="0 0 520 250" role="img" aria-labelledby="c1t">
+            <title id="c1t">Zwei gleich hohe Monatsraten. Klassisch gehen Zinsen und Tilgung an die Bank. Tilgungsfrei gehen nur die Zinsen an die Bank, die Sparrate fließt in Ihr Depot.</title>
+            <!-- Klassisch -->
+            <rect x="40" y="20" width="190" height="78" rx="3" fill="#9FB5AE"/>
+            <rect x="40" y="100" width="190" height="90" rx="3" fill="#E9DECB"/>
+            <text x="135" y="64" text-anchor="middle" font-size="19" font-weight="600" style="fill:#112B27">Tilgung</text>
+            <text x="135" y="150" text-anchor="middle" font-size="19" font-weight="600" style="fill:#112B27">Zinsen</text>
+            <text x="135" y="216" text-anchor="middle" font-size="20" font-weight="700">Variante 1</text>
+            <text x="135" y="238" text-anchor="middle" font-size="16" style="fill:rgba(247,244,238,.78)">alles an die Bank</text>
+            <!-- Tilgungsfrei -->
+            <rect x="290" y="20" width="190" height="66" rx="3" fill="#C9A45C"/>
+            <rect x="290" y="88" width="190" height="102" rx="3" fill="#E9DECB"/>
+            <text x="385" y="58" text-anchor="middle" font-size="19" font-weight="600" style="fill:#112B27">Sparrate ins Depot</text>
+            <text x="385" y="144" text-anchor="middle" font-size="19" font-weight="600" style="fill:#112B27">Zinsen</text>
+            <text x="385" y="216" text-anchor="middle" font-size="20" font-weight="700">Variante 2</text>
+            <text x="385" y="238" text-anchor="middle" font-size="16" style="fill:rgba(247,244,238,.78)">Sparrate in Ihr Depot</text>
+          </svg>
+      <figcaption>Schematische Darstellung ohne Beträge. Bei Variante 2 ist der Zinsanteil höher, weil die volle Kreditsumme bis zum Schluss verzinst wird.</figcaption>
+    </figure>
+
+    <div class="tf-know">
+      <h3>Was Sie bei Variante 2 wissen müssen</h3>
+      <ul>
+        <li>Der Depotwert schwankt. Am Ende kann er unter der Kreditsumme liegen. Die Differenz zahlen Sie dann aus anderem Geld oder finanzieren sie neu.</li>
+        <li>Weil die Kreditsumme nicht sinkt, zahlen Sie insgesamt mehr Zinsen als bei Variante 1.</li>
+        <li>Im Depot fallen laufende Kosten an. Auf Kursgewinne und Erträge zahlen Sie 27,5 % Kapitalertragsteuer.</li>
+        <li>Manche Banken verlangen, dass das Depot als zusätzliche Sicherheit verpfändet wird. Dann können Sie während der Laufzeit nicht frei darüber verfügen.</li>
+      </ul>
+    </div>
+
+    <div class="tf-close">
+      <p class="tf-close-text">Welche Variante zu Ihnen passt und wie das mit Ihren Zahlen aussieht, rechnen wir im Beratungsgespräch durch.</p>
+      <a href="#kontakt" class="btn btn-primary" data-thema="Immobilienfinanzierung">Beide Varianten durchrechnen lassen</a>
+    </div>
+    <p class="tf-note">Die Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG. Wertpapieranlagen sind mit Kosten und Verlustrisiken verbunden, bis hin zum Totalverlust des eingesetzten Kapitals. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft.</p>
+  </div>
+</section>
+
+<!-- ══ 4. VERGLEICH ══ -->
 <section class="sec" id="vergleich">
   <div class="wrap">
     <div class="sec-head">
@@ -640,7 +722,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
         <p>Ich kann Angebote von mehr als 15 Partnerbanken prüfen und Ihnen die Unterschiede erklären.</p>
       </div>
     </div>
-    <p class="compare-note">Ihre Hausbank kann durchaus das passende Angebot haben. Wenn Sie es schon in der Hand haben, legen wir es neben die anderen und sehen, wo die Unterschiede liegen. Ob und zu welchen Konditionen ein Kredit vergeben wird, entscheidet immer die Bank.</p>
+    <p class="compare-note"><strong>Ihre Hausbank kann durchaus das bessere Angebot haben.</strong> Vergleichen lohnt sich trotzdem: Erst wenn mehrere Angebote am Tisch liegen, sehen Sie, ob Ihres wirklich gut ist. Haben Sie schon eines in der Hand, legen wir es neben die anderen. Ob und zu welchen Konditionen ein Kredit vergeben wird, entscheidet immer die Bank.</p>
 
     <div class="criteria">
       <h3>Darauf schauen wir beim Vergleich</h3>
@@ -653,91 +735,6 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
       </ul>
     </div>
     <p class="compare-cta" style="margin-top:var(--s6)"><a href="#kontakt" class="btn btn-primary" data-thema="Bestehendes Kreditangebot prüfen">Bestehendes Kreditangebot prüfen lassen</a></p>
-  </div>
-</section>
-
-<!-- ══ 4. TILGUNGSFREI ══ -->
-<section class="sec dark" id="tilgungsfrei">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Der andere Weg</p>
-      <h2>Tilgungsfrei finanzieren. <span class="h-em">Mit einem Depot auf Ihren Namen.</span></h2>
-    </div>
-    <div class="tf-intro">
-      <div class="tf-text">
-        <p>Bei einem klassischen Kredit zahlen Sie jeden Monat Zinsen und einen Teil der Kreditsumme zurück. Die Schuld wird so mit jeder Rate kleiner.</p>
-        <p>Bei der tilgungsfreien Variante zahlen Sie im Monat ähnlich viel, <strong>an die Bank gehen aber nur die Zinsen.</strong> Der Rest fließt als Sparrate in ein Wertpapierdepot, das auf Ihren Namen läuft. Am Ende der Laufzeit zahlen Sie den Kredit mit dem Geld aus dem Depot auf einmal zurück.</p>
-        <p>Ob dabei etwas übrig bleibt oder etwas fehlt, hängt davon ab, wie sich die Wertpapiere entwickeln. Das weiß heute niemand. Deshalb rechnen wir beide Wege nebeneinander durch, bevor Sie sich entscheiden.</p>
-      </div>
-      <div class="tf-charts">
-        <figure class="chart">
-          <h3>Wohin Ihre Monatsrate fließt</h3>
-          <svg viewBox="0 0 520 250" role="img" aria-labelledby="c1t">
-            <title id="c1t">Zwei gleich hohe Monatsraten. Klassisch gehen Zinsen und Tilgung an die Bank. Tilgungsfrei gehen nur die Zinsen an die Bank, die Sparrate fließt in Ihr Depot.</title>
-            <!-- Klassisch -->
-            <rect x="40" y="20" width="190" height="78" rx="3" fill="#9FB5AE"/>
-            <rect x="40" y="100" width="190" height="90" rx="3" fill="#E9DECB"/>
-            <text x="135" y="64" text-anchor="middle" font-size="19" font-weight="600" style="fill:#112B27">Tilgung</text>
-            <text x="135" y="150" text-anchor="middle" font-size="19" font-weight="600" style="fill:#112B27">Zinsen</text>
-            <text x="135" y="216" text-anchor="middle" font-size="20" font-weight="700">Klassisch</text>
-            <text x="135" y="238" text-anchor="middle" font-size="16" style="fill:rgba(247,244,238,.78)">alles an die Bank</text>
-            <!-- Tilgungsfrei -->
-            <rect x="290" y="20" width="190" height="66" rx="3" fill="#C9A45C"/>
-            <rect x="290" y="88" width="190" height="102" rx="3" fill="#E9DECB"/>
-            <text x="385" y="58" text-anchor="middle" font-size="19" font-weight="600" style="fill:#112B27">Sparrate ins Depot</text>
-            <text x="385" y="144" text-anchor="middle" font-size="19" font-weight="600" style="fill:#112B27">Zinsen</text>
-            <text x="385" y="216" text-anchor="middle" font-size="20" font-weight="700">Tilgungsfrei</text>
-            <text x="385" y="238" text-anchor="middle" font-size="16" style="fill:rgba(247,244,238,.78)">Sparrate an Sie</text>
-          </svg>
-          <figcaption>Schematische Darstellung ohne Beträge. Der Zinsanteil ist bei der tilgungsfreien Variante höher, weil die volle Kreditsumme bis zum Schluss verzinst wird.</figcaption>
-        </figure>
-        <figure class="chart">
-          <h3>Über die Laufzeit</h3>
-          <svg viewBox="0 0 520 250" role="img" aria-labelledby="c2t">
-            <title id="c2t">Klassisch sinkt die Restschuld bis auf null. Tilgungsfrei bleibt die Kreditsumme gleich, daneben wächst das Depot mit Schwankungen. Wie viel es am Ende wert ist, ist offen.</title>
-            <path d="M50 205H495" stroke="rgba(247,244,238,.35)" stroke-width="1"/>
-            <path d="M50 205V20" stroke="rgba(247,244,238,.35)" stroke-width="1"/>
-            <!-- Bandbreite Depot -->
-            <path d="M50 205 C180 165 330 80 480 18 L480 132 C330 160 180 192 50 205Z" fill="#C9A45C" fill-opacity=".22"/>
-            <!-- Depot-Verlauf mit Schwankungen -->
-            <path d="M50 205 L80 198 L100 200 L125 188 L145 192 L170 176 L190 182 L215 165 L235 170 L255 150 L275 162 L300 140 L320 146 L345 124 L365 132 L390 108 L410 118 L435 96 L455 102 L480 80" fill="none" stroke="#C9A45C" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- Kreditsumme tilgungsfrei -->
-            <path d="M50 62H480" stroke="#E9DECB" stroke-width="2.5"/>
-            <!-- Restschuld klassisch -->
-            <path d="M50 62 C200 72 360 120 480 205" fill="none" stroke="#9FB5AE" stroke-width="2.5" stroke-dasharray="7 6"/>
-            <text x="56" y="52" font-size="17">Kreditsumme tilgungsfrei: bleibt gleich</text>
-            <text x="50" y="228" font-size="15" style="fill:rgba(247,244,238,.78)">Beginn</text>
-            <text x="480" y="228" font-size="15" text-anchor="end" style="fill:rgba(247,244,238,.78)">Laufzeitende</text>
-            <text x="480" y="246" font-size="15" text-anchor="end" style="fill:#C9A45C">Depotwert am Ende offen</text>
-          </svg>
-          <div class="legend"><span><i style="background:#9FB5AE"></i>Restschuld klassisch</span><span><i style="background:#E9DECB"></i>Kreditsumme tilgungsfrei</span><span><i style="background:#C9A45C"></i>Depot mit möglicher Bandbreite</span></div>
-          <figcaption>Schematisch, keine Prognose. Das Depot kann am Ende über oder unter der Kreditsumme liegen.</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="procon">
-      <div>
-        <h3>Was dafür spricht</h3>
-        <ul>
-          <li>Sie bauen während der Laufzeit eigenes Kapital in Wertpapieren auf.</li>
-          <li>Das Depot läuft auf Ihren Namen. Sie sehen jederzeit, was darin liegt.</li>
-          <li>Entwickeln sich die Wertpapiere gut, kann am Ende mehr übrig bleiben als die Kreditsumme.</li>
-        </ul>
-      </div>
-      <div class="con">
-        <h3>Was Sie wissen müssen</h3>
-        <ul>
-          <li>Der Depotwert schwankt. Am Ende kann er unter der Kreditsumme liegen. Die Differenz zahlen Sie dann aus anderem Geld oder finanzieren sie neu.</li>
-          <li>Die Kreditsumme sinkt nicht. Sie zahlen bis zum Schluss Zinsen auf den vollen Betrag, insgesamt also mehr Zinsen als beim klassischen Kredit.</li>
-          <li>Im Depot fallen laufende Kosten an. Auf Kursgewinne und Erträge zahlen Sie 27,5 % Kapitalertragsteuer.</li>
-          <li>Manche Banken verlangen, dass das Depot als zusätzliche Sicherheit verpfändet wird. Dann können Sie während der Laufzeit nicht frei darüber verfügen. Das klären wir vorab.</li>
-          <li>Diese Variante passt nur bei langer Laufzeit, sicherem Einkommen und wenn Sie mit Schwankungen leben können.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="tf-note"><strong>Für viele ist der klassische Kredit die passende Wahl.</strong> Ob die tilgungsfreie Variante für Sie infrage kommt, sehen wir erst, wenn wir Ihre Zahlen kennen. Die Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG. Wertpapieranlagen sind mit Kosten und Verlustrisiken verbunden, bis hin zum Totalverlust des eingesetzten Kapitals. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft.</p>
-    <p class="tf-cta"><a href="#kontakt" class="btn btn-primary" data-thema="Immobilienfinanzierung">Beide Wege durchrechnen lassen</a></p>
   </div>
 </section>
 
