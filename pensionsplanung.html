@@ -108,6 +108,8 @@
 }
 </script>
 <script src="/consent.js" defer></script>
+<script src="/seitenrahmen.js" defer></script>
+<link rel="stylesheet" href="/seitenrahmen.css">
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-var-normal.woff2) format('woff2')}@font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-var-italic.woff2) format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-var.woff2) format('woff2')}
 :root{--t:#173B35;--t2:#2A524A;--td:#112B27;--g:#C9A45C;--gt:#7A5F22;--s:#D9C8AF;--sl:#EBE3D4;--p:#F7F4EE;--x:#33463F;--line:rgba(23,59,53,.18)}
@@ -133,16 +135,6 @@ em{font-family:'Fraunces',Georgia,serif;font-weight:400;font-style:italic;letter
 :focus-visible{outline:3px solid var(--g);outline-offset:3px}
 section[id]{scroll-margin-top:20px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--p);color:var(--t);padding:8px 14px;z-index:9}
-
-header{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;justify-content:space-between;position:relative;z-index:5}header.w{padding-top:26px}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none}.brand img{height:54px;width:auto}.brand span{font-size:16px;font-weight:700;letter-spacing:.2em}
-nav ul{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;font-size:16px}
-nav a{text-decoration:none}nav a:hover{color:var(--g)}nav .btn:hover{color:var(--t)}
-.dd{position:relative}.ddb{background:none;border:0;border-bottom:2px solid var(--g);color:inherit;font:inherit;cursor:pointer;padding:4px 0}
-.ddp{display:none;position:absolute;right:0;top:100%;padding-top:10px;min-width:290px}.dd.open .ddp{display:block}
-.ddp div{background:var(--p);color:var(--t);box-shadow:0 18px 40px -20px #000a;padding:8px 0}
-.ddp a,.ddp span{display:flex;justify-content:space-between;padding:10px 20px;font-size:15px}.ddp span{color:#66766F}.ddp small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gt)}
-.tabs,.mcta{display:none}
 
 .hero{position:relative;padding-bottom:84px}
 .hero-grid{display:flex;gap:40px 6%;align-items:center;padding-top:44px;padding-bottom:40px}
@@ -223,23 +215,12 @@ address{font-style:normal;font-size:15px;line-height:1.75;overflow-wrap:anywhere
 .box{background:var(--p);color:var(--t);padding:40px}.box .txt{color:var(--x);margin:12px 0 24px}.box .btn{width:100%}
 .legal{font-size:13px;color:#C9D3CE;margin-top:24px;max-width:44em}
 
-footer{background:var(--td);color:#C9D3CE;padding:44px 0 24px;font-size:14px}
-.fg{display:flex;flex-wrap:wrap;gap:24px 56px;justify-content:space-between}
-footer h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:8px}
-footer li a,footer li button{display:block;padding:3px 0;text-decoration:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
-.fb{border-top:1px solid #ffffff25;margin-top:28px;padding-top:18px;font-size:13px}
-
-
 /* Handymenü wie auf den anderen Leistungsseiten: zweite Zeile, „Startseite“ zuerst */
 @media(max-width:1100px){
  #nav{display:none}
- header{gap:14px}
- .mcta{display:inline-flex;min-height:44px;padding:8px 16px;font-size:15px}
- .tabs{display:flex;flex-wrap:wrap;gap:5px;width:100%;padding-bottom:6px}
- .tabs a{flex:1 0 auto;text-align:center;background:#0F2B26;border:1px solid #C9A45C;font-size:12.5px;font-weight:700;line-height:1.2;padding:11px 3px;white-space:nowrap}
+
 }
-@media(max-width:389px){.tabs{gap:4px}.tabs a{font-size:11.5px;padding:11px 2px;letter-spacing:-.01em}.brand{gap:8px}header .brand img{height:38px}header .brand span{font-size:13px;letter-spacing:.06em}.mcta{padding:8px 12px;font-size:14px}}
-@media(max-width:340px){header{gap:10px 6px}header .brand span{letter-spacing:.02em}.mcta{padding:8px 10px}.read a{grid-template-columns:minmax(0,1fr) 24px!important}.read strong{hyphens:auto;overflow-wrap:anywhere}.tabs a{flex-basis:30%}.calc{grid-template-columns:minmax(0,1fr)}.konto>*,address{min-width:0}.me{gap:14px}.me img{width:80px;height:96px}}
+@media(max-width:340px){.read a{grid-template-columns:minmax(0,1fr) 24px!important}.read strong{hyphens:auto;overflow-wrap:anywhere}.calc{grid-template-columns:minmax(0,1fr)}.konto>*,address{min-width:0}.me{gap:14px}.me img{width:80px;height:96px}}
 @media(max-width:900px){
  .hero-grid{flex-direction:column;align-items:stretch}.hero-copy{order:2}.hero-pic{order:1;max-width:none;margin-top:58px}
  .split,.calc{grid-template-columns:1fr}
@@ -249,7 +230,7 @@ footer li a,footer li button{display:block;padding:3px 0;text-decoration:none;ba
 @media(max-width:600px){
  body{font-size:16px}
  .w{padding:0 20px}.sec{padding:52px 0}
- header.w{padding-top:16px}.brand img{height:44px}.brand span{font-size:14px;letter-spacing:.16em}
+
  .hero-grid{padding-top:8px;gap:24px;padding-bottom:12px}
  .stats{margin:-14px 0 0}.stats div{padding:14px}.stats b{font-size:28px}.stats p{font-size:12.5px}
  .hero{padding-bottom:56px}.stairs{height:48px}.stairs i:nth-child(n){flex:1}.stairs i:nth-child(1){height:8px}.stairs i:nth-child(2){height:16px}.stairs i:nth-child(3){height:24px}.stairs i:nth-child(4){height:32px}.stairs i:nth-child(5){height:40px}.stairs i:nth-child(6){height:48px}
@@ -285,27 +266,22 @@ footer li a,footer li button{display:block;padding:3px 0;text-decoration:none;ba
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="dark hero" id="top">
- <header class="w">
-  <a class="brand" href="/"><img src="logo-mf-gold.webp" alt="" width="218" height="162"><span>MARIO FRIEDL</span></a>
-  <nav id="nav" aria-label="Hauptmenü"><ul>
-   <li><a href="/">Startseite</a></li>
-   <li><a href="#rechner">Was bleibt, was fehlt</a></li>
-   <li><a href="#kosten">Was dazukommt</a></li>
-   <li><a href="#nachlesen">Nachlesen</a></li>
-   <li><a href="#fragen">Fragen</a></li>
-   <li class="dd"><button class="ddb" type="button" aria-expanded="false">Beratungsthemen ▾</button><div class="ddp"><div>
-     <a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#top" aria-current="page"><b>Pensionsplanung</b></a><a href="/kindersparplan.html">Kindersparplan</a></div></div></li>
-   <li><a class="btn" href="#kontakt">Kostenloses Erstgespräch anfragen</a></li>
-  </ul></nav>
-  <a class="btn mcta" href="#kontakt">Erstgespräch</a>
-  <nav class="tabs" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#rechner">Rechner</a><a href="#kosten">Kosten</a><a href="#nachlesen">Nachlesen</a><a href="#fragen">Fragen</a></nav>
+ <header class="mf-kopf">
+  <a class="mf-logo" href="/" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-gold.webp" alt="" width="218" height="162"><span>MARIO FRIEDL</span></a>
+  <nav class="mf-nav" aria-label="Hauptmenü">
+   <a href="/">Startseite</a><a href="/#ueber-mich">Über mich</a><a href="/#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="/#veranstaltungen">Veranstaltungen</a><a href="/karriere.html">Karriere</a>
+   <div class="mf-dd"><button type="button" class="mf-ddb" aria-expanded="false" aria-controls="mfThemen">Beratungsthemen ▾</button><div class="mf-ddp" id="mfThemen"><div><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#top" aria-current="page">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></div></div></div>
+   <a class="mf-cta" href="/?thema=pension#kontakt">Kostenloses Erstgespräch anfragen</a>
+  </nav>
+  <a class="mf-cta mf-cta-m" href="/?thema=pension#kontakt">Erstgespräch</a>
+  <nav class="mf-tabs" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#rechner">Rechner</a><a href="#kosten">Kosten</a><a href="#nachlesen">Nachlesen</a><a href="#fragen">Fragen</a></nav>
  </header>
  <div class="w hero-grid" id="inhalt">
   <div class="hero-copy">
    <p class="kick">Pension &amp; Altersvorsorge · Mario Friedl, Graz</p>
    <h1>Ein Leben lang gearbeitet. <em>Jetzt ist Zeit fürs Leben.</em></h1>
-   <p class="hero-sub">Aber was können Sie sich dann noch leisten?</p>
-   <p class="txt">Reisen, Enkelkinder, Freunde, Hobbys: Darauf freut man sich viele Jahre lang. Ob es so kommt, entscheidet sich zu einem guten Teil lange davor. Deshalb lohnt sich der ehrliche Blick schon heute.</p>
+   <p class="hero-sub">Was möchten Sie sich dann leisten können?</p>
+   <p class="txt">Reisen, Enkelkinder, Freunde, Hobbys: Darauf freut man sich viele Jahre lang. Je früher Sie wissen, womit Sie rechnen können, desto mehr Zeit bleibt zum Planen. Hier bekommen Sie einen ersten Überblick.</p>
    <div class="cta"><a class="btn" href="#rechner">Ausrechnen, was fehlt</a><a class="ul" href="#kontakt">Erstgespräch anfragen</a></div>
   </div>
   <div class="hero-pic">
@@ -319,11 +295,11 @@ footer li a,footer li button{display:block;padding:3px 0;text-decoration:none;ba
 <section class="sec">
  <div class="w">
   <div class="split">
-   <h2>Ein ganzes Berufsleben gearbeitet. Und dann <em>daheim sitzen, weil das Geld nicht reicht?</em></h2>
+   <h2>Was in der Pension <em>anders wird.</em></h2>
    <div>
-    <p class="txt">Das sollte nicht der Plan sein. Die Pension ist meist niedriger als das Gehalt, und bis dorthin wird vieles noch einmal teurer. Beides trifft gleichzeitig.</p>
-    <p class="txt">Wohnen, Lebensmittel, Strom und Auto laufen weiter. Dazu kommt, was heute noch weit weg wirkt: Ärzte, Pflege, ein Umbau daheim.</p>
-    <p class="big">So ehrlich muss man sein: Wer sich nicht darum kümmert, kann später ein großes Problem bekommen.</p>
+    <p class="txt">Die Pension ist meist niedriger als das Gehalt, und bis dorthin wird vieles teurer. Beides kommt zusammen.</p>
+    <p class="txt">Wohnen, Lebensmittel, Strom und Auto laufen weiter. Später können Arztkosten, Pflege oder ein Umbau daheim dazukommen.</p>
+    <p class="big">Vielleicht reicht Ihre Pension aus, vielleicht bleibt eine Lücke. Mit ein paar Zahlen sehen Sie es klarer.</p>
    </div>
   </div>
  </div>
@@ -353,10 +329,10 @@ footer li a,footer li button{display:block;padding:3px 0;text-decoration:none;ba
 
 <section class="sec" id="kosten">
  <div class="w">
-  <div class="head"><h2>Was im Budget <em>oft vergessen wird.</em></h2><p class="txt">Keiner weiß, was kommt. Aber wenn es kommt, ist es gut, Möglichkeiten zu haben.</p></div>
+  <div class="head"><h2>Was im Budget <em>oft vergessen wird.</em></h2><p class="txt">Nicht alles davon wird Sie betreffen. Es hilft aber, die Kosten zu kennen.</p></div>
   <div class="cost c1">
    <h3>Wenn die Gesundheit Geld kostet</h3>
-   <div><p>Beim Wahlarzt, beim Zahnarzt oder für Therapien zahlt man oft selbst dazu. Wer dafür nichts zur Seite gelegt hat, muss warten oder verzichten.</p><p class="fact">Fast jeder Dritte hat laut einer Umfrage innerhalb eines Jahres aus Geldgründen auf eine medizinische Leistung verzichtet. <a href="#nachlesen">Nachlesen</a></p></div>
+   <div><p>Beim Wahlarzt, beim Zahnarzt oder für Therapien zahlt man oft selbst dazu. Mit einer eigenen Rücklage können Sie freier entscheiden.</p><p class="fact">Fast jeder Dritte hat laut einer Umfrage innerhalb eines Jahres aus Geldgründen auf eine medizinische Leistung verzichtet. <a href="#nachlesen">Nachlesen</a></p></div>
   </div>
   <div class="cost c2">
    <h3>Wenn man ins Pflegeheim muss</h3>
@@ -372,7 +348,7 @@ footer li a,footer li button{display:block;padding:3px 0;text-decoration:none;ba
 <section class="sec sand">
  <div class="w split">
   <div><h2>Was haben Sie davon? <em>Luft zum Leben, wenn es darauf ankommt.</em></h2>
-   <p class="txt" style="margin-top:18px">Eine eigene Rücklage neben der Pension heißt: die Reise buchen, den Arzttermin nicht aufschieben, daheim etwas umbauen können. Und nicht bei jeder Rechnung die Kinder fragen müssen.</p>
+   <p class="txt" style="margin-top:18px">Eine eigene Rücklage neben der Pension heißt: die Reise buchen, den Arzttermin nicht aufschieben, daheim etwas umbauen können.</p>
    <p class="txt" style="margin-top:14px">Wie viel Sie dafür zurücklegen, bestimmen Sie. Entscheidend ist, dass es zu Ihrem Leben passt.</p>
   </div>
   <div class="ages">
@@ -432,23 +408,22 @@ footer li a,footer li button{display:block;padding:3px 0;text-decoration:none;ba
  </div>
 </section>
 </main>
-<footer>
- <div class="w">
-  <div class="fg">
-   <div style="max-width:28em"><h2>Mario Friedl</h2><p>Finanzberater und Kreditvermittler in Graz und der Steiermark. GISA 35679738. Partner der EQUALITY EH GmbH.</p></div>
-   <div><h2>Navigation</h2><ul><li><a href="/">Startseite</a></li><li><a href="#rechner">Was bleibt, was fehlt</a></li><li><a href="#nachlesen">Nachlesen</a></li></ul></div>
-   <div><h2>Rechtliches</h2><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a></li><li><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></li></ul></div>
+<footer class="mf-fuss">
+ <div class="mf-fuss-in">
+  <div>
+   <img src="logo-mario-friedl-gold.webp" alt="Mario Friedl Vermögensberatung" width="390" height="250" loading="lazy">
+   <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG. Versicherungen vermittle ich nicht.</p>
+   <p>Risikohinweis: Geldanlage ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft.</p>
+   <p>Die Rechenbeispiele dienen der Orientierung und sind keine individuelle Pensionsberechnung oder Anlageempfehlung.</p>
+   <p>© 2026 Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Haftungsdach: TopTen / FiNUM.Private Finance AG</p>
   </div>
-  <p class="fb">© 2026 Mario Friedl · Die Rechenbeispiele dienen der Orientierung und sind keine individuelle Pensionsberechnung oder Anlageempfehlung.</p>
+  <nav aria-label="Beratungsthemen"><b>Beratungsthemen</b><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></nav>
+  <nav aria-label="Kontakt und Rechtliches"><b>Kontakt &amp; Rechtliches</b><a href="/">Startseite</a><a href="/?thema=pension#kontakt">Kontakt</a><a href="#fragen">Häufige Fragen</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
  </div>
 </footer>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var dd=document.querySelector('.dd'),db=dd.querySelector('button');
-db.addEventListener('click',function(){db.setAttribute('aria-expanded',dd.classList.toggle('open'))});
-document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');db.setAttribute('aria-expanded','false')}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');db.setAttribute('aria-expanded','false')}});
 function eur(n){return Math.round(n).toLocaleString('de-DE')+' €'}
 function val(i){return Math.min(100000,Math.max(0,Number($(i).value)||0))}
 function calc(){

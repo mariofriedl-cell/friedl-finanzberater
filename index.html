@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finanzberater Graz | Mario Friedl – Finanzierung &amp; Geldanlage</title>
-<meta name="description" content="Persönliche Finanzberatung in Graz: Immobilienfinanzierung, Privatkredite, Geldanlage, Pension und Gold. Kostenloses und unverbindliches Erstgespräch.">
+<meta name="description" content="Finanzberater in Graz für Immobilienfinanzierung, Kredite, Umschuldung, Geldanlage, Pension, Kindersparplan und Gold. Kostenloses Erstgespräch.">
 <link rel="canonical" href="https://finanzberater-friedl.info/">
 <meta property="og:title" content="Finanzberater Graz | Mario Friedl – Finanzierung &amp; Geldanlage">
-<meta property="og:description" content="Persönliche Finanzberatung in Graz: Immobilienfinanzierung, Privatkredite, Geldanlage, Pension und Gold. Kostenloses und unverbindliches Erstgespräch.">
+<meta property="og:description" content="Finanzberater in Graz für Immobilienfinanzierung, Kredite, Umschuldung, Geldanlage, Pension, Kindersparplan und Gold. Kostenloses Erstgespräch.">
 <meta property="og:url" content="https://finanzberater-friedl.info/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
@@ -270,6 +270,7 @@
 }
 </script>
 <script src="/consent.js" defer></script>
+<link rel="stylesheet" href="/seitenrahmen.css">
 <style>
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-var-italic.woff2) format('woff2')}
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-var.woff2) format('woff2')}
@@ -303,6 +304,7 @@ details[open] .plus,.open>.lh .plus,.open h3 .plus,.story-btn[aria-expanded=true
 .stufen.unten{bottom:0;align-items:flex-end}.stufen.oben{top:0;align-items:flex-start}
 .foto{position:relative}.foto i{position:absolute;bottom:calc(100% - 1px);width:33.4%;background:#2A524A}
 .foto img{position:relative;width:100%;height:auto;aspect-ratio:1/1.05;object-position:center 8%}
+.themen a{position:relative;font-weight:700;color:var(--papier)}.themen a::before{content:"";position:absolute;left:0;top:.95em;width:9px;height:9px;margin-top:-3px;background:var(--gold)}.themen a:hover{color:var(--gold)}.klar{border-left:3px solid var(--gold);padding:4px 0 4px 14px;line-height:1.45;color:var(--papier)}
 .zahlen{position:relative;display:flex}.zahlen strong{display:block;line-height:1;letter-spacing:-.03em}
 .versatz{position:relative}.versatz i{position:absolute}.versatz img{position:relative;width:100%;height:auto}
 .vortrag i{background:var(--tanne)}.vortrag img{aspect-ratio:4/3;object-position:62% 30%}
@@ -325,7 +327,6 @@ form button{border:0;cursor:pointer}form button[disabled]{opacity:.7;cursor:defa
 .event img{max-width:none;height:auto}.event .eyebrow{letter-spacing:.14em;color:var(--gold)}.event.sand .eyebrow{color:var(--gold-dd)}.event h3{letter-spacing:-.02em}
 .event dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0;font-size:15px;line-height:1.5}.event dt{font-weight:700}.event dd{margin:0}.event dl[hidden]{display:none}
 #karriere p{color:var(--h)}#karriere .eyebrow{color:var(--gold)}
-footer{background:var(--tanne-d);color:#CFC6B6;line-height:1.6}footer nav{color:var(--papier)}footer nav a{text-decoration:underline}footer img{height:auto}
 
 /* ── Handy und Tablet ── */
 @media (max-width:899px){
@@ -351,7 +352,7 @@ h2{font-size:28px;line-height:1.05}.dunkel h2{font-size:27px}
 .hero{padding:14px var(--g) 90px}
 .hero h1{margin-top:16px;font-size:38px;line-height:.98;letter-spacing:-.035em}
 .hero .sub{margin-top:22px;font-size:18px;line-height:1.35;font-weight:500;color:var(--sand)}
-.hero .intro{margin-top:18px;font-size:16px;line-height:1.5;color:var(--h)}
+.themen{margin-top:20px;list-style:none}.themen a{display:block;padding:6px 0 6px 20px;font-size:16px;line-height:1.3}.klar{margin-top:18px;font-size:15px}
 .hero .btn{margin-top:28px}.hero .tel{margin-top:18px;font-size:16px;line-height:1.6;color:var(--h)}.hero .tel a{font-weight:700;color:var(--papier)}
 .foto{margin-top:76px}.foto i:nth-child(1){left:0;height:14px}.foto i:nth-child(2){left:33.3%;height:28px}.foto i:nth-child(3){left:66.6%;height:42px;background:var(--gold)}
 .zahlen{margin-top:-30px}.zahlen div{flex:1;padding:16px;font-size:13px;line-height:1.3}.zahlen strong{font-size:30px;margin-bottom:4px}
@@ -402,8 +403,7 @@ form button.btn{min-height:58px;font-size:18px}
 .event h3{margin-top:6px;font-size:21px;line-height:1.15}.event p:not(.eyebrow){margin-top:12px;font-size:16px;line-height:1.55}.event .btn{margin-top:20px;padding:12px 14px}
 #karriere h2{letter-spacing:-.035em}#karriere .eyebrow{display:block;margin-bottom:14px;line-height:1.3;letter-spacing:.1em}
 .ktext img{width:100%;height:auto;aspect-ratio:4/3;margin-top:24px}.ktext p{margin-top:20px;font-size:16px;line-height:1.5}.ktext .btn{margin-top:24px;border:2px solid var(--gold);padding:12px 14px}
-footer{padding:26px var(--g) 76px;font-size:12px}footer img{width:104px;margin-bottom:12px}footer p+p{margin-top:8px}
-footer nav{margin-top:12px;display:flex;flex-wrap:wrap;gap:2px 16px}footer nav a{padding:6px 0;font-size:13px}
+
 }
 
 /* ── Desktop ── */
@@ -428,7 +428,7 @@ h2{font-size:clamp(28px,2.8vw,40px);line-height:1}
 .hero-t{flex:1 1 520px;min-width:0}.hero-b{flex:1 1 380px;max-width:440px;min-width:0}
 .hero h1{margin-top:16px;font-size:clamp(40px,4.6vw,64px);line-height:1;letter-spacing:-.035em}
 .hero .sub{margin-top:18px;font-size:clamp(18px,1.7vw,22px);font-weight:500;color:var(--sand)}
-.hero .intro{margin-top:16px;max-width:30em;font-size:17px;line-height:1.6;color:var(--h)}
+.themen{margin-top:22px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 28px;max-width:44em}.themen a{display:block;padding:6px 0 6px 20px;font-size:16px;line-height:1.35}.klar{margin-top:20px;font-size:16px;max-width:36em}
 .hero .btn{margin-top:28px}.hero .tel{margin-top:20px;font-size:15px;line-height:1.6;color:var(--h)}.hero .tel a{font-weight:700;color:var(--papier)}
 .foto i:nth-child(1){left:0;height:26px}.foto i:nth-child(2){left:33.3%;height:52px}.foto i:nth-child(3){left:66.6%;height:78px;background:var(--gold)}
 .zahlen{margin:-44px 0 0 -28px;flex-wrap:wrap}.zahlen div{flex:1 1 240px;padding:20px 24px;font-size:15px;line-height:1.35}.zahlen strong{font-size:36px;margin-bottom:6px}
@@ -481,7 +481,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
 .event .btn{margin-top:20px;padding:11px 18px;font-size:15px}
 .kar{padding-top:56px;padding-bottom:56px;display:flex;gap:28px 6%;align-items:center}.kar h2{flex:1 1 300px;line-height:1.02;letter-spacing:-.035em}#karriere .eyebrow{display:block;margin-bottom:12px;line-height:1.02;letter-spacing:.12em}
 .ktext{flex:1.2 1 400px;min-width:0}.ktext img{width:360px;height:auto;aspect-ratio:4/3;margin-bottom:18px}.ktext p{max-width:32em;font-size:16px;line-height:1.55}.ktext .btn{margin-top:18px;border:2px solid var(--gold);padding:11px 18px;font-size:15px}
-.fuss{padding-top:36px;padding-bottom:32px;display:flex;gap:28px 8%;font-size:13px}.fuss>div{flex:2 1 480px;min-width:0}.fuss img{width:130px;margin-bottom:12px}.fuss p+p{margin-top:12px}.fuss nav{flex:1 1 200px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -517,9 +517,17 @@ form button.btn{align-self:flex-start;padding:13px 24px}
   <section class="hero">
     <div class="hero-t rise">
       <p class="eyebrow">Mario Friedl · Finanzberater und Kreditvermittler in Graz</p>
-      <h1>Mehr <em>Möglichkeiten</em> für Ihre Finanzen.</h1>
-      <p class="sub">Verstehen, vergleichen und selbst entscheiden.</p>
-      <p class="intro">Ob eigenes Zuhause, Vermögensaufbau, die Zukunft Ihrer Kinder oder ein gutes Leben in der Pension – jede Lebensphase bringt andere finanzielle Fragen mit sich. Ich helfe Ihnen dabei, Ihre Möglichkeiten zu verstehen und Entscheidungen zu treffen, die zu Ihrem Leben passen.</p>
+      <h1>Ihre Finanzen verstehen.<br>Ihre <em>Möglichkeiten</em> nutzen.</h1>
+      <p class="sub">Ich erkläre Ihnen verständlich, welche Wege es gibt. Sie entscheiden, was zu Ihrem Leben passt.</p>
+      <ul class="themen" aria-label="Meine Beratungsthemen">
+        <li><a href="immobilienfinanzierung.html">Immobilienfinanzierungen und Kredite</a></li>
+        <li><a href="immobilienfinanzierung.html#umschuldung">Bestehende Finanzierungen und Umschuldungen</a></li>
+        <li><a href="geldanlage-wertpapiere.html">Geldanlage und Vermögensaufbau</a></li>
+        <li><a href="pensionsplanung.html">Pensionsplanung</a></li>
+        <li><a href="kindersparplan.html">Kindersparpläne</a></li>
+        <li><a href="gold-edelmetalle.html">Gold und Edelmetalle</a></li>
+      </ul>
+      <p class="klar">Mein Schwerpunkt liegt auf Finanzierungen und Geldanlagen. Versicherungen vermittle ich nicht.</p>
       <a class="btn gold" href="#kontakt">Kostenloses Erstgespräch anfragen</a>
       <p class="tel">Oder rufen Sie mich an: <a href="tel:+436605256328">+43 660 5256328</a><br>Im Büro in Graz, am Telefon oder per Video</p>
     </div>
@@ -563,7 +571,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
           <img src="leistung-finanzierung-1200.webp" alt="Paar zwischen Umzugskartons" width="1200" height="514" loading="lazy">
           <div class="lc">
             <p class="lt">Immobilienfinanzierung</p>
-            <p>Ein Zuhause ist mehr als ein Kredit. Ich helfe Ihnen, den Weg zu Ihren eigenen vier Wänden mit Ruhe und einem guten Gefühl zu gehen.</p>
+            <p>Kauf, Bau, Sanierung oder Umschuldung: Ich frage bei mehreren Banken an und gehe die Angebote mit Ihnen in Ruhe durch.</p>
             <a class="mehr" href="immobilienfinanzierung.html" aria-label="Überblick ansehen: Immobilienfinanzierung">Überblick ansehen <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -607,7 +615,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
           <img src="leistung-kinder-1000.webp" alt="Großvater gärtnert mit Kindern im Park" width="1000" height="750" loading="lazy">
           <div class="lc">
             <p class="lt">Kindersparplan</p>
-            <p>Ein Geschenk, das mitwächst. Für Träume und Starthilfe, wenn aus Kindern junge Erwachsene werden.</p>
+            <p>Für den Führerschein, die Ausbildung oder die erste Wohnung: regelmäßig etwas zur Seite legen, als Eltern, Großeltern oder Paten.</p>
             <a class="mehr" href="kindersparplan.html" aria-label="Überblick ansehen: Kindersparplan">Überblick ansehen <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -653,7 +661,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
       <div class="vi">
         <svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="0" y="34" width="8" height="6" fill="#173B35"/><rect x="10" y="28" width="8" height="12" fill="#173B35"/><rect x="20" y="22" width="8" height="18" fill="#173B35"/><rect x="30" y="16" width="8" height="24" fill="#173B35"/><rect x="40" y="10" width="8" height="30" fill="#B8A486"/></svg>
         <div><h3><button type="button" class="acc" aria-expanded="false" aria-controls="vp-4"><span class="nr" aria-hidden="true">4</span><span class="vl">Flexibel bleiben.</span><span class="plus" aria-hidden="true">+</span></button></h3>
-        <p id="vp-4">Geldanlagen ohne feste Laufzeit und flexible Sparpläne, deren Raten Sie ändern oder aussetzen können.</p></div>
+        <p id="vp-4">Geldanlagen ohne feste Laufzeit und Sparpläne, deren Raten Sie jederzeit ändern oder aussetzen können.</p></div>
       </div>
       <div class="vi">
         <svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="0" y="34" width="8" height="6" fill="#173B35"/><rect x="10" y="28" width="8" height="12" fill="#173B35"/><rect x="20" y="22" width="8" height="18" fill="#173B35"/><rect x="30" y="16" width="8" height="24" fill="#173B35"/><rect x="40" y="10" width="8" height="30" fill="#173B35"/></svg>
@@ -778,7 +786,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
       <img src="veranstaltung-seminar-1200.webp" alt="Business-Seminar" width="1200" height="514" loading="lazy">
       <p class="eyebrow">BUSINESS-SEMINAR</p>
       <h3>Finanzwissen, das neue Perspektiven eröffnet.</h3>
-      <p class="event-desc">Entdecken Sie, wie die Welt der Finanzen zusammenhängt – von Geld- und Sachwerten über Finanzierungen bis hin zu Versicherungen und Fonds. Lernen Sie dabei auch neue berufliche Möglichkeiten kennen.</p>
+      <p class="event-desc">Entdecken Sie, wie die Welt der Finanzen zusammenhängt – von Geld- und Sachwerten über Finanzierungen bis hin zu Fonds. Lernen Sie dabei auch neue berufliche Möglichkeiten kennen.</p>
       <dl class="event-meta" hidden></dl>
       <p class="ort event-next">Veranstaltungsorte: Linz &amp; Umgebung von Riegersburg<br>Der nächste Termin wird bald bekannt gegeben.</p>
       <a class="btn dunkel event-cta" href="#kontakt" data-thema="Interesse am nächsten Business-Seminar">Interesse am nächsten Business-Seminar anmelden</a>
@@ -799,16 +807,17 @@ form button.btn{align-self:flex-start;padding:13px 24px}
 </section>
 </main>
 
-<footer>
-  <div class="fuss innen">
-    <div>
-      <img src="logo-mario-friedl-gold.webp" alt="Mario Friedl Vermögensberatung" width="390" height="250" loading="lazy">
-      <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere über das Haftungsdach FiNUM.Private Finance AG.</p>
-      <p>Risikohinweis: Geldanlage ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft. Kreditentscheidungen trifft die Bank.</p>
-      <p>© <span id="footerYear">2026</span> Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Haftungsdach: TopTen / FiNUM.Private Finance AG</p>
-    </div>
-    <nav aria-label="Rechtliches"><a href="#fragen">Häufige Fragen</a><a href="#kontakt">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
+<footer class="mf-fuss">
+ <div class="mf-fuss-in">
+  <div>
+   <img src="logo-mario-friedl-gold.webp" alt="Mario Friedl Vermögensberatung" width="390" height="250" loading="lazy">
+   <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG. Versicherungen vermittle ich nicht.</p>
+   <p>Risikohinweis: Geldanlage ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft. Kreditentscheidungen trifft die Bank.</p>
+   <p>© <span id="footerYear">2026</span> Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Haftungsdach: TopTen / FiNUM.Private Finance AG</p>
   </div>
+  <nav aria-label="Beratungsthemen"><b>Beratungsthemen</b><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></nav>
+  <nav aria-label="Kontakt und Rechtliches"><b>Kontakt &amp; Rechtliches</b><a href="/">Startseite</a><a href="#kontakt">Kontakt</a><a href="#fragen">Häufige Fragen</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
+ </div>
 </footer>
 
 <script>

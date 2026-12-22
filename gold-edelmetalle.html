@@ -116,7 +116,7 @@
      "name": "Was, wenn ich einmal weniger sparen kann?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Das richtet sich nach den Vertragsbedingungen. Bei Änderungen, Unterbrechungen oder einem vorzeitigen Ende können Kosten anfallen oder vereinbarte Gutschriften entfallen. Diese Punkte erkläre ich Ihnen vor dem Abschluss."
+      "text": "Sie können Ihre Sparrate jederzeit ändern oder aussetzen. Dafür fallen keine Kosten an, auch nicht, wenn Sie vorzeitig aufhören. Zu Beginn zahlen Sie eine Handling-Gebühr, deren Höhe von der Größe des Sparplans abhängt. Sobald Sie die vereinbarte Zielsumme erreicht haben, wird Ihnen diese Gebühr in Gold gutgeschrieben. Erreichen Sie die Zielsumme nicht, entfällt die Gutschrift."
      }
     },
     {
@@ -141,6 +141,8 @@
 }
 </script>
 <script src="/consent.js" defer></script>
+<script src="/seitenrahmen.js" defer></script>
+<link rel="stylesheet" href="/seitenrahmen.css">
 <!-- Schriften: Fraunces und Bricolage Grotesque, SIL Open Font License 1.1, lokal gehostet (siehe THIRD-PARTY-LICENSES.txt) -->
 <style>
 @font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/fraunces-var-normal.woff2') format('woff2')}
@@ -172,13 +174,6 @@ em{font-family:Fraunces,Georgia,serif;font-weight:400;font-style:italic;color:va
 .small{font-size:13px;line-height:1.55}
 
 /* Kopf */
-header .w{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px;padding-bottom:22px}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:700;letter-spacing:.2em}
-.brand img{height:52px;width:auto}
-.nav{display:flex;align-items:center;gap:26px;list-style:none}
-.nav a:not(.btn){text-decoration:none}.nav a:not(.btn):hover{color:var(--au)}
-.nav .btn{padding:12px 18px}
-.mcta,.tabs{display:none}
 
 /* Einstieg */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:34px;padding-bottom:88px}
@@ -280,20 +275,11 @@ th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--tab)}
 .top-stairs{background:var(--cream)}.top-stairs i{background:var(--g)}
 .top-stairs.stairs{margin:0;height:36px}
 
-footer{background:var(--gd);color:#CFC6B6;font-size:13px;line-height:1.6}
-footer .w{display:flex;flex-wrap:wrap;gap:28px 8%;padding-top:36px;padding-bottom:32px}
-footer .l{flex:2 1 480px}footer img{width:130px;height:auto;margin-bottom:12px}
-footer p+p{margin-top:12px}
-footer nav{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;color:var(--cream)}
-
 .swipe{display:none}
 @media (max-width:1040px){
  /* Reiter am Handy: auf allen Leistungsseiten gleich (Vorlage: immobilienfinanzierung.html) */
- .tabs{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:14px}
- .tabs a{flex:1 0 auto;text-align:center;text-decoration:none;background:#0F2B26;border:1px solid #C9A45C;font-size:12.5px;font-weight:700;line-height:1.2;padding:11px 3px;white-space:nowrap}
- @media (max-width:389px){.tabs{gap:4px}.tabs a{font-size:11.5px;padding:11px 2px;letter-spacing:-.01em}}
- header .w{padding-bottom:14px}
- .nav li:not(:last-child){display:none}
+
+ 
  .hero,.split,.perf{grid-template-columns:minmax(0,1fr);gap:36px}
  .shot{max-width:620px}
  .plan{grid-template-columns:1fr 1fr}
@@ -302,9 +288,7 @@ footer nav{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;color:var(-
 @media (max-width:640px){
  .w{padding-left:20px;padding-right:20px}
  .pad{padding-top:44px;padding-bottom:44px}
- header .w{padding-top:14px;padding-bottom:14px}
- .brand{font-size:13px;gap:10px}.brand img{height:42px}
- .nav{display:none}.mcta{display:inline-block;padding:10px 14px;font-size:14px}
+
  .hero{display:flex;flex-direction:column;align-items:stretch;padding-top:6px;padding-bottom:58px;gap:0}
  .copy,.visual{display:contents}
  h1{order:1;font-size:clamp(36px,10.6vw,46px)}
@@ -338,13 +322,13 @@ footer nav{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;color:var(-
  .photo{width:100%;max-width:none}
  .photo img{aspect-ratio:4/3}
  #beratung .cta{padding-top:28px}
- footer nav{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+
  .acc summary{padding:16px 18px;font-size:17px}
  .acc details>p{padding:0 18px 18px}
  .cta .row .btn{width:100%}
 }
 @media (max-width:380px){
- .brand{letter-spacing:.12em;font-size:12px;white-space:nowrap}
+
  .btn{padding-left:12px;padding-right:12px;font-size:15px}
 }
 @media (prefers-reduced-motion:no-preference){
@@ -358,20 +342,17 @@ footer nav{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;color:var(-
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<div class="dark">
-<header><div class="w">
- <a class="brand" href="/" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-gold.webp" alt="" width="218" height="162">MARIO FRIEDL</a>
- <nav aria-label="Hauptmenü"><ul class="nav">
-  <li><a href="/">Startseite</a></li>
-  <li><a href="#sicherheit">Sicherheit</a></li>
-  <li><a href="#wertentwicklung">Goldpreis</a></li>
-  <li><a href="#gold-sparplan">Goldsparplan</a></li>
-  <li><a href="#faq">Fragen</a></li>
-  <li><a class="btn" href="/?thema=gold#kontakt">Kostenloses Erstgespräch anfragen</a></li>
- </ul></nav>
- <a class="btn mcta" href="/?thema=gold#kontakt">Erstgespräch</a>
-</div></header>
-<nav class="tabs w" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#sicherheit">Sicherheit</a><a href="#wertentwicklung">Goldpreis</a><a href="#gold-sparplan">Sparplan</a><a href="#faq">Fragen</a></nav>
+<div class="dark" id="top">
+<header class="mf-kopf">
+  <a class="mf-logo" href="/" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-gold.webp" alt="" width="218" height="162"><span>MARIO FRIEDL</span></a>
+  <nav class="mf-nav" aria-label="Hauptmenü">
+   <a href="/">Startseite</a><a href="/#ueber-mich">Über mich</a><a href="/#ablauf">Ablauf</a><a href="#faq">Fragen</a><a href="/#veranstaltungen">Veranstaltungen</a><a href="/karriere.html">Karriere</a>
+   <div class="mf-dd"><button type="button" class="mf-ddb" aria-expanded="false" aria-controls="mfThemen">Beratungsthemen ▾</button><div class="mf-ddp" id="mfThemen"><div><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="#top" aria-current="page">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></div></div></div>
+   <a class="mf-cta" href="/?thema=gold#kontakt">Kostenloses Erstgespräch anfragen</a>
+  </nav>
+  <a class="mf-cta mf-cta-m" href="/?thema=gold#kontakt">Erstgespräch</a>
+  <nav class="mf-tabs" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#sicherheit">Sicherheit</a><a href="#wertentwicklung">Goldpreis</a><a href="#gold-sparplan">Sparplan</a><a href="#faq">Fragen</a></nav>
+ </header>
 
 <section class="w hero" id="inhalt" aria-labelledby="titel">
  <div class="copy">
@@ -441,7 +422,7 @@ footer nav{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;color:var(-
 
 <section class="w pad" id="gold-sparplan">
  <h2>Sie müssen nicht gleich <em>einen ganzen Goldbarren</em> kaufen.</h2>
- <p class="lead">Mit einem Goldsparplan erwerben Sie regelmäßig kleinere Mengen. Aus einem Betrag, der sonst im Alltag verschwindet, wird nach und nach Ihr eigener Goldbestand.</p>
+ <p class="lead">Mit einem Goldsparplan erwerben Sie regelmäßig kleinere Mengen. So entsteht nach und nach Ihr eigener Goldbestand.</p>
  <p class="swipe" aria-hidden="true">Wischen für alle 4 Schritte →</p>
  <ol class="plan" tabindex="0" aria-label="So funktioniert der Goldsparplan in vier Schritten">
   <li><h3>Sie wählen den Betrag.</h3><p>Wir besprechen, was zu Ihrer Situation passt und welche Gebühren oder Anfangskosten anfallen.</p></li>
@@ -474,7 +455,7 @@ footer nav{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;color:var(-
  </div>
  <div class="acc">
   <details name="f"><summary>Fonds oder Gold – was ist sinnvoller?</summary><p>Beides kann sich ergänzen. Fonds investieren je nach Ausgestaltung in Unternehmen oder andere Anlagen, mit Gold halten Sie einen physischen Sachwert. Die passende Aufteilung ist individuell. Beide schwanken und können an Wert verlieren.</p></details>
-  <details name="f"><summary>Was, wenn ich einmal weniger sparen kann?</summary><p>Das richtet sich nach den Vertragsbedingungen. Bei Änderungen, Unterbrechungen oder einem vorzeitigen Ende können Kosten anfallen oder vereinbarte Gutschriften entfallen. Diese Punkte erkläre ich Ihnen vor dem Abschluss.</p></details>
+  <details name="f"><summary>Was, wenn ich einmal weniger sparen kann?</summary><p>Sie können Ihre Sparrate jederzeit ändern oder aussetzen. Dafür fallen keine Kosten an, auch nicht, wenn Sie vorzeitig aufhören. Zu Beginn zahlen Sie eine Handling-Gebühr, deren Höhe von der Größe des Sparplans abhängt. Sobald Sie die vereinbarte Zielsumme erreicht haben, wird Ihnen diese Gebühr in Gold gutgeschrieben. Erreichen Sie die Zielsumme nicht, entfällt die Gutschrift.</p></details>
   <details name="f"><summary>Kann ich mein Gold nach Hause holen?</summary><p>Ja. Ist der nötige Bestand erreicht, können Sie eine Lieferung in den verfügbaren Barren- oder Münzgrößen beauftragen. Dafür können Kosten und Mindestmengen gelten.</p></details>
   <details name="f"><summary>Ist jetzt der richtige Zeitpunkt?</summary><p>Den künftigen Goldpreis kann niemand verlässlich vorhersagen. Regelmäßige Käufe verteilen Ihren Einstieg auf mehrere Zeitpunkte, verhindern aber keine Verluste. Wir besprechen, wie viel Zeit Ihr Geld hat.</p></details>
  </div>
@@ -492,16 +473,19 @@ footer nav{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;color:var(-
 </div></section>
 </main>
 
-<footer><div class="w">
- <div class="l">
-  <img src="logo-mario-friedl-gold.webp" alt="Mario Friedl Vermögensberatung" width="390" height="250" loading="lazy">
-  <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH.</p>
-  <p>Risikohinweis: Der Goldpreis unterliegt Schwankungen. Verluste sind möglich. Kauf-, Verwahr- und Verkaufskosten beeinflussen die tatsächliche Wertentwicklung. Historische Wertentwicklungen sind kein verlässlicher Indikator für die Zukunft.</p>
-  <p>Allgemeine Verbraucherinformationen: <a href="https://redenwiruebergeld.fma.gv.at/gold-und-goldsparplaene/">FMA – Gold und Goldsparpläne</a>. Quellenabruf: 20.12.2026.</p>
-  <p>© 2026 Mario Friedl · Partner der EQUALITY EH GmbH</p>
+<footer class="mf-fuss">
+ <div class="mf-fuss-in">
+  <div>
+   <img src="logo-mario-friedl-gold.webp" alt="Mario Friedl Vermögensberatung" width="390" height="250" loading="lazy">
+   <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG. Versicherungen vermittle ich nicht.</p>
+   <p>Risikohinweis: Der Goldpreis unterliegt Schwankungen. Verluste sind möglich. Kauf-, Verwahr- und Verkaufskosten beeinflussen die tatsächliche Wertentwicklung. Historische Wertentwicklungen sind kein verlässlicher Indikator für die Zukunft.</p>
+   <p>Allgemeine Verbraucherinformationen: <a href="https://redenwiruebergeld.fma.gv.at/gold-und-goldsparplaene/">FMA – Gold und Goldsparpläne</a>. Quellenabruf: 20.12.2026.</p>
+   <p>© 2026 Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Haftungsdach: TopTen / FiNUM.Private Finance AG</p>
+  </div>
+  <nav aria-label="Beratungsthemen"><b>Beratungsthemen</b><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></nav>
+  <nav aria-label="Kontakt und Rechtliches"><b>Kontakt &amp; Rechtliches</b><a href="/">Startseite</a><a href="/?thema=gold#kontakt">Kontakt</a><a href="#faq">Häufige Fragen</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
  </div>
- <nav aria-label="Rechtliches"><a href="/">Zur Startseite</a><a href="/?thema=gold#kontakt">Kontakt</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a></nav>
-</div></footer>
+</footer>
 
 <script>
 'use strict';

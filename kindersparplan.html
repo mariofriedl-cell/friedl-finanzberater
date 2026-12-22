@@ -88,10 +88,10 @@
     },
     {
      "@type": "Question",
-     "name": "Kann ich die Sparrate ändern oder pausieren?",
+     "name": "Kann ich die Sparrate ändern oder aussetzen?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ja. Sie können die Rate ändern oder aussetzen, wenn sich in Ihrem Leben etwas verändert."
+      "text": "Ja. Sie können Ihre Sparrate jederzeit ändern oder aussetzen."
      }
     },
     {
@@ -149,6 +149,8 @@
 }
 </script>
 <script src="/consent.js" defer></script>
+<script src="/seitenrahmen.js" defer></script>
+<link rel="stylesheet" href="/seitenrahmen.css">
 <!-- Schriften: Fraunces und Bricolage Grotesque, SIL Open Font License 1.1, lokal gehostet (siehe THIRD-PARTY-LICENSES.txt) -->
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-var-normal.woff2) format('woff2')}
@@ -180,20 +182,6 @@ em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.0
 .ul{font-weight:700;border-bottom:2px solid var(--g);padding-bottom:2px}
 
 /* Kopf */
-header{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:8px;position:relative;z-index:30}
-.logo{display:flex;align-items:center;gap:14px;font-size:16px;letter-spacing:.2em;font-weight:700}
-.logo img{height:54px;width:auto}
-.nav{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:16px;align-items:center}
-.nav>a:not(.btn):hover{color:var(--g)}
-.nav .btn{min-height:46px;padding:12px 18px}
-.dd{position:relative}
-.dd>button{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid var(--g);padding:8px 0;cursor:pointer}
-.ddp{display:none;position:absolute;right:0;top:100%;padding-top:10px;min-width:270px}
-.dd:hover .ddp,.dd:focus-within .ddp,.dd.open .ddp{display:block}
-.ddp div{background:var(--td);border-top:3px solid var(--g);padding:8px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.ddp a{display:block;padding:11px 22px;font-size:15px}
-.ddp a:hover,.ddp a[aria-current]{background:var(--t);color:var(--g)}
-.tabs,.mcta{display:none}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:128px}
@@ -291,11 +279,6 @@ details p{padding:0 22px 18px;color:var(--ink)}
 .top-stairs b{flex:1;background:var(--t)}
 .top-stairs b:nth-child(1){height:6px}.top-stairs b:nth-child(2){height:12px}.top-stairs b:nth-child(3){height:18px}.top-stairs b:nth-child(4){height:24px}.top-stairs b:nth-child(5){height:30px}.top-stairs b:nth-child(6){height:36px}
 
-footer{background:var(--td);color:#CFC6B6;font-size:13px;line-height:1.65;padding:44px 0 36px}
-footer img{width:110px;height:auto;margin-bottom:14px}
-footer p{max-width:70em;margin-top:8px}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;color:var(--p)}
-footer nav a,footer nav button{text-decoration:underline;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px 0}
 .totop{position:fixed;right:16px;bottom:16px;z-index:40;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--g);font-size:22px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .totop.show{opacity:1;visibility:visible}
 .sr{position:absolute;left:-9999px}.sr:focus{left:12px;top:12px;background:var(--g);color:var(--t);padding:10px;z-index:99}
@@ -310,15 +293,10 @@ footer nav a,footer nav button{text-decoration:underline;background:none;border:
  :root{--pad:20px}
  body{font-size:16px}
  .sec{padding-top:60px;padding-bottom:60px}
- header{padding-top:16px;gap:14px}
- .logo{gap:10px;font-size:13px;letter-spacing:.16em}.logo img{height:42px}
- .nav{display:none}
- .mcta{display:inline-flex;min-height:44px;padding:10px 14px;font-size:14px}
+
  /* Reiter am Handy: auf allen Leistungsseiten gleich (Vorlage: immobilienfinanzierung.html) */
- .tabs{display:flex;flex-wrap:wrap;gap:5px;width:100%;padding-bottom:6px}
- .tabs a{flex:1 0 auto;text-align:center;background:#0F2B26;border:1px solid #C9A45C;font-size:12.5px;font-weight:700;line-height:1.2;padding:11px 3px;white-space:nowrap}
- @media (max-width:389px){.tabs{gap:4px}.tabs a{font-size:11.5px;padding:11px 2px;letter-spacing:-.01em}}
- .hero{grid-template-columns:1fr;gap:0;padding-top:30px;padding-bottom:96px}
+
+  .hero{grid-template-columns:1fr;gap:0;padding-top:30px;padding-bottom:96px}
  .hero h1{font-size:40px}.hero .sub{font-size:18px}
  .acts .btn{width:100%}
  .pic{margin-top:78px}.pic img{aspect-ratio:4/3}
@@ -348,16 +326,16 @@ footer nav a,footer nav button{text-decoration:underline;background:none;border:
 <a class="sr" href="#inhalt">Zum Inhalt springen</a>
 <div id="top"></div>
 <div class="dark herowrap">
-<header class="w">
-  <a class="logo" href="/" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-gold.webp" alt="" width="218" height="162"><span>MARIO FRIEDL</span></a>
-  <nav class="nav" aria-label="Hauptmenü">
-    <a href="/">Startseite</a><a href="/#ueber-mich">Über mich</a><a href="/#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="/#veranstaltungen">Veranstaltungen</a><a href="/karriere.html">Karriere</a>
-    <div class="dd"><button type="button" aria-expanded="false">Beratungsthemen ▾</button><div class="ddp"><div><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="#top" aria-current="page">Kindersparplan</a></div></div></div>
-    <a class="btn" href="#kontakt">Kostenloses Erstgespräch anfragen</a>
+<header class="mf-kopf">
+  <a class="mf-logo" href="/" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-gold.webp" alt="" width="218" height="162"><span>MARIO FRIEDL</span></a>
+  <nav class="mf-nav" aria-label="Hauptmenü">
+   <a href="/">Startseite</a><a href="/#ueber-mich">Über mich</a><a href="/#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="/#veranstaltungen">Veranstaltungen</a><a href="/karriere.html">Karriere</a>
+   <div class="mf-dd"><button type="button" class="mf-ddb" aria-expanded="false" aria-controls="mfThemen">Beratungsthemen ▾</button><div class="mf-ddp" id="mfThemen"><div><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="#top" aria-current="page">Kindersparplan</a></div></div></div>
+   <a class="mf-cta" href="/?thema=kinder#kontakt">Kostenloses Erstgespräch anfragen</a>
   </nav>
-  <a class="btn mcta" href="#kontakt">Erstgespräch</a>
-  <nav class="tabs" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#treppe">Stufen</a><a href="#idee">Ein Tag</a><a href="#sparformen">Sparformen</a><a href="#fragen">Fragen</a></nav>
-</header>
+  <a class="mf-cta mf-cta-m" href="/?thema=kinder#kontakt">Erstgespräch</a>
+  <nav class="mf-tabs" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#treppe">Stufen</a><a href="#idee">Ein Tag</a><a href="#sparformen">Sparformen</a><a href="#fragen">Fragen</a></nav>
+ </header>
 <main id="inhalt">
 <section class="w hero">
   <div>
@@ -392,7 +370,7 @@ footer nav a,footer nav button{text-decoration:underline;background:none;border:
     <h2>Wissen Sie noch, <em>wie lange Ihr Sparbuch gereicht hat?</em></h2>
     <p>Oma hat etwas dazugelegt, zum Geburtstag kam ein Schein, am Weltspartag ging es mit dem Sparschwein zur Bank. Das hat sich gut angefühlt.</p>
     <p>Dann kam der erste große Wunsch. Und bei vielen war das Ersparte schneller weg, als all die Jahre gedauert hatten.</p>
-    <p class="big">Sie kennen das aus eigener Erfahrung. Für Ihr Kind können Sie sich anders damit beschäftigen.</p>
+    <p class="big">Vielleicht kennen Sie das. Für Ihr Kind können Sie heute in Ruhe überlegen, wofür das Geld einmal da sein soll.</p>
   </div>
 </section>
 
@@ -429,9 +407,9 @@ footer nav a,footer nav button{text-decoration:underline;background:none;border:
   <div class="w sec">
     <h2>Das Klassische – <em>oder einmal anders?</em></h2>
     <div class="vs">
-      <article><p class="way">Das kennen Sie</p><h3>Sparbuch</h3><p>Ihr Geld liegt bei der Bank. Dafür bekommen Sie die vereinbarten Zinsen.</p></article>
+      <article><p class="way">Das kennen Sie</p><h3>Sparbuch</h3><p>Ihr Geld liegt bei der Bank. Dafür bekommen Sie die vereinbarten Zinsen. Es schwankt nicht im Wert, kann durch die Teuerung aber an Kaufkraft verlieren.</p></article>
       <article><p class="way">Das schauen wir uns an</p><h3>Fondssparplan</h3><p>Ihr Geld ist an Unternehmen beteiligt. Sein Wert entwickelt sich mit ihnen.</p>
-        <ul><li>Monatlich etwas zurücklegen</li><li>Rate ändern oder aussetzen</li><li>Keine feste Laufzeit</li></ul>
+        <ul><li>Monatlich etwas zurücklegen</li><li>Rate jederzeit ändern oder aussetzen</li><li>Keine feste Laufzeit</li></ul>
         <a class="btn" href="#kontakt">Zeigen Sie mir, wie das geht</a></article>
     </div>
     <p class="src">Eine Veranlagung kann im Wert steigen und fallen, auch Verluste sind möglich. Was das für Ihr Vorhaben bedeutet, besprechen wir persönlich.</p>
@@ -461,7 +439,7 @@ footer nav a,footer nav button{text-decoration:underline;background:none;border:
     <details><summary>Wann sollte ich beginnen?</summary><p>Ein früher Start gibt mehr Zeit zum Ansparen. Auch für ältere Kinder lässt sich eine Rücklage aufbauen. Je näher das Ziel liegt, desto wichtiger wird die Frage nach dem Verlustrisiko zum Auszahlungszeitpunkt.</p></details>
     <details><summary>Kann ich auch kleinere Beträge sparen?</summary><p>Ja. Auch kleine regelmäßige Beträge summieren sich über die Jahre. Welcher Betrag zu Ihnen passt, schauen wir gemeinsam an.</p></details>
     <details><summary>Können Großeltern und Paten mithelfen?</summary><p>Das ist grundsätzlich denkbar. Ob zusätzliche Einzahlungen möglich sind und wer einzahlen und verfügen darf, hängt vom Vertrag und der Gestaltung ab.</p></details>
-    <details><summary>Kann ich die Sparrate ändern oder pausieren?</summary><p>Ja. Sie können die Rate ändern oder aussetzen, wenn sich in Ihrem Leben etwas verändert.</p></details>
+    <details><summary>Kann ich die Sparrate ändern oder aussetzen?</summary><p>Ja. Sie können Ihre Sparrate jederzeit ändern oder aussetzen.</p></details>
     <details><summary>Auf wessen Namen läuft das Depot?</summary><p>Das muss vorab geklärt werden. Eigentum, Verfügungsrechte, gesetzliche Vertretung von Minderjährigen und eine spätere Übertragung hängen von der Gestaltung und den rechtlichen Voraussetzungen ab.</p></details>
     <details><summary>Was, wenn sich die Kurse verändern?</summary><p>Der Wert kann steigen und fallen, Verluste sind möglich. Darum reden wir vorher darüber, wann das Geld gebraucht wird und womit Sie sich wohlfühlen.</p></details>
     <details><summary>Muss das Geld mit 18 Jahren ausgezahlt werden?</summary><p>Ob das Geld dann zur Verfügung steht und wer darüber entscheiden darf, richtet sich nach Eigentum, Vertragsbedingungen und rechtlichem Rahmen.</p></details>
@@ -473,8 +451,8 @@ footer nav a,footer nav button{text-decoration:underline;background:none;border:
 <section class="dark" id="kontakt">
   <div class="w sec contact">
     <div>
-      <h2>Was soll Ihr Kind später <em>von Ihnen erzählen?</em></h2>
-      <p>Vielleicht: „Den Start haben mir meine Eltern leichter gemacht.“ Welcher Betrag und welche Sparform dazu passen, müssen Sie heute noch nicht wissen. Dafür ist das erste Gespräch da.</p>
+      <h2>Was möchten Sie Ihrem Kind <em>mitgeben?</em></h2>
+      <p>Welcher Betrag und welche Sparform dazu passen, müssen Sie heute noch nicht wissen. Dafür ist das erste Gespräch da.</p>
       <div class="me"><img src="mario-friedl-gespraech-800.webp" width="800" height="962" loading="lazy" alt="Mario Friedl im Beratungsgespräch"><address><b>Mario Friedl</b><br>Herrgottwiesgasse 119/1, 8020 Graz<br><a href="tel:+436605256328">+43 660 5256328</a><br><a href="mailto:mario.friedl@equality-co.at">mario.friedl@equality-co.at</a></address></div>
       <p class="legal">Gewerblicher Vermögensberater · GISA 35679738 · Partner der EQUALITY EH GmbH (FN 462897 g) · Wertpapiere: vertraglich gebundener Vermittler der FiNUM.Private Finance AG (Haftungsdach, ZN TopTen).</p>
     </div>
@@ -488,22 +466,21 @@ footer nav a,footer nav button{text-decoration:underline;background:none;border:
   </div>
 </section>
 
-<footer>
-  <div class="w">
-    <a href="/" aria-label="Zur Startseite"><img src="logo-mario-friedl-gold.webp" alt="Mario Friedl Vermögensberatung" width="390" height="250" loading="lazy"></a>
-    <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere über das Haftungsdach FiNUM.Private Finance AG.</p>
-    <p>Risikohinweis: Geldanlage ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft.</p>
-    <nav aria-label="Fußzeile"><a href="/">Zur Startseite</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
-    <p>© 2026 Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Haftungsdach: TopTen / FiNUM.Private Finance AG</p>
+<footer class="mf-fuss">
+ <div class="mf-fuss-in">
+  <div>
+   <img src="logo-mario-friedl-gold.webp" alt="Mario Friedl Vermögensberatung" width="390" height="250" loading="lazy">
+   <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG. Versicherungen vermittle ich nicht.</p>
+   <p>Risikohinweis: Geldanlage ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft.</p>
+   <p>© 2026 Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Haftungsdach: TopTen / FiNUM.Private Finance AG</p>
   </div>
+  <nav aria-label="Beratungsthemen"><b>Beratungsthemen</b><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></nav>
+  <nav aria-label="Kontakt und Rechtliches"><b>Kontakt &amp; Rechtliches</b><a href="/">Startseite</a><a href="/?thema=kinder#kontakt">Kontakt</a><a href="#fragen">Häufige Fragen</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
+ </div>
 </footer>
 <a href="#top" class="totop" aria-label="Nach oben">↑</a>
 <script>
 (function(){
-var dd=document.querySelector('.dd'),db=dd.querySelector('button');
-db.addEventListener('click',function(){db.setAttribute('aria-expanded',dd.classList.toggle('open'))});
-document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');db.setAttribute('aria-expanded','false')}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');document.activeElement.blur()}});
 addEventListener('scroll',function(){document.querySelector('.totop').classList.toggle('show',scrollY>700)},{passive:true});
 /* Telefon- und E-Mail-Klicks: nur mit Statistik-Einwilligung, wie auf der Startseite */
 [['a[href^="tel:"]','click_phone'],['a[href^="mailto:"]','click_email']].forEach(function(p){document.querySelectorAll(p[0]).forEach(function(a){a.addEventListener('click',function(e){
