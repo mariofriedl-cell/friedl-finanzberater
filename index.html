@@ -328,11 +328,17 @@ footer{background:var(--tanne-d);color:#CFC6B6;line-height:1.6}footer nav{color:
 /* ── Handy und Tablet ── */
 @media (max-width:899px){
 .nur-d{display:none!important}
-.kopf{padding:18px var(--g);display:flex;align-items:center;justify-content:space-between}
+.kopf{padding:16px var(--g) 14px;display:flex;flex-wrap:wrap;gap:14px 10px;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px}.logo img{height:42px;width:auto}.logo span{font-size:13px;letter-spacing:.18em;font-weight:700}
 .kopf .cta{padding:12px 14px;min-height:44px;font-size:14px;font-weight:700;display:inline-flex;align-items:center}
-.tnav{display:flex;gap:8px;overflow-x:auto;padding:4px var(--g) 14px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
-.tnav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid #4C6F66;font-size:14px;font-weight:700}
+/* Reiter: dieselben Punkte wie am Desktop, Aussehen wie auf den Leistungsseiten */
+.nav{position:relative;width:100%;display:flex;flex-wrap:wrap;gap:5px}
+.nav>a,.ddb{flex:1 0 auto;text-align:center;border:1px solid #2A524A;font-size:12.5px;font-weight:700;line-height:1.2;padding:11px 3px;white-space:nowrap}
+.dd{flex:1 0 auto;display:flex}.ddb{background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.ddb[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
+.ddp{display:none;position:absolute;left:0;right:0;top:100%;padding-top:5px;z-index:30}.ddp.open{display:block}
+.ddp div{background:var(--tanne-d);border-top:3px solid var(--gold);padding:6px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ddp a{display:block;padding:12px 18px;font-size:15px;font-weight:700}.ddp a+a{border-top:1px solid #2A524A}
+@media (max-width:350px){.logo{gap:8px}.logo img{height:36px}.logo span{font-size:12px;letter-spacing:.1em}.kopf .cta{padding:12px 10px;font-size:13px}}
 .block{padding:44px var(--g)}
 h2{font-size:28px;line-height:1.05}.dunkel h2{font-size:27px}
 .lead{font-size:16px;line-height:1.5;color:var(--t)}
@@ -483,7 +489,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
 <!--
   LANDINGPAGES VERKNÜPFEN
   Sobald eine der 5 Leistungsseiten fertig ist, hier 2 Stellen anpassen:
-  1. Menü „Beratungsthemen“ (Desktop: .ddp, Handy: .tnav): href="#leistung-…" durch die Seite ersetzen, z. B. href="gold.html".
+  1. Menü „Beratungsthemen“ (.ddp, gilt für Desktop und Handy): href="#leistung-…" durch die Seite ersetzen, z. B. href="gold.html".
   2. Abschnitt „Leistungen“: beim Kommentar <!- Landingpage „…“ -> den Link auf die Seite setzen, data-thema entfernen,
      Text und aria-label auf „Überblick ansehen“ ändern.
   „Finanzierungen“ im Menü führt zur Immobilienfinanzierung; Privat- & Konsumkredite hat noch keine eigene Seite.
@@ -498,13 +504,12 @@ form button.btn{align-self:flex-start;padding:13px 24px}
     <div class="kopf">
       <a href="#top" class="logo" aria-label="Mario Friedl – Startseite"><img src="logo-mf-gold.webp" alt="MF-Logo" width="218" height="162"><span>MARIO FRIEDL</span></a>
       <a href="#kontakt" class="cta gold nur-m">Erstgespräch</a>
-      <nav class="nav nur-d" aria-label="Hauptmenü">
+      <nav class="nav" aria-label="Hauptmenü">
         <a href="#leistungen">Leistungen</a><a href="#ueber-mich">Über mich</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#veranstaltungen">Veranstaltungen</a><a href="karriere.html">Karriere</a>
         <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddThemen">Beratungsthemen <span aria-hidden="true">▾</span></button><div class="ddp" id="ddThemen"><div><a href="immobilienfinanzierung.html">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></div></div></div>
-        <a href="#kontakt" class="cta gold">Kostenloses Erstgespräch anfragen</a>
+        <a href="#kontakt" class="cta gold nur-d">Kostenloses Erstgespräch anfragen</a>
       </nav>
     </div>
-    <nav class="tnav nur-m" aria-label="Beratungsthemen"><a href="immobilienfinanzierung.html">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></nav>
   </header>
 
   <section class="hero">
