@@ -80,6 +80,8 @@
 }
 </script>
 <script src="/consent.js" defer></script>
+<script src="/seitenrahmen.js" defer></script>
+<link rel="stylesheet" href="/seitenrahmen.css">
 <!-- Schriften: Fraunces und Bricolage Grotesque, SIL Open Font License 1.1, lokal gehostet (siehe THIRD-PARTY-LICENSES.txt) -->
 <style>
 @font-face{font-family:'Bricolage Grotesque';src:url('fonts/bricolage-grotesque-var.woff2') format('woff2');font-weight:200 900;font-display:swap}
@@ -106,13 +108,7 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
 
 /* Kopf + Einstieg */
 .dark{background:var(--green);color:var(--paper)}
-header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:26px;padding-bottom:10px}
-.brand{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.2em;font-size:16px;white-space:nowrap}
-.brand img{height:54px;width:auto}
-nav{display:flex;align-items:center;gap:28px;font-size:16px}
-.tabs{display:flex;gap:28px}
-nav a:not(.btn):hover{color:var(--gold)}
-nav .btn{padding:12px 18px}
+
 .heroarea{position:relative}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:6%;align-items:center;padding-top:44px;padding-bottom:128px}
 .hero .lead{font-size:clamp(19px,1.7vw,22px);font-weight:500;color:var(--sand);margin-top:20px;max-width:28em}
@@ -184,6 +180,11 @@ nav .btn{padding:12px 18px}
 .say{margin-top:14px;font-size:17px;min-height:3.1em}
 .under{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:center}
 .under p{font-size:clamp(19px,2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.25;max-width:26em}
+.vgl{width:100%;margin-top:44px;border-collapse:collapse;font-size:16px;line-height:1.5;color:var(--light)}
+.vgl caption{text-align:left;color:var(--paper);font-size:clamp(22px,2.2vw,28px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.vgl th,.vgl td{text-align:left;vertical-align:top;padding:16px 24px 16px 0;border-top:1px solid var(--mid);width:40%}
+.vgl thead th{color:var(--paper);border-top:0}.vgl thead td{border-top:0}
+.vgl tbody th,.vgl thead td{width:20%;color:var(--gold)}
 .fine{margin-top:22px;font-size:13px;color:#BFCBC4;max-width:70em;line-height:1.5}
 
 /* Und dann */
@@ -219,20 +220,11 @@ nav .btn{padding:12px 18px}
 .contact p{color:var(--light);margin-top:18px;max-width:33em;font-size:18px}
 .contact .act{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center}
 .contact .meta{font-size:15px;margin-top:18px}
-footer{background:var(--deep);color:#CFC6B6;font-size:13px;line-height:1.6}
-footer .w{padding-top:34px;padding-bottom:30px;display:grid;grid-template-columns:2.4fr 1fr;gap:24px 8%}
-footer img{width:130px;height:auto;margin-bottom:12px}
-footer p+p{margin-top:10px}
-footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;color:var(--paper);text-decoration:underline}
 
 @media(max-width:900px){
  .w{padding-left:20px;padding-right:20px}
  /* Reiter wie auf der Startseite: zweite Zeile unter dem Logo, alle sichtbar */
- header{flex-wrap:wrap;row-gap:14px}
- header nav{display:contents}
- header nav .btn{order:1}
- header .tabs{order:2;display:flex;flex-wrap:wrap;gap:5px;width:100%}
- header .tabs a{flex:1 0 auto;text-align:center;background:#0F2B26;border:1px solid #C9A45C;font-size:12.5px;font-weight:700;line-height:1.2;padding:11px 3px;white-space:nowrap}
+
  .hero,.one,.ways .head,.life,.re,.contact .in{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:26px;padding-bottom:88px;gap:8px}
  .pic{max-width:560px}
@@ -244,16 +236,12 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
  .re{padding-top:44px;padding-bottom:44px}
  .contact .in{padding-top:24px}
  .contact .in .frame{order:2}
- footer .w{grid-template-columns:1fr}
+
 }
-@media(max-width:389px){header .tabs{gap:4px}header .tabs a{font-size:11.5px;padding:11px 2px;letter-spacing:-.01em}}
-@media(max-width:340px){header .tabs a{flex-basis:40%!important}}
 @media(max-width:600px){
  .fan.d{display:none}.fan.m{display:block!important}
  body{font-size:16px}
- header{padding-top:16px;gap:10px}
- .brand{gap:8px;font-size:12px;letter-spacing:.14em}.brand img{height:40px}
- nav .btn{font-size:14px;padding:10px 12px}
+
  .hero .act .btn{width:100%}
  .banks{margin:-30px 0 0 -8px;padding:16px 18px}.banks b{font-size:36px}
  .one p{font-size:16px}
@@ -287,6 +275,11 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
  .bar span{font-size:12px}
  .say{font-size:14px;line-height:1.45}
  .under .btn{width:100%}
+ .vgl{font-size:14.5px;margin-top:32px}
+ .vgl tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-top:1px solid var(--mid);padding:12px 0}
+ .vgl thead tr{border-top:0;padding-bottom:8px}.vgl thead td{display:none}
+ .vgl th,.vgl td,.vgl tbody th{width:auto;padding:0;border-top:0}
+ .vgl tbody th{grid-column:1/-1;margin-bottom:4px}
  .costs{grid-template-columns:1fr}
  .costs li,.costs li:nth-child(n){min-height:0;flex-direction:row;justify-content:flex-start;align-items:center;padding:18px;gap:16px}
  .costs svg{width:40px;height:40px;flex:none}
@@ -306,9 +299,15 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <div class="dark heroarea" id="top">
- <header class="w">
-  <a class="brand" href="/" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-gold.webp" alt="" width="218" height="162"><span>MARIO FRIEDL</span></a>
-  <nav aria-label="Hauptmenü"><div class="tabs"><a href="/">Startseite</a><a href="#anfrage">Eine Anfrage</a><a href="#wege">Zwei Wege</a><a href="#spaeter">In 30 Jahren</a></div><a class="btn" href="#kontakt">Erstgespräch</a></nav>
+ <header class="mf-kopf">
+  <a class="mf-logo" href="/" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-gold.webp" alt="" width="218" height="162"><span>MARIO FRIEDL</span></a>
+  <nav class="mf-nav" aria-label="Hauptmenü">
+   <a href="/">Startseite</a><a href="/#ueber-mich">Über mich</a><a href="/#ablauf">Ablauf</a><a href="/#fragen">Fragen</a><a href="/#veranstaltungen">Veranstaltungen</a><a href="/karriere.html">Karriere</a>
+   <div class="mf-dd"><button type="button" class="mf-ddb" aria-expanded="false" aria-controls="mfThemen">Beratungsthemen ▾</button><div class="mf-ddp" id="mfThemen"><div><a href="#top" aria-current="page">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></div></div></div>
+   <a class="mf-cta" href="/?thema=immobilien#kontakt">Kostenloses Erstgespräch anfragen</a>
+  </nav>
+  <a class="mf-cta mf-cta-m" href="/?thema=immobilien#kontakt">Erstgespräch</a>
+  <nav class="mf-tabs" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#anfrage">Eine Anfrage</a><a href="#wege">Zwei Wege</a><a href="#spaeter">In 30 Jahren</a></nav>
  </header>
  <main id="inhalt">
  <section class="w hero">
@@ -316,7 +315,7 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
    <p class="kicker">Immobilienfinanzierung in Graz und der Steiermark</p>
    <h1>Ein Zuhause.<br><em>Zwei Wege</em> dorthin.</h1>
    <p class="lead">Die meisten kennen nur einen: Kredit aufnehmen und abzahlen.</p>
-   <p class="txt">Ich zeige Ihnen auch den zweiten – und frage für Sie bei mehreren Banken an. Damit Ihr Zuhause zu Ihrem Leben passt, heute und in der Pension. Auch wenn Sie schon einen Kredit haben und über eine Umschuldung nachdenken.</p>
+   <p class="txt">Ich erkläre Ihnen beide, mit ihren Vor- und Nachteilen, und frage für Sie bei mehreren Banken an. Auch wenn Sie schon einen Kredit haben und über eine Umschuldung nachdenken.</p>
    <div class="act"><a class="btn" href="#wege">Die zwei Wege ansehen</a><a class="line" href="#kontakt">Kostenloses Erstgespräch</a></div>
   </div>
   <div class="pic">
@@ -348,7 +347,7 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
   </ul>
  </div>
  <ol class="steps">
-  <li><h3>Sie erzählen.</h3><p>Rund eine Stunde, in Graz oder online.</p></li>
+  <li><h3>Sie erzählen.</h3><p>60 bis 90 Minuten, in Graz, telefonisch oder per Video.</p></li>
   <li><h3>Ich frage an.</h3><p>Sie senden die Unterlagen, ich kümmere mich um die Anfragen.</p></li>
   <li><h3>Sie entscheiden.</h3><p>Mit den Angeboten nebeneinander und Ihrem Weg vor Augen.</p></li>
  </ol>
@@ -357,8 +356,8 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
 <section class="dark" id="wege">
  <div class="w ways">
   <div class="head">
-   <h2>Abbezahlen. Oder <em>gleichzeitig aufbauen.</em></h2>
-   <p>Beide Wege führen ins eigene Zuhause. Tippen Sie sich durch die Jahre und sehen Sie, was dabei passiert.</p>
+   <h2>Abbezahlen. Oder <em>zahlen und investieren.</em></h2>
+   <p>Beide Wege führen ins eigene Zuhause, und keiner ist grundsätzlich der bessere. Tippen Sie sich durch die Jahre und sehen Sie, was dabei passiert.</p>
   </div>
   <div class="time" role="group" aria-label="Zeitpunkt wählen">
    <button type="button" aria-pressed="true">Am Start</button>
@@ -371,7 +370,7 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
     <h3><small>Weg A</small>Klassisch abzahlen</h3>
     <div class="scene">
      <figure><svg class="house" viewBox="0 0 160 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><clipPath id="ha"><path d="M10 70 80 10l70 60v75H10z"/></clipPath></defs><g clip-path="url(#ha)"><rect x="0" y="0" width="160" height="150" fill="#ECE5D6"/><rect class="fill" data-house="a" x="0" y="8" width="160" height="139" fill="#2A524A" style="transform:scaleY(0.05)"/></g><path d="M10 70 80 10l70 60v75H10z" fill="none" stroke="#173B35" stroke-width="4"/><path d="M66 145v-38h28v38" fill="#F7F4EE" stroke="#173B35" stroke-width="3"/></svg><figcaption>Schon abbezahlt</figcaption></figure>
-     <figure><div class="depot" data-depot="a"><i></i><i></i><i></i><i></i><i></i><i></i><span>Hier entsteht kein Depot</span></div><figcaption>Eigenes Depot</figcaption></figure>
+     <figure><div class="depot" data-depot="a"><i></i><i></i><i></i><i></i><i></i><i></i><span>Kein Depot, dafür in der Regel weniger Zinsen</span></div><figcaption>Eigenes Depot</figcaption></figure>
     </div>
     <div class="pay"><p class="lab">Ihr monatliches Geld</p><div class="bar" data-bar="a"><span class="k"></span><span class="d"></span></div></div>
     <p class="say" data-say="a" aria-live="polite">Sie zahlen von Anfang an die volle Rate: Zinsen und Rückzahlung.</p>
@@ -386,11 +385,24 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
     <p class="say" data-say="b" aria-live="polite">Sie zahlen zuerst nur die Zinsen oder wenig zurück. Ein Teil wird investiert.</p>
    </article>
   </div>
-  <div class="under">
-   <p>Welcher Weg passt, hängt von Ihrem Leben ab. Darum sollten Sie <em>beide kennen</em>, bevor Sie unterschreiben.</p>
-   <a class="btn" href="#kontakt">So eine Finanzierung möchte ich mir anhören</a>
-  </div>
   <p class="fine">Schematische Darstellung, kein Angebot. Bei Weg B sind die Zinskosten insgesamt in der Regel höher und die spätere Rate kann steigen. Wertpapiere schwanken, Verluste sind möglich; der Wert des Depots ist nicht garantiert. Ob und zu welchen Bedingungen finanziert wird, entscheidet die Bank.</p>
+  <!-- FREIGABE OFFEN: Vergleichstabelle (Weg A / Weg B) vor Veröffentlichung von EQUALITY und FiNUM prüfen lassen -->
+  <table class="vgl">
+   <caption>Beide Wege im Vergleich</caption>
+   <thead><tr><td></td><th scope="col">Weg A: Klassisch abzahlen</th><th scope="col">Weg B: Zahlen und investieren</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Möglichkeiten</th><td>Jede Rate verkleinert Ihre Schuld. Sie wissen von Beginn an, wohin Ihr Geld geht.</td><td>Anfangs geht weniger in die Rückzahlung. Ein Teil Ihres Geldes wird in Wertpapiere investiert.</td></tr>
+    <tr><th scope="row">Kreditkosten</th><td>Die Schuld sinkt laufend. Dadurch zahlen Sie insgesamt in der Regel weniger Zinsen.</td><td>Die Schuld bleibt länger hoch. Dadurch zahlen Sie insgesamt in der Regel mehr Zinsen. Dazu kommen Kosten für Fonds und Depot.</td></tr>
+    <tr><th scope="row">Rücklagen</th><td>Ihr Geld steckt im Haus. Für Reparaturen brauchen Sie daneben eigenes Erspartes.</td><td>Neben dem Kredit gibt es ein Depot. Sein Wert schwankt, und manche Banken verlangen es als Sicherheit. Ein Sparpolster brauchen Sie trotzdem.</td></tr>
+    <tr><th scope="row">Risiken</th><td>Die volle Rate ist von Anfang an zu zahlen, auch wenn das Einkommen sinkt. Bei variablen Zinsen kann sie steigen.</td><td>Das Depot kann an Wert verlieren, auch dann, wenn Sie das Geld brauchen. Die spätere Rate kann deutlich höher sein. Bei variablen Zinsen können auch die Zinskosten steigen.</td></tr>
+    <tr><th scope="row">Langfristig</th><td>Am Ende der Laufzeit ist der Kredit abbezahlt. Was Sie sonst haben, hängt davon ab, was Sie daneben sparen konnten.</td><td>Ob sich der Weg rechnet, zeigt sich erst im Nachhinein: Das Depot müsste nach Kosten und Steuern mehr bringen, als die zusätzlichen Zinsen ausmachen. Das kann niemand zusagen.</td></tr>
+    <tr><th scope="row">Eher passend, wenn</th><td>Ihnen Planbarkeit wichtig ist und Sie die Schuld Schritt für Schritt verkleinern möchten.</td><td>Sie Kursschwankungen aushalten, viel Zeit haben und sich auch eine höhere Rate leisten können.</td></tr>
+   </tbody>
+  </table>
+  <div class="under">
+   <p>Welcher Weg passt, hängt von Ihrem Leben ab. Darum schauen wir uns <em>beide an</em>, bevor Sie sich entscheiden.</p>
+   <a class="btn" href="/?thema=immobilien#kontakt">Kostenloses Erstgespräch anfragen</a>
+  </div>
  </div>
 </section>
 
@@ -411,7 +423,7 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
  </div>
 </section>
 
-<section class="w re">
+<section class="w re" id="umschuldung">
  <h2 style="font-size:clamp(24px,2.4vw,32px)">Sie haben schon einen Kredit?</h2>
  <p>Dann prüfe ich gerne, ob eine Umschuldung Ihre monatliche Belastung verringern kann – und was sie insgesamt kostet.</p>
  <a href="/?thema=immobilien#kontakt">Kredit prüfen lassen</a>
@@ -423,23 +435,25 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
   <div class="w in">
    <div class="frame"><img src="mario-friedl-schreibtisch-900.webp" alt="Mario Friedl an seinem Schreibtisch" width="900" height="1083" loading="lazy"></div>
    <div>
-    <h2>So noch nie gesehen? <em>Dann hören Sie es sich an.</em></h2>
+    <h2>Welcher Weg passt zu Ihnen? <em>Das schauen wir uns an.</em></h2>
     <p>Wie die beiden Wege mit Ihrem Einkommen, Ihrem Haus und Ihren Plänen aussehen, zeige ich Ihnen persönlich. Sie brauchen noch keine Immobilie und müssen nichts abschließen.</p>
     <div class="act"><a class="btn" href="/?thema=immobilien#kontakt">Kostenloses Erstgespräch anfragen</a><a href="tel:+436605256328"><strong>+43 660 5256328</strong></a></div>
-    <p class="meta">Rund eine Stunde · im Büro in der Herrgottwiesgasse 119/1, 8020 Graz, oder online<br>Eine Provision fällt erst bei Abschluss an und ist im Kredit enthalten.</p>
+    <p class="meta">60 bis 90 Minuten · im Büro in der Herrgottwiesgasse 119/1, 8020 Graz, telefonisch oder per Video<br>Eine Provision fällt erst bei Abschluss an und ist im Kredit enthalten.</p>
    </div>
   </div>
  </div>
 </section>
 
-<footer>
- <div class="w">
+<footer class="mf-fuss">
+ <div class="mf-fuss-in">
   <div>
    <img src="logo-mario-friedl-gold.webp" alt="Mario Friedl Vermögensberatung" width="390" height="250" loading="lazy">
-   <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere über das Haftungsdach FiNUM.Private Finance AG.</p>
-   <p>© 2026 Mario Friedl</p>
+   <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG. Versicherungen vermittle ich nicht.</p>
+   <p>Risikohinweis: Geldanlage ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft. Kreditentscheidungen trifft die Bank.</p>
+   <p>© 2026 Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Haftungsdach: TopTen / FiNUM.Private Finance AG</p>
   </div>
-  <nav aria-label="Rechtliches"><a href="/">Zur Startseite</a><a href="/?thema=immobilien#kontakt">Kontakt</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a></nav>
+  <nav aria-label="Beratungsthemen"><b>Beratungsthemen</b><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></nav>
+  <nav aria-label="Kontakt und Rechtliches"><b>Kontakt &amp; Rechtliches</b><a href="/">Startseite</a><a href="/?thema=immobilien#kontakt">Kontakt</a><a href="/#fragen">Häufige Fragen</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
  </div>
 </footer>
 
@@ -451,11 +465,11 @@ footer nav{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;c
   {a:{h:.05,k:1,d:0,kt:'Volle Rate an die Bank',dt:'',say:'Sie zahlen von Anfang an die volle Rate: Zinsen und Rückzahlung.'},
    b:{h:0,k:2,d:1,kt:'Zinsen',dt:'Ins Depot',dep:[14,0,0,0,0,0],say:'Sie zahlen zuerst nur die Zinsen oder wenig zurück. Ein Teil wird investiert.'}},
   {a:{h:.22,k:1,d:0,kt:'Volle Rate an die Bank',dt:'',say:'Die Kreditschuld wird Monat für Monat kleiner.'},
-   b:{h:.04,k:2,d:1,kt:'Zinsen',dt:'Ins Depot',dep:[16,27,22,34,0,0],say:'Sie zahlen in Ihr Depot ein. Die Schuld ist noch da.'}},
+   b:{h:.04,k:2,d:1,kt:'Zinsen',dt:'Ins Depot',dep:[16,27,22,34,0,0],say:'Sie zahlen in Ihr Depot ein. Die Schuld ist fast noch so hoch wie am Anfang.'}},
   {a:{h:.55,k:1,d:0,kt:'Volle Rate an die Bank',dt:'',say:'Ein großes Stück ist geschafft.'},
-   b:{h:.42,k:1,d:0,kt:'Rate an die Bank',dt:'',dep:[16,27,22,38,50,46],say:'Jetzt wird zurückgezahlt. Ihr Depot kann angelegt bleiben.'}},
-  {a:{h:1,k:1,d:0,kt:'Keine Rate mehr',dt:'',say:'Das Haus gehört Ihnen. Rücklagen haben Sie, wenn Sie daneben gespart haben.'},
-   b:{h:1,k:1,d:0,kt:'Keine Rate mehr',dt:'',dep:[24,40,34,58,72,86],say:'Das Haus gehört Ihnen – daneben haben Sie Ihr Depot. Sein Wert hängt vom Markt ab.'}}
+   b:{h:.42,k:1,d:0,kt:'Rate an die Bank',dt:'',dep:[16,27,22,38,50,46],say:'Jetzt wird zurückgezahlt, die Rate kann höher sein. Ihr Depot kann angelegt bleiben.'}},
+  {a:{h:1,k:1,d:0,kt:'Keine Rate mehr',dt:'',say:'Das Haus gehört Ihnen, in der Regel mit weniger Zinskosten. Rücklagen haben Sie, wenn Sie daneben gespart haben.'},
+   b:{h:1,k:1,d:0,kt:'Keine Rate mehr',dt:'',dep:[22,38,30,52,44,54],say:'Das Haus gehört Ihnen. Ob Ihr Depot die höheren Zinskosten ausgleicht, hängt vom Markt ab.'}}
  ];
  function set(i){
   btns.forEach(function(b,n){b.setAttribute('aria-pressed',n===i);b.classList.toggle('done',n<i)});

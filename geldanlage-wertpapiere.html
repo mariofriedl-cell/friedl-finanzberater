@@ -141,6 +141,8 @@
 }
 </script>
 <script src="/consent.js" defer></script>
+<script src="/seitenrahmen.js" defer></script>
+<link rel="stylesheet" href="/seitenrahmen.css">
 <!-- Schriften: Fraunces und Bricolage Grotesque, SIL Open Font License 1.1, lokal gehostet (siehe THIRD-PARTY-LICENSES.txt) -->
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:400 700;font-display:swap;src:url(fonts/bricolage-grotesque-var.woff2) format('woff2')}
@@ -167,13 +169,6 @@ em{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em;colo
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px 8%;align-items:center}
 
 /* Kopf */
-header{padding-top:26px;padding-bottom:18px;display:flex;flex-wrap:wrap;gap:18px 36px;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:14px;font-size:16px;letter-spacing:.2em;font-weight:700}.logo img{height:54px;width:auto}
-.nav{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:16px;align-items:center}.nav>a:not(.btn):hover{color:var(--g)}
-.dd{position:relative}.dd>button{background:none;border:0;border-bottom:2px solid var(--g);padding:8px 0;cursor:pointer}
-.ddp{display:none;position:absolute;right:0;top:100%;padding-top:12px;z-index:30;min-width:270px}.dd:hover .ddp,.dd:focus-within .ddp{display:block}
-.ddp div{background:var(--td);border-top:3px solid var(--g);padding:8px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}.ddp a{display:block;padding:11px 22px;font-size:15px}.ddp a:hover,.ddp a[aria-current]{background:var(--t);color:var(--g)}
-.mhead,.tabs{display:none}
 
 /* Hero */
 .hero-wrap{position:relative}
@@ -280,21 +275,15 @@ input[type=range]{width:100%;accent-color:var(--t);height:32px;cursor:pointer}
 
 /* Quellen & Fuß */
 .src{padding-top:22px;padding-bottom:22px;font-size:14px;color:var(--tx)}.src summary{cursor:pointer;font-weight:700}.src ul{padding:10px 0 0 18px}.src a{text-decoration:underline}
-footer{background:var(--td);color:#D5CDBE;font-size:13.5px}
-.foot{padding-top:36px;padding-bottom:36px;display:grid;grid-template-columns:minmax(0,40em) auto;justify-content:space-between;gap:28px}
-.foot img{height:60px;width:auto;margin-bottom:14px}.foot p+p{margin-top:10px}.foot nav a{display:block;padding:4px 0}
 
 @media(max-width:900px){
  :root{--x:18px}
- .nav{display:none}.desk{display:none}
- header{padding-top:16px;padding-bottom:12px;flex-wrap:nowrap;gap:10px}.logo{font-size:12.5px;gap:10px}.logo img{height:40px}
- .mhead{display:inline-flex;min-height:44px;padding:8px 14px;font-size:14px}
+ .desk{display:none}
+
  /* Reiter am Handy: auf allen Leistungsseiten gleich (Vorlage: immobilienfinanzierung.html) */
- .tabs{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:14px}
- .tabs a{flex:1 0 auto;text-align:center;text-decoration:none;background:#0F2B26;border:1px solid #C9A45C;font-size:12.5px;font-weight:700;line-height:1.2;padding:11px 3px;white-space:nowrap}
- @media (max-width:389px){.tabs{gap:4px}.tabs a{font-size:11.5px;padding:11px 2px;letter-spacing:-.01em}}
- .who,.time{grid-template-columns:minmax(0,1fr)}.who{gap:18px}.who article,.who article:nth-child(n){padding-top:12px}.time div{padding:18px 0 0}
- .hero,.split,.two,.notes,.foot{grid-template-columns:minmax(0,1fr)}
+
+  .who,.time{grid-template-columns:minmax(0,1fr)}.who{gap:18px}.who article,.who article:nth-child(n){padding-top:12px}.time div{padding:18px 0 0}
+ .hero,.split,.two,.notes{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:14px;padding-bottom:80px;gap:34px}
  .pic{justify-self:center;margin-top:46px}.ask{margin:0}
  .stairs{height:42px}.stairs i:nth-child(1){height:7px}.stairs i:nth-child(2){height:14px}.stairs i:nth-child(3){height:21px}.stairs i:nth-child(4){height:28px}.stairs i:nth-child(5){height:35px}.stairs i:nth-child(6){height:42px}
@@ -340,24 +329,26 @@ footer{background:var(--td);color:#D5CDBE;font-size:13.5px}
  #fragen .lead{display:none}.faq{gap:4px}.faq summary{padding:12px 16px;font-size:15px}.faq p{padding:0 16px 14px;font-size:14.5px}
  .contact-wrap{padding-top:30px}.portrait{display:none}.qs{margin:14px 0 18px}.qs li{padding:8px 0;font-size:16px}.qs li:before{margin-top:8px}
  .src{padding-top:14px;padding-bottom:14px}
- .foot{padding-top:24px;padding-bottom:24px;gap:14px;font-size:12px}.foot img{height:44px;margin-bottom:8px}.foot p+p{margin-top:6px}.foot nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.skip{position:absolute;left:8px;top:-100px;background:#fff;color:#173B35;padding:10px;z-index:50}.skip:focus{top:8px}
 </style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <div class="hero-wrap dark" id="top">
- <header class="w">
-  <a class="logo" href="/" aria-label="Mario Friedl – Startseite"><img src="logo-mf-gold.webp" alt="" width="218" height="162">MARIO FRIEDL</a>
-  <nav class="nav" aria-label="Hauptmenü">
-   <a href="/#leistungen">Leistungen</a><a href="/#ueber-mich">Über mich</a><a href="/#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="/#veranstaltungen">Veranstaltungen</a><a href="/karriere.html">Karriere</a>
-   <div class="dd"><button type="button" aria-haspopup="true">Beratungsthemen ▾</button><div class="ddp"><div><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="#top" aria-current="page">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></div></div></div>
-   <a class="btn" href="/?thema=geldanlage#kontakt">Kostenloses Erstgespräch anfragen</a>
+ <header class="mf-kopf">
+  <a class="mf-logo" href="/" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-gold.webp" alt="" width="218" height="162"><span>MARIO FRIEDL</span></a>
+  <nav class="mf-nav" aria-label="Hauptmenü">
+   <a href="/">Startseite</a><a href="/#ueber-mich">Über mich</a><a href="/#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="/#veranstaltungen">Veranstaltungen</a><a href="/karriere.html">Karriere</a>
+   <div class="mf-dd"><button type="button" class="mf-ddb" aria-expanded="false" aria-controls="mfThemen">Beratungsthemen ▾</button><div class="mf-ddp" id="mfThemen"><div><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="#top" aria-current="page">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></div></div></div>
+   <a class="mf-cta" href="/?thema=geldanlage#kontakt">Kostenloses Erstgespräch anfragen</a>
   </nav>
-  <a class="btn mhead" href="/?thema=geldanlage#kontakt">Erstgespräch</a>
+  <a class="mf-cta mf-cta-m" href="/?thema=geldanlage#kontakt">Erstgespräch</a>
+  <nav class="mf-tabs" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#fonds">Fonds</a><a href="#sicherheit">Sicherheit</a><a href="#kosten">Kosten</a><a href="#fragen">Fragen</a></nav>
  </header>
- <nav class="tabs w" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#fonds">Fonds</a><a href="#sicherheit">Sicherheit</a><a href="#kosten">Kosten</a><a href="#fragen">Fragen</a></nav>
 
  <section class="hero w">
   <div>
@@ -380,12 +371,12 @@ footer{background:var(--td);color:#D5CDBE;font-size:13.5px}
  <div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 
-<main>
+<main id="inhalt">
 <section class="w sec" id="anleger" style="padding-bottom:20px">
  <h2>Für die erste Rate. <em>Und für das große Vermögen.</em></h2>
  <div class="who">
   <article><p class="k">Kleinanleger</p><h3>Sie fangen an.</h3><p>Monat für Monat etwas aufbauen, mit einer Rate, die in Ihr Leben passt.</p></article>
-  <article><p class="k">Mittlere Beträge</p><h3>Sie haben schon etwas angespart.</h3><p>Ihr Erspartes liegt am Konto? Sehen wir uns an, was davon Reserve bleibt und was mehr vorhat.</p></article>
+  <article><p class="k">Mittlere Beträge</p><h3>Sie haben schon etwas angespart.</h3><p>Ihr Erspartes liegt am Konto? Sehen wir uns an, was davon Reserve bleibt und was Sie länger anlegen möchten.</p></article>
   <article><p class="k">Größere Vermögen</p><h3>Sie haben viel aufgebaut.</h3><p>Dann zählt die Aufteilung: Ziele, Zeiträume, Streuung und Kosten im Blick.</p></article>
  </div>
  <p class="swipe">Wischen für mehr →</p>
@@ -454,7 +445,7 @@ footer{background:var(--td);color:#D5CDBE;font-size:13.5px}
    <div><b>1868</b><p>In London startet der F&amp;C Investment Trust. Es gibt ihn heute noch – nach zwei Weltkriegen.</p></div>
    <div><b>1924</b><p>In Boston startet der Massachusetts Investors Trust. Auch ihn gibt es bis heute.</p></div>
   </div>
-  <div class="foot-line"><p class="small">Geschichte ist keine Zusage für die Zukunft.</p><a class="btn" href="#kontakt">Erstgespräch vereinbaren</a></div>
+  <div class="foot-line"><p class="small">Geschichte ist keine Zusage für die Zukunft.</p><a class="btn" href="/?thema=geldanlage#kontakt">Kostenloses Erstgespräch anfragen</a></div>
  </div>
 </section>
 
@@ -541,15 +532,16 @@ footer{background:var(--td);color:#D5CDBE;font-size:13.5px}
  <li>Kaufkraft: 10.000 € × ((1 + Sparzins) / (1 + Inflation)) hoch Anzahl der Jahre, gerundet.</li>
 </ul></details></div>
 
-<footer>
- <div class="w foot">
+<footer class="mf-fuss">
+ <div class="mf-fuss-in">
   <div>
    <img src="logo-mario-friedl-gold.webp" alt="Mario Friedl Vermögensberatung" width="390" height="250" loading="lazy">
-   <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG.</p>
+   <p>Finanzberater und Kreditvermittler in Graz und der Steiermark. Gewerblicher Vermögensberater, GISA 35679738. Partner der EQUALITY EH GmbH. Wertpapiere vermittle ich als vertraglich gebundener Vermittler im Namen der FiNUM.Private Finance AG. Versicherungen vermittle ich nicht.</p>
    <p>Risikohinweis: Geldanlage ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft.</p>
    <p>© 2026 Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Haftungsdach: TopTen / FiNUM.Private Finance AG</p>
   </div>
-  <nav aria-label="Rechtliches"><a href="/">Startseite</a><a href="#fragen">Häufige Fragen</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a target="_blank" rel="noopener" href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/">FMA-Vermittlerliste ↗</a></nav>
+  <nav aria-label="Beratungsthemen"><b>Beratungsthemen</b><a href="/immobilienfinanzierung.html">Finanzierungen</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></nav>
+  <nav aria-label="Kontakt und Rechtliches"><b>Kontakt &amp; Rechtliches</b><a href="/">Startseite</a><a href="/?thema=geldanlage#kontakt">Kontakt</a><a href="#fragen">Häufige Fragen</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
  </div>
 </footer>
 
