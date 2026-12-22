@@ -180,11 +180,6 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
 .say{margin-top:14px;font-size:17px;min-height:3.1em}
 .under{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:center}
 .under p{font-size:clamp(19px,2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.25;max-width:26em}
-.vgl{width:100%;margin-top:44px;border-collapse:collapse;font-size:16px;line-height:1.5;color:var(--light)}
-.vgl caption{text-align:left;color:var(--paper);font-size:clamp(22px,2.2vw,28px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
-.vgl th,.vgl td{text-align:left;vertical-align:top;padding:16px 24px 16px 0;border-top:1px solid var(--mid);width:40%}
-.vgl thead th{color:var(--paper);border-top:0}.vgl thead td{border-top:0}
-.vgl tbody th,.vgl thead td{width:20%;color:var(--gold)}
 .fine{margin-top:22px;font-size:13px;color:#BFCBC4;max-width:70em;line-height:1.5}
 
 /* Und dann */
@@ -275,11 +270,6 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
  .bar span{font-size:12px}
  .say{font-size:14px;line-height:1.45}
  .under .btn{width:100%}
- .vgl{font-size:14.5px;margin-top:32px}
- .vgl tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-top:1px solid var(--mid);padding:12px 0}
- .vgl thead tr{border-top:0;padding-bottom:8px}.vgl thead td{display:none}
- .vgl th,.vgl td,.vgl tbody th{width:auto;padding:0;border-top:0}
- .vgl tbody th{grid-column:1/-1;margin-bottom:4px}
  .costs{grid-template-columns:1fr}
  .costs li,.costs li:nth-child(n){min-height:0;flex-direction:row;justify-content:flex-start;align-items:center;padding:18px;gap:16px}
  .costs svg{width:40px;height:40px;flex:none}
@@ -315,7 +305,7 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
    <p class="kicker">Immobilienfinanzierung in Graz und der Steiermark</p>
    <h1>Ein Zuhause.<br><em>Zwei Wege</em> dorthin.</h1>
    <p class="lead">Die meisten kennen nur einen: Kredit aufnehmen und abzahlen.</p>
-   <p class="txt">Ich erkläre Ihnen beide, mit ihren Vor- und Nachteilen, und frage für Sie bei mehreren Banken an. Auch wenn Sie schon einen Kredit haben und über eine Umschuldung nachdenken.</p>
+   <p class="txt">Ich erkläre Ihnen beide und frage für Sie bei mehreren Banken an. Auch wenn Sie schon einen Kredit haben und über eine Umschuldung nachdenken.</p>
    <div class="act"><a class="btn" href="#wege">Die zwei Wege ansehen</a><a class="line" href="#kontakt">Kostenloses Erstgespräch</a></div>
   </div>
   <div class="pic">
@@ -357,7 +347,7 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
  <div class="w ways">
   <div class="head">
    <h2>Abbezahlen. Oder <em>zahlen und investieren.</em></h2>
-   <p>Beide Wege führen ins eigene Zuhause, und keiner ist grundsätzlich der bessere. Tippen Sie sich durch die Jahre und sehen Sie, was dabei passiert.</p>
+   <p>Beide Wege führen ins eigene Zuhause, und keiner ist von vornherein der bessere. Tippen Sie sich durch die Jahre und sehen Sie, was dabei passiert.</p>
   </div>
   <div class="time" role="group" aria-label="Zeitpunkt wählen">
    <button type="button" aria-pressed="true">Am Start</button>
@@ -370,7 +360,7 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
     <h3><small>Weg A</small>Klassisch abzahlen</h3>
     <div class="scene">
      <figure><svg class="house" viewBox="0 0 160 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><clipPath id="ha"><path d="M10 70 80 10l70 60v75H10z"/></clipPath></defs><g clip-path="url(#ha)"><rect x="0" y="0" width="160" height="150" fill="#ECE5D6"/><rect class="fill" data-house="a" x="0" y="8" width="160" height="139" fill="#2A524A" style="transform:scaleY(0.05)"/></g><path d="M10 70 80 10l70 60v75H10z" fill="none" stroke="#173B35" stroke-width="4"/><path d="M66 145v-38h28v38" fill="#F7F4EE" stroke="#173B35" stroke-width="3"/></svg><figcaption>Schon abbezahlt</figcaption></figure>
-     <figure><div class="depot" data-depot="a"><i></i><i></i><i></i><i></i><i></i><i></i><span>Kein Depot, dafür in der Regel weniger Zinsen</span></div><figcaption>Eigenes Depot</figcaption></figure>
+     <figure><div class="depot" data-depot="a"><i></i><i></i><i></i><i></i><i></i><i></i><span>Hier entsteht kein Depot</span></div><figcaption>Eigenes Depot</figcaption></figure>
     </div>
     <div class="pay"><p class="lab">Ihr monatliches Geld</p><div class="bar" data-bar="a"><span class="k"></span><span class="d"></span></div></div>
     <p class="say" data-say="a" aria-live="polite">Sie zahlen von Anfang an die volle Rate: Zinsen und Rückzahlung.</p>
@@ -386,21 +376,8 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
    </article>
   </div>
   <p class="fine">Schematische Darstellung, kein Angebot. Bei Weg B sind die Zinskosten insgesamt in der Regel höher und die spätere Rate kann steigen. Wertpapiere schwanken, Verluste sind möglich; der Wert des Depots ist nicht garantiert. Ob und zu welchen Bedingungen finanziert wird, entscheidet die Bank.</p>
-  <!-- FREIGABE OFFEN: Vergleichstabelle (Weg A / Weg B) vor Veröffentlichung von EQUALITY und FiNUM prüfen lassen -->
-  <table class="vgl">
-   <caption>Beide Wege im Vergleich</caption>
-   <thead><tr><td></td><th scope="col">Weg A: Klassisch abzahlen</th><th scope="col">Weg B: Zahlen und investieren</th></tr></thead>
-   <tbody>
-    <tr><th scope="row">Möglichkeiten</th><td>Jede Rate verkleinert Ihre Schuld. Sie wissen von Beginn an, wohin Ihr Geld geht.</td><td>Anfangs geht weniger in die Rückzahlung. Ein Teil Ihres Geldes wird in Wertpapiere investiert.</td></tr>
-    <tr><th scope="row">Kreditkosten</th><td>Die Schuld sinkt laufend. Dadurch zahlen Sie insgesamt in der Regel weniger Zinsen.</td><td>Die Schuld bleibt länger hoch. Dadurch zahlen Sie insgesamt in der Regel mehr Zinsen. Dazu kommen Kosten für Fonds und Depot.</td></tr>
-    <tr><th scope="row">Rücklagen</th><td>Ihr Geld steckt im Haus. Für Reparaturen brauchen Sie daneben eigenes Erspartes.</td><td>Neben dem Kredit gibt es ein Depot. Sein Wert schwankt, und manche Banken verlangen es als Sicherheit. Ein Sparpolster brauchen Sie trotzdem.</td></tr>
-    <tr><th scope="row">Risiken</th><td>Die volle Rate ist von Anfang an zu zahlen, auch wenn das Einkommen sinkt. Bei variablen Zinsen kann sie steigen.</td><td>Das Depot kann an Wert verlieren, auch dann, wenn Sie das Geld brauchen. Die spätere Rate kann deutlich höher sein. Bei variablen Zinsen können auch die Zinskosten steigen.</td></tr>
-    <tr><th scope="row">Langfristig</th><td>Am Ende der Laufzeit ist der Kredit abbezahlt. Was Sie sonst haben, hängt davon ab, was Sie daneben sparen konnten.</td><td>Ob sich der Weg rechnet, zeigt sich erst im Nachhinein: Das Depot müsste nach Kosten und Steuern mehr bringen, als die zusätzlichen Zinsen ausmachen. Das kann niemand zusagen.</td></tr>
-    <tr><th scope="row">Eher passend, wenn</th><td>Ihnen Planbarkeit wichtig ist und Sie die Schuld Schritt für Schritt verkleinern möchten.</td><td>Sie Kursschwankungen aushalten, viel Zeit haben und sich auch eine höhere Rate leisten können.</td></tr>
-   </tbody>
-  </table>
   <div class="under">
-   <p>Welcher Weg passt, hängt von Ihrem Leben ab. Darum schauen wir uns <em>beide an</em>, bevor Sie sich entscheiden.</p>
+   <p>Beide Wege haben ihre Vor- und Nachteile. <em>Was genau dahintersteckt</em> und welcher zu Ihnen passt, erkläre ich Ihnen gerne im Gespräch.</p>
    <a class="btn" href="/?thema=immobilien#kontakt">Kostenloses Erstgespräch anfragen</a>
   </div>
  </div>
@@ -465,11 +442,11 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
   {a:{h:.05,k:1,d:0,kt:'Volle Rate an die Bank',dt:'',say:'Sie zahlen von Anfang an die volle Rate: Zinsen und Rückzahlung.'},
    b:{h:0,k:2,d:1,kt:'Zinsen',dt:'Ins Depot',dep:[14,0,0,0,0,0],say:'Sie zahlen zuerst nur die Zinsen oder wenig zurück. Ein Teil wird investiert.'}},
   {a:{h:.22,k:1,d:0,kt:'Volle Rate an die Bank',dt:'',say:'Die Kreditschuld wird Monat für Monat kleiner.'},
-   b:{h:.04,k:2,d:1,kt:'Zinsen',dt:'Ins Depot',dep:[16,27,22,34,0,0],say:'Sie zahlen in Ihr Depot ein. Die Schuld ist fast noch so hoch wie am Anfang.'}},
+   b:{h:.04,k:2,d:1,kt:'Zinsen',dt:'Ins Depot',dep:[16,27,22,34,0,0],say:'Sie zahlen in Ihr Depot ein. Die Schuld ist noch da.'}},
   {a:{h:.55,k:1,d:0,kt:'Volle Rate an die Bank',dt:'',say:'Ein großes Stück ist geschafft.'},
-   b:{h:.42,k:1,d:0,kt:'Rate an die Bank',dt:'',dep:[16,27,22,38,50,46],say:'Jetzt wird zurückgezahlt, die Rate kann höher sein. Ihr Depot kann angelegt bleiben.'}},
-  {a:{h:1,k:1,d:0,kt:'Keine Rate mehr',dt:'',say:'Das Haus gehört Ihnen, in der Regel mit weniger Zinskosten. Rücklagen haben Sie, wenn Sie daneben gespart haben.'},
-   b:{h:1,k:1,d:0,kt:'Keine Rate mehr',dt:'',dep:[22,38,30,52,44,54],say:'Das Haus gehört Ihnen. Ob Ihr Depot die höheren Zinskosten ausgleicht, hängt vom Markt ab.'}}
+   b:{h:.42,k:1,d:0,kt:'Rate an die Bank',dt:'',dep:[16,27,22,38,50,46],say:'Jetzt wird zurückgezahlt. Ihr Depot kann angelegt bleiben.'}},
+  {a:{h:1,k:1,d:0,kt:'Keine Rate mehr',dt:'',say:'Das Haus gehört Ihnen. Rücklagen haben Sie, wenn Sie daneben gespart haben.'},
+   b:{h:1,k:1,d:0,kt:'Keine Rate mehr',dt:'',dep:[22,38,30,52,44,54],say:'Das Haus gehört Ihnen – daneben haben Sie Ihr Depot. Sein Wert hängt vom Markt ab.'}}
  ];
  function set(i){
   btns.forEach(function(b,n){b.setAttribute('aria-pressed',n===i);b.classList.toggle('done',n<i)});
