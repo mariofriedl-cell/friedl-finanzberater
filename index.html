@@ -118,7 +118,8 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Geldanlage und Wertpapiere (als vertraglich gebundener Vermittler der FiNUM.Private Finance AG)"
+              "name": "Geldanlage und Wertpapiere (als vertraglich gebundener Vermittler der FiNUM.Private Finance AG)",
+              "url": "https://finanzberater-friedl.info/geldanlage-wertpapiere.html"
             }
           },
           {
@@ -485,6 +486,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
      Text und aria-label auf „Überblick ansehen“ ändern.
   Die Seite „Finanzierungen“ gehört zu zwei Leistungen: Immobilienfinanzierung und Privat- & Konsumkredite.
   Danach sitemap.xml und llms.txt ergänzen.
+  Bereits verknüpft: Geldanlage & Wertpapiere (geldanlage-wertpapiere.html).
 -->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <a href="#top" class="totop" aria-label="Nach oben"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4 10l6-6 6 6" fill="none" stroke="#173B35" stroke-width="2.4" stroke-linecap="square"/></svg></a>
@@ -496,11 +498,11 @@ form button.btn{align-self:flex-start;padding:13px 24px}
       <a href="#kontakt" class="cta gold nur-m">Erstgespräch</a>
       <nav class="nav nur-d" aria-label="Hauptmenü">
         <a href="#leistungen">Leistungen</a><a href="#ueber-mich">Über mich</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#veranstaltungen">Veranstaltungen</a><a href="#karriere">Karriere</a>
-        <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddThemen">Beratungsthemen <span aria-hidden="true">▾</span></button><div class="ddp" id="ddThemen"><div><a href="#leistung-immobilienfinanzierung">Finanzierungen</a><a href="#leistung-geldanlage">Geldanlage &amp; Wertpapiere</a><a href="#leistung-gold">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></div></div></div>
+        <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddThemen">Beratungsthemen <span aria-hidden="true">▾</span></button><div class="ddp" id="ddThemen"><div><a href="#leistung-immobilienfinanzierung">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="#leistung-gold">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></div></div></div>
         <a href="#kontakt" class="cta gold">Kostenloses Erstgespräch anfragen</a>
       </nav>
     </div>
-    <nav class="tnav nur-m" aria-label="Beratungsthemen"><a href="#leistung-immobilienfinanzierung">Finanzierungen</a><a href="#leistung-geldanlage">Geldanlage &amp; Wertpapiere</a><a href="#leistung-gold">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></nav>
+    <nav class="tnav nur-m" aria-label="Beratungsthemen"><a href="#leistung-immobilienfinanzierung">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="#leistung-gold">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></nav>
   </header>
 
   <section class="hero">
@@ -575,7 +577,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
           <div class="lc">
             <p class="lt">Geldanlage &amp; Wertpapiere</p>
             <p>Langfristig Vermögen aufbauen und verstehen, welche Möglichkeiten, Kosten und Risiken damit verbunden sind.</p>
-            <!-- Landingpage „Geldanlage &amp; Wertpapiere“ --><a class="mehr" href="#kontakt" data-thema="Geldanlage &amp; Wertpapiere" aria-label="Erstgespräch anfragen: Geldanlage &amp; Wertpapiere">Erstgespräch anfragen <span aria-hidden="true">→</span></a>
+            <a class="mehr" href="geldanlage-wertpapiere.html" aria-label="Überblick ansehen: Geldanlage &amp; Wertpapiere">Überblick ansehen <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -887,6 +889,9 @@ var VERANSTALTUNGEN = [];
   }
   if(sel) sel.addEventListener('change',label);
   document.querySelectorAll('[data-thema]').forEach(function(b){b.addEventListener('click',function(){if(sel){sel.value=b.getAttribute('data-thema');label();}});});
+  /* Von einer Leistungsseite kommend (/?thema=geldanlage#kontakt) ist das Thema schon gewählt */
+  var themen={geldanlage:'Geldanlage & Wertpapiere'}, t=themen[new URLSearchParams(location.search).get('thema')];
+  if(sel&&t) sel.value=t;
   label();
 })();
 
