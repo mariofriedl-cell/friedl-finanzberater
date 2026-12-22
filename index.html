@@ -737,6 +737,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
     </div>
     <form action="https://formspree.io/f/mdagqzag" method="POST">
       <input type="hidden" name="_subject" value="Erstgespräch Anfrage">
+      <input type="hidden" name="herkunftsseite" value="startseite">
       <div><p class="ft">Kostenloses Erstgespräch anfragen</p><p class="fs">Antwort innerhalb von 24 Stunden an Werktagen.</p></div>
       <div class="zwei">
         <label>Vorname *<input type="text" name="vorname" autocomplete="given-name" required></label>
@@ -744,7 +745,8 @@ form button.btn{align-self:flex-start;padding:13px 24px}
       </div>
       <label>E-Mail *<input type="email" name="email" autocomplete="email" required></label>
       <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
-      <label>Worum geht es?<select id="f-thema" name="thema"><option value="">Bitte wählen …</option><option>Immobilienfinanzierung</option><option>Privat- &amp; Konsumkredite</option><option>Bestehendes Kreditangebot prüfen</option><option>Geldanlage &amp; Wertpapiere</option><option>Pensionsplanung</option><option>Kindersparplan</option><option>Gold &amp; Edelmetalle</option><option>Infoabend</option><option>Business-Seminar</option><option>Karriere &amp; Zusammenarbeit</option><option>Allgemeines Erstgespräch</option></select></label>
+      <label>Worum geht es?<select id="f-thema" name="thema"><option value="">Bitte wählen …</option><option>Immobilienfinanzierung</option><option>Privat- &amp; Konsumkredite</option><option>Bestehendes Kreditangebot prüfen</option><option>Geldanlage &amp; Wertpapiere</option><option>Pensionsplanung</option><option>Kindersparplan</option><option>Gold &amp; Edelmetalle</option><option>Interesse am nächsten Infoabend</option><option>Interesse am nächsten Business-Seminar</option><option>Karriere &amp; Zusammenarbeit</option><option>Allgemeines Erstgespräch</option></select></label>
+      <p class="form-status" id="terminHinweis" role="status" hidden>Sie melden damit Ihr Interesse am nächsten Termin an. Das ist noch keine verbindliche Anmeldung.</p>
       <label>Nachricht<textarea name="nachricht" rows="3"></textarea></label>
       <label class="check"><input type="checkbox" id="kontaktPrivacy" required><span>Ich akzeptiere die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>. Meine Angaben werden nur zur Bearbeitung meiner Anfrage verwendet und über den Dienstleister Formspree (USA) übermittelt. *</span></label>
       <button type="submit" class="btn gold" id="formSubmit">Kontaktanfrage senden</button>
@@ -770,7 +772,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
       <p class="event-desc">Neue Einblicke in die Welt der Finanzen gewinnen, Fragen stellen und eigene Möglichkeiten entdecken.</p>
       <dl class="event-meta" hidden></dl>
       <p class="ort event-next">Veranstaltungsort: Graz<br>Der nächste Termin wird bald bekannt gegeben.</p>
-      <a class="btn gold event-cta" href="#kontakt" data-thema="Infoabend">Interesse am Infoabend anmelden</a>
+      <a class="btn gold event-cta" href="#kontakt" data-thema="Interesse am nächsten Infoabend">Interesse am nächsten Infoabend anmelden</a>
     </div>
     <div class="event sand" data-typ="seminar">
       <img src="veranstaltung-seminar-1200.webp" alt="Business-Seminar" width="1200" height="514" loading="lazy">
@@ -779,7 +781,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
       <p class="event-desc">Entdecken Sie, wie die Welt der Finanzen zusammenhängt – von Geld- und Sachwerten über Finanzierungen bis hin zu Versicherungen und Fonds. Lernen Sie dabei auch neue berufliche Möglichkeiten kennen.</p>
       <dl class="event-meta" hidden></dl>
       <p class="ort event-next">Veranstaltungsorte: Linz &amp; Umgebung von Riegersburg<br>Der nächste Termin wird bald bekannt gegeben.</p>
-      <a class="btn dunkel event-cta" href="#kontakt" data-thema="Business-Seminar">Interesse am Business-Seminar anmelden</a>
+      <a class="btn dunkel event-cta" href="#kontakt" data-thema="Interesse am nächsten Business-Seminar">Interesse am nächsten Business-Seminar anmelden</a>
     </div>
   </div>
 </section>
@@ -886,13 +888,15 @@ var VERANSTALTUNGEN = [];
 
 /* Buttons mit data-thema wählen das Thema im Formular vor; Absende-Button passt sich dem Thema an */
 (function(){
-  var sel=document.getElementById('f-thema'), btn=document.getElementById('formSubmit');
+  var sel=document.getElementById('f-thema'), btn=document.getElementById('formSubmit'), hinweis=document.getElementById('terminHinweis');
   function label(){
     if(!sel||!btn) return;
     var v=sel.value;
+    if(hinweis) hinweis.hidden=v.indexOf('Interesse am nächsten')!==0;
+    if(btn.disabled) return; /* Versand läuft: Beschriftung „Wird gesendet …“ stehen lassen */
     btn.textContent = !v ? 'Kontaktanfrage senden'
-      : v==='Infoabend' ? 'Interesse am Infoabend anmelden'
-      : v==='Business-Seminar' ? 'Interesse am Business-Seminar anmelden'
+      : v==='Interesse am nächsten Infoabend' ? 'Interesse am nächsten Infoabend anmelden'
+      : v==='Interesse am nächsten Business-Seminar' ? 'Interesse am nächsten Business-Seminar anmelden'
       : v==='Karriere & Zusammenarbeit' ? 'Kontakt aufnehmen'
       : 'Kostenloses Erstgespräch anfragen';
   }
@@ -930,32 +934,38 @@ function mfKontaktLink(selektor,ereignis){
 mfKontaktLink('a[href^="tel:"]','click_phone');
 mfKontaktLink('a[href^="mailto:"]','click_email');
 
-/* Kontaktformular: Versand per fetch an Formspree. generate_lead nur nach bestätigter Erfolgsantwort. */
+/* Kontaktformular: Versand per fetch an Formspree. Erfolg und generate_lead nur nach bestätigter Annahme (HTTP 2xx und ok:true).
+   Bei Fehler, Zeitüberschreitung oder unklarer Antwort bleiben die Eingaben erhalten. */
 (function(){
   var form=document.querySelector('form[action*="formspree"]');
   if(!form||!window.fetch) return;
-  var btn=document.getElementById('formSubmit'), status=document.getElementById('formStatus');
-  function zeige(text,fehler){ if(!status) return; status.textContent=text; status.className='form-status'+(fehler?' is-error':' is-ok'); status.hidden=false; }
+  var btn=document.getElementById('formSubmit'), status=document.getElementById('formStatus'), sel=document.getElementById('f-thema'), laeuft=false;
+  function zeige(text,fehler){ status.textContent=text; status.className='form-status'+(fehler?' is-error':' is-ok'); status.hidden=false; }
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(btn&&btn.disabled) return;
-    var label=btn?btn.textContent:'';
-    if(btn){btn.disabled=true;btn.textContent='Wird gesendet …';}
-    if(status) status.hidden=true;
-    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
-      .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ return {ok:r.ok&&d.ok!==false,d:d}; }); })
-      .then(function(res){
-        if(!res.ok) throw new Error('formspree');
-        if(mfStatistikErlaubt()) window.mfConsent.track('generate_lead',{form:'erstgespraech'});
+    if(laeuft) return;
+    laeuft=true;
+    btn.disabled=true; btn.textContent='Wird gesendet …';
+    status.hidden=true;
+    var daten=new FormData(form);
+    if(!daten.get('thema')) daten.set('thema','Kein Thema gewählt');
+    var abbruch=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){ if(abbruch) abbruch.abort(); },12000);
+    fetch(form.action,{method:'POST',body:daten,headers:{'Accept':'application/json'},signal:abbruch?abbruch.signal:undefined})
+      .then(function(r){ return r.json().then(function(d){ if(!r.ok||!d||d.ok!==true) throw new Error('nicht bestätigt'); }); })
+      .then(function(){
         form.reset();
-        var sel=document.getElementById('f-thema'); if(sel) sel.dispatchEvent(new Event('change'));
-        zeige('Danke, Ihre Anfrage ist angekommen. Ich melde mich innerhalb von 24 Stunden an Werktagen bei Ihnen.',false);
+        zeige('Vielen Dank für Ihre Anfrage. Ich melde mich innerhalb von 24 Stunden an Werktagen persönlich bei Ihnen.',false);
+        if(mfStatistikErlaubt()) window.mfConsent.track('generate_lead',{form:'erstgespraech'});
       })
       .catch(function(){
-        if(btn) btn.textContent=label;
-        zeige('Ihre Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es noch einmal oder rufen Sie mich an: +43 660 5256328.',true);
+        zeige('Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es noch einmal oder rufen Sie mich an: +43 660 5256328.',true);
       })
-      .then(function(){ if(btn) btn.disabled=false; });
+      .then(function(){
+        clearTimeout(timer);
+        laeuft=false; btn.disabled=false;
+        sel.dispatchEvent(new Event('change')); /* Button passend zum Thema beschriften */
+      });
   });
 })();
 </script>
