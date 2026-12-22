@@ -428,7 +428,7 @@ footer{background:var(--tanne-d);color:#CFC6B6;font-size:13px;line-height:1.6}
 
       <div id="msgError" class="msg err" role="alert" hidden></div>
 
-      <form id="anfrageForm" action="https://formspree.io/f/xlgnrven" method="POST">
+      <form id="anfrageForm" action="https://formspree.io/f/mdagqzag" method="POST">
         <div class="contact-fields" style="margin-bottom:20px">
           <div class="cf-group">
             <label for="vorname">Vorname *</label>
@@ -462,9 +462,9 @@ footer{background:var(--tanne-d);color:#CFC6B6;font-size:13px;line-height:1.6}
         </div>
 
         <input type="hidden" name="_subject" id="fSubject" value="Recruiting-Anfrage: Persönliches Infogespräch">
-        <input type="hidden" name="anfrage_art" id="fArt" value="Persönliches Infogespräch">
+        <input type="hidden" name="thema" id="fThema" value="Karriere: Persönliches Infogespräch">
         <input type="hidden" name="quelle" id="fQuelle" value="direkt">
-        <input type="hidden" name="seite" value="karriere">
+        <input type="hidden" name="herkunftsseite" value="karriere">
         <div class="hp" aria-hidden="true"><label>Dieses Feld bitte leer lassen <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 
         <p class="form-privacy">Pflichtfelder sind mit * gekennzeichnet. Deine Daten verwenden wir, um deine Anfrage zu bearbeiten und dich zu kontaktieren. Das Formular wird über den Dienstleister Formspree (USA) übermittelt, und ich erhalte es per E-Mail. Werbung oder Newsletter sind damit nicht verbunden. Mehr dazu in der <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>. Wer die Seite betreibt, steht im <a href="/impressum.html" target="_blank" rel="noopener">Impressum</a>.</p>
@@ -474,7 +474,7 @@ footer{background:var(--tanne-d);color:#CFC6B6;font-size:13px;line-height:1.6}
 
       <div id="msgSuccess" class="success-box" role="status" tabindex="-1" hidden>
         <div class="big" aria-hidden="true">✓</div>
-        <p id="successText">Danke für deine Anfrage. Ich melde mich bei dir, damit wir einen Termin für dein persönliches Infogespräch vereinbaren können.</p>
+        <p>Vielen Dank für Ihre Anfrage. Ich melde mich innerhalb von 24 Stunden an Werktagen persönlich bei Ihnen.</p>
       </div>
 
       
@@ -560,11 +560,9 @@ var WEGE={
     titel:'Persönliches Infogespräch anfragen',
     sub:'Erzähl mir kurz, wer du bist. Ich melde mich bei dir per E-Mail oder, wenn du eine Nummer angibst, telefonisch.',
     betreff:'Recruiting-Anfrage: Persönliches Infogespräch',
-    art:'Persönliches Infogespräch',
-    danke:'Danke für deine Anfrage. Ich melde mich bei dir, damit wir einen Termin für dein persönliches Infogespräch vereinbaren können.'
+    thema:'Karriere: Persönliches Infogespräch'
   }
 };
-var currentWeg='infogespraech';
 var currentEntry='direct';   /* direct | after_check */
 var formSubmitting=false,formDone=false;
 var panel=document.getElementById('formPanel');
@@ -586,14 +584,13 @@ function renderAnswerPreview(){
 function openForm(weg,fromCheck){
   if(!WEGE[weg])weg='infogespraech';
   var w=WEGE[weg];
-  currentWeg=weg;
   if(formDone){ /* nach erfolgreichem Absenden: neue Anfrage erlauben */
     formDone=false;form.reset();form.hidden=false;msgOk.hidden=true;
   }
   document.getElementById('fpTitle').textContent=w.titel;
   document.getElementById('fpSub').textContent=w.sub;
   document.getElementById('fSubject').value=w.betreff;
-  document.getElementById('fArt').value=w.art;
+  document.getElementById('fThema').value=w.thema;
   var hasCheck=!!(fromCheck&&checkDone);
   currentEntry=hasCheck?'after_check':'direct';
   document.getElementById('fQuelle').value=hasCheck?'nach Karriere-Check':'direkt';
@@ -618,12 +615,14 @@ if(window.location.hash==='#anfrage'){openForm('infogespraech',false)}
 function showErr(t){msgErr.textContent=t;msgErr.hidden=false;if(msgErr.scrollIntoView)msgErr.scrollIntoView({block:'nearest'})}
 
 
+/* Erfolg nur nach bestätigter Annahme durch Formspree (HTTP 2xx und ok:true). Sonst bleiben die Eingaben erhalten. */
 form.addEventListener('submit',async function(e){
   e.preventDefault();
   if(formSubmitting||formDone)return;
   if(!form.reportValidity())return;
   var btn=document.getElementById('submitBtn'),label=btn.textContent;
   formSubmitting=true;btn.disabled=true;btn.textContent='Wird gesendet …';msgErr.hidden=true;
+  var abbruch=new AbortController(),timer=setTimeout(function(){abbruch.abort()},12000);
   try{
     var fd=new FormData(form);
     /* Check-Antworten nur, wenn der Haken aktiv gesetzt wurde */
@@ -632,20 +631,21 @@ form.addEventListener('submit',async function(e){
     }else{
       fd.delete('check_antworten_mitsenden');
     }
-    var resp=await fetch(form.getAttribute('action'),{method:'POST',body:fd,headers:{'Accept':'application/json'}});
-    if(resp.ok){
+    var resp=await fetch(form.getAttribute('action'),{method:'POST',body:fd,headers:{'Accept':'application/json'},signal:abbruch.signal});
+    var antwort=null;try{antwort=await resp.json()}catch(x){}
+    if(resp.ok&&antwort&&antwort.ok===true){
       formDone=true;form.hidden=true;
       mfTrack('recruiting_inquiry_success',{entry_path:currentEntry});
-      document.getElementById('successText').textContent=WEGE[currentWeg].danke;
+      mfTrack('generate_lead',{form:'karriere'});
       msgOk.hidden=false;msgOk.focus();
     }else{
-      showErr('Die Anfrage konnte nicht übermittelt werden. Bitte versuche es erneut oder schreib mir an mario.friedl@equality-co.at.');
+      showErr('Der Versand konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten. Bitte versuche es erneut oder schreib mir an mario.friedl@equality-co.at.');
     }
   }catch(err){
-    showErr('Die Verbindung ist fehlgeschlagen. Bitte prüfe deine Internetverbindung und versuche es erneut oder schreib mir an mario.friedl@equality-co.at.');
+    showErr('Der Versand konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten. Bitte prüfe deine Internetverbindung und versuche es erneut oder schreib mir an mario.friedl@equality-co.at.');
   }finally{
-    formSubmitting=false;
-    if(!formDone){btn.disabled=false;btn.textContent=label}
+    clearTimeout(timer);
+    formSubmitting=false;btn.disabled=false;btn.textContent=label;
   }
 });
 
