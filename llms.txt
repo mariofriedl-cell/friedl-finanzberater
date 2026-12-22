@@ -21,6 +21,7 @@
 
 - [Startseite](https://finanzberater-friedl.info/): sechs Leistungsbereiche (Immobilienfinanzierung, Privat- & Konsumkredite, Geldanlage & Wertpapiere, Gold & Edelmetalle, Pensionsplanung, Kindersparplan), Vorteile, persönliche Geschichte, Ablauf, Veranstaltungen, Karriere, häufige Fragen, Kontakt
 - [Geldanlage & Wertpapiere](https://finanzberater-friedl.info/geldanlage-wertpapiere.html): Fondssparen einfach erklärt – Funktionsweise von Fonds, Sondervermögen, Kursschwankungen, Kosten, Flexibilität, häufige Fragen
+- [Gold & Edelmetalle](https://finanzberater-friedl.info/gold-edelmetalle.html): physisches Gold und Goldsparplan einfach erklärt – Eigentum, Verwahrung in Österreich, Goldpreis in Euro 2001–2025, Kosten und Risiken, Steuern in Österreich, häufige Fragen
 - Eigene Seiten zu den übrigen Leistungsbereichen folgen.
 - Keine Versicherungsvermittlung.
 
