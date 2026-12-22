@@ -134,7 +134,8 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Kindersparplan"
+              "name": "Kindersparplan",
+              "url": "https://finanzberater-friedl.info/kindersparplan.html"
             }
           },
           {
@@ -494,7 +495,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
      Text und aria-label auf „Überblick ansehen“ ändern.
   „Finanzierungen“ im Menü führt zur Immobilienfinanzierung; Privat- & Konsumkredite hat noch keine eigene Seite.
   Danach sitemap.xml und llms.txt ergänzen.
-  Bereits verknüpft: Immobilienfinanzierung (immobilienfinanzierung.html), Geldanlage & Wertpapiere (geldanlage-wertpapiere.html), Gold & Edelmetalle (gold-edelmetalle.html).
+  Bereits verknüpft: Immobilienfinanzierung (immobilienfinanzierung.html), Geldanlage & Wertpapiere (geldanlage-wertpapiere.html), Gold & Edelmetalle (gold-edelmetalle.html), Kindersparplan (kindersparplan.html).
 -->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <a href="#top" class="totop" aria-label="Nach oben"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4 10l6-6 6 6" fill="none" stroke="#173B35" stroke-width="2.4" stroke-linecap="square"/></svg></a>
@@ -506,7 +507,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
       <a href="#kontakt" class="cta gold nur-m">Erstgespräch</a>
       <nav class="nav" aria-label="Hauptmenü">
         <a href="#leistungen">Leistungen</a><a href="#ueber-mich">Über mich</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#veranstaltungen">Veranstaltungen</a><a href="karriere.html">Karriere</a>
-        <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddThemen">Beratungsthemen <span aria-hidden="true">▾</span></button><div class="ddp" id="ddThemen"><div><a href="immobilienfinanzierung.html">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></div></div></div>
+        <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddThemen">Beratungsthemen <span aria-hidden="true">▾</span></button><div class="ddp" id="ddThemen"><div><a href="immobilienfinanzierung.html">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="kindersparplan.html">Kindersparplan</a></div></div></div>
         <a href="#kontakt" class="cta gold nur-d">Kostenloses Erstgespräch anfragen</a>
       </nav>
     </div>
@@ -606,7 +607,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
           <div class="lc">
             <p class="lt">Kindersparplan</p>
             <p>Ein Geschenk, das mitwächst. Für Träume und Starthilfe, wenn aus Kindern junge Erwachsene werden.</p>
-            <!-- Landingpage „Kindersparplan“ --><a class="mehr" href="#kontakt" data-thema="Kindersparplan" aria-label="Erstgespräch anfragen: Kindersparplan">Erstgespräch anfragen <span aria-hidden="true">→</span></a>
+            <a class="mehr" href="kindersparplan.html" aria-label="Überblick ansehen: Kindersparplan">Überblick ansehen <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -897,7 +898,7 @@ var VERANSTALTUNGEN = [];
   if(sel) sel.addEventListener('change',label);
   document.querySelectorAll('[data-thema]').forEach(function(b){b.addEventListener('click',function(){if(sel){sel.value=b.getAttribute('data-thema');label();}});});
   /* Von einer Leistungsseite kommend (/?thema=geldanlage#kontakt) ist das Thema schon gewählt */
-  var themen={immobilien:'Immobilienfinanzierung',geldanlage:'Geldanlage & Wertpapiere',gold:'Gold & Edelmetalle'}, t=themen[new URLSearchParams(location.search).get('thema')];
+  var themen={immobilien:'Immobilienfinanzierung',geldanlage:'Geldanlage & Wertpapiere',gold:'Gold & Edelmetalle',kinder:'Kindersparplan'}, t=themen[new URLSearchParams(location.search).get('thema')];
   if(sel&&t) sel.value=t;
   label();
 })();
