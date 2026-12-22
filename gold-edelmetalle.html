@@ -178,7 +178,7 @@ header .w{display:flex;justify-content:space-between;align-items:center;gap:20px
 .nav{display:flex;align-items:center;gap:26px;list-style:none}
 .nav a:not(.btn){text-decoration:none}.nav a:not(.btn):hover{color:var(--au)}
 .nav .btn{padding:12px 18px}
-.mcta{display:none}
+.mcta,.tabs{display:none}
 
 /* Einstieg */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:34px;padding-bottom:88px}
@@ -288,6 +288,11 @@ footer nav{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;color:var(-
 
 .swipe{display:none}
 @media (max-width:1040px){
+ /* Reiter am Handy: auf allen Leistungsseiten gleich (Vorlage: immobilienfinanzierung.html) */
+ .tabs{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:14px}
+ .tabs a{flex:1 0 auto;text-align:center;text-decoration:none;border:1px solid #2A524A;font-size:12.5px;font-weight:700;line-height:1.2;padding:11px 3px;white-space:nowrap}
+ @media (max-width:389px){.tabs{gap:4px}.tabs a{font-size:11.5px;padding:11px 2px;letter-spacing:-.01em}}
+ header .w{padding-bottom:14px}
  .nav li:not(:last-child){display:none}
  .hero,.split,.perf{grid-template-columns:minmax(0,1fr);gap:36px}
  .shot{max-width:620px}
@@ -366,6 +371,7 @@ footer nav{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;color:var(-
  </ul></nav>
  <a class="btn mcta" href="/?thema=gold#kontakt">Erstgespräch</a>
 </div></header>
+<nav class="tabs w" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#sicherheit">Sicherheit</a><a href="#wertentwicklung">Goldpreis</a><a href="#gold-sparplan">Sparplan</a><a href="#faq">Fragen</a></nav>
 
 <section class="w hero" id="inhalt" aria-labelledby="titel">
  <div class="copy">
