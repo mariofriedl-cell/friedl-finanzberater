@@ -1,5 +1,5 @@
 THIRD-PARTY-LICENSES – finanzberater-friedl.info (Hauptseite index.html)
-Stand: 15.12.2026
+Stand: 22.12.2026
 
 Diese Datei listet alle Ressourcen von Dritten, die die Hauptseite verwendet,
 und kennzeichnet offene Punkte, die noch geprüft werden müssen.
@@ -76,7 +76,9 @@ Die Hauptseite verwendet nur Fotos von Mario Friedl:
   Mario bereitgestellt)
 - mario-friedl-berge-800.webp (Über mich)
 - mario-friedl-gespraech-800.webp (Kontakt)
-- logo-mf-monogramm.png, logo-mario-friedl.png (eigenes Logo)
+- mario-friedl-vortrag-1200.webp (Vorteile)
+- logo-mf-gold.webp, logo-mario-friedl-gold.webp (eigenes Logo)
+- logo-mf-monogramm.png, logo-mario-friedl.png (eigenes Logo, Unterseiten/JSON-LD)
 - og-mario-friedl.jpg (Vorschaubild für soziale Netzwerke)
 
 ZU PRÜFEN durch Mario: Wer hat die Fotos gemacht oder bearbeitet (Fotograf,
@@ -89,8 +91,9 @@ Bild | Bereich | Urheber | Quelle | Lizenz / Hinweise
 mario-friedl-schreibtisch-600/900.webp | Hero | ZU PRÜFEN | von Mario bereitgestellt | Nutzungsrecht bestätigen
 mario-friedl-berge-800.webp | Über mich | ZU PRÜFEN | bestehende Website | Nutzungsrecht bestätigen
 mario-friedl-gespraech-800.webp | Kontakt | ZU PRÜFEN | bestehende Website | Einwilligung abgebildeter Personen bestätigen
+mario-friedl-vortrag-1200.webp | Was mir wichtig ist | ZU PRÜFEN | von Mario bereitgestellt (Startseite Redesign12) | Nutzungsrecht und mögliche KI-Bearbeitung klären; Personen im Publikum nur von hinten
 leistung-finanzierung-600/1200.webp | Kredit & Finanzierung | Ketut Subiyanto | Pexels, Datei pexels-ketut-subiyanto-4246007.jpg (von Mario bereitgestellt) | Pexels-Lizenz
-leistung-kredit-600/1200.webp | Privat- & Konsumkredite | RDNE Stock project | Pexels, Datei pexels-rdne-8292775.jpg (von Mario bereitgestellt) | Pexels-Lizenz; Personen sind Modelle, nicht Kunden
+leistung-kredit-gespraech-1200.webp, leistung-kredit-600/1200.webp | Privat- & Konsumkredite | RDNE Stock project | Pexels, Datei pexels-rdne-8292775.jpg (von Mario bereitgestellt) | Pexels-Lizenz; Personen sind Modelle, nicht Kunden
 leistung-geldanlage-600/1200.webp | Geldanlage & Wertpapiere | Karola G | Pexels, Datei pexels-karola-g-6328884.jpg (von Mario bereitgestellt) | Pexels-Lizenz
 leistung-pension-600/1200.webp | Pensionsplanung | Kampus Production | Pexels, Datei pexels-kampus-8170257.jpg (von Mario bereitgestellt) | Pexels-Lizenz
 leistung-gold-600/1200.webp | Gold & Edelmetalle | sejio402 | Pexels, Datei pexels-sejio402-29336321.jpg (von Mario bereitgestellt) | Pexels-Lizenz
