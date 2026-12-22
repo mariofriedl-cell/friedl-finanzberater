@@ -97,7 +97,8 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Immobilienfinanzierung über mehr als 15 Partnerbanken (EQUALITY-Netzwerk)"
+              "name": "Immobilienfinanzierung über mehr als 15 Partnerbanken (EQUALITY-Netzwerk)",
+              "url": "https://finanzberater-friedl.info/immobilienfinanzierung.html"
             }
           },
           {
@@ -485,9 +486,9 @@ form button.btn{align-self:flex-start;padding:13px 24px}
   1. Menü „Beratungsthemen“ (Desktop: .ddp, Handy: .tnav): href="#leistung-…" durch die Seite ersetzen, z. B. href="gold.html".
   2. Abschnitt „Leistungen“: beim Kommentar <!- Landingpage „…“ -> den Link auf die Seite setzen, data-thema entfernen,
      Text und aria-label auf „Überblick ansehen“ ändern.
-  Die Seite „Finanzierungen“ gehört zu zwei Leistungen: Immobilienfinanzierung und Privat- & Konsumkredite.
+  „Finanzierungen“ im Menü führt zur Immobilienfinanzierung; Privat- & Konsumkredite hat noch keine eigene Seite.
   Danach sitemap.xml und llms.txt ergänzen.
-  Bereits verknüpft: Geldanlage & Wertpapiere (geldanlage-wertpapiere.html), Gold & Edelmetalle (gold-edelmetalle.html).
+  Bereits verknüpft: Immobilienfinanzierung (immobilienfinanzierung.html), Geldanlage & Wertpapiere (geldanlage-wertpapiere.html), Gold & Edelmetalle (gold-edelmetalle.html).
 -->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <a href="#top" class="totop" aria-label="Nach oben"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4 10l6-6 6 6" fill="none" stroke="#173B35" stroke-width="2.4" stroke-linecap="square"/></svg></a>
@@ -499,11 +500,11 @@ form button.btn{align-self:flex-start;padding:13px 24px}
       <a href="#kontakt" class="cta gold nur-m">Erstgespräch</a>
       <nav class="nav nur-d" aria-label="Hauptmenü">
         <a href="#leistungen">Leistungen</a><a href="#ueber-mich">Über mich</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#veranstaltungen">Veranstaltungen</a><a href="karriere.html">Karriere</a>
-        <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddThemen">Beratungsthemen <span aria-hidden="true">▾</span></button><div class="ddp" id="ddThemen"><div><a href="#leistung-immobilienfinanzierung">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></div></div></div>
+        <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddThemen">Beratungsthemen <span aria-hidden="true">▾</span></button><div class="ddp" id="ddThemen"><div><a href="immobilienfinanzierung.html">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></div></div></div>
         <a href="#kontakt" class="cta gold">Kostenloses Erstgespräch anfragen</a>
       </nav>
     </div>
-    <nav class="tnav nur-m" aria-label="Beratungsthemen"><a href="#leistung-immobilienfinanzierung">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></nav>
+    <nav class="tnav nur-m" aria-label="Beratungsthemen"><a href="immobilienfinanzierung.html">Finanzierungen</a><a href="geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="#leistung-pension">Pensionsplanung</a><a href="#leistung-kindersparplan">Kindersparplan</a></nav>
   </header>
 
   <section class="hero">
@@ -556,7 +557,7 @@ form button.btn{align-self:flex-start;padding:13px 24px}
           <div class="lc">
             <p class="lt">Immobilienfinanzierung</p>
             <p>Ein Zuhause ist mehr als ein Kredit. Ich helfe Ihnen, den Weg zu Ihren eigenen vier Wänden mit Ruhe und einem guten Gefühl zu gehen.</p>
-            <!-- Landingpage „Finanzierungen“ --><a class="mehr" href="#kontakt" data-thema="Immobilienfinanzierung" aria-label="Erstgespräch anfragen: Immobilienfinanzierung">Erstgespräch anfragen <span aria-hidden="true">→</span></a>
+            <a class="mehr" href="immobilienfinanzierung.html" aria-label="Überblick ansehen: Immobilienfinanzierung">Überblick ansehen <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -891,7 +892,7 @@ var VERANSTALTUNGEN = [];
   if(sel) sel.addEventListener('change',label);
   document.querySelectorAll('[data-thema]').forEach(function(b){b.addEventListener('click',function(){if(sel){sel.value=b.getAttribute('data-thema');label();}});});
   /* Von einer Leistungsseite kommend (/?thema=geldanlage#kontakt) ist das Thema schon gewählt */
-  var themen={geldanlage:'Geldanlage & Wertpapiere',gold:'Gold & Edelmetalle'}, t=themen[new URLSearchParams(location.search).get('thema')];
+  var themen={immobilien:'Immobilienfinanzierung',geldanlage:'Geldanlage & Wertpapiere',gold:'Gold & Edelmetalle'}, t=themen[new URLSearchParams(location.search).get('thema')];
   if(sel&&t) sel.value=t;
   label();
 })();
