@@ -163,7 +163,7 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
 .lane.a{box-shadow:inset 0 6px 0 var(--mid)}
 .lane h3{font-size:clamp(20px,2.2vw,28px)}
 .lane h3 small{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldt);margin-bottom:6px}
-.scene{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;margin-top:22px}
+.scene{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:22px}
 .scene figure{display:flex;flex-direction:column;align-items:center;gap:8px}
 .scene figcaption{font-size:14px;font-weight:700;text-align:center;line-height:1.25}
 .house{width:100%;max-width:170px;height:150px}
@@ -360,7 +360,7 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
     <h3><small>Weg A</small>Klassisch abzahlen</h3>
     <div class="scene">
      <figure><svg class="house" viewBox="0 0 160 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><clipPath id="ha"><path d="M10 70 80 10l70 60v75H10z"/></clipPath></defs><g clip-path="url(#ha)"><rect x="0" y="0" width="160" height="150" fill="#ECE5D6"/><rect class="fill" data-house="a" x="0" y="8" width="160" height="139" fill="#2A524A" style="transform:scaleY(0.05)"/></g><path d="M10 70 80 10l70 60v75H10z" fill="none" stroke="#173B35" stroke-width="4"/><path d="M66 145v-38h28v38" fill="#F7F4EE" stroke="#173B35" stroke-width="3"/></svg><figcaption>Schon abbezahlt</figcaption></figure>
-     <figure><div class="depot" data-depot="a"><i></i><i></i><i></i><i></i><i></i><i></i><span>Hier entsteht kein Depot</span></div><figcaption>Eigenes Depot</figcaption></figure>
+     <figure><div class="depot" data-depot="a"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div><figcaption>In dieser Variante ist kein zusätzlicher Depotaufbau eingeplant.</figcaption></figure>
     </div>
     <div class="pay"><p class="lab">Ihr monatliches Geld</p><div class="bar" data-bar="a"><span class="k"></span><span class="d"></span></div></div>
     <p class="say" data-say="a" aria-live="polite">Sie zahlen von Anfang an die volle Rate: Zinsen und Rückzahlung.</p>
@@ -369,7 +369,7 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
     <h3><small>Weg B</small>Zahlen und investieren</h3>
     <div class="scene">
      <figure><svg class="house" viewBox="0 0 160 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><clipPath id="hb"><path d="M10 70 80 10l70 60v75H10z"/></clipPath></defs><g clip-path="url(#hb)"><rect x="0" y="0" width="160" height="150" fill="#ECE5D6"/><rect class="fill" data-house="b" x="0" y="8" width="160" height="139" fill="#2A524A" style="transform:scaleY(0)"/></g><path d="M10 70 80 10l70 60v75H10z" fill="none" stroke="#173B35" stroke-width="4"/><path d="M66 145v-38h28v38" fill="#F7F4EE" stroke="#173B35" stroke-width="3"/></svg><figcaption>Schon abbezahlt</figcaption></figure>
-     <figure><div class="depot" data-depot="b"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div><figcaption>Eigenes Depot</figcaption></figure>
+     <figure><div class="depot" data-depot="b"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div><figcaption>Möglicher Depotaufbau – abhängig von der Wertentwicklung.</figcaption></figure>
     </div>
     <div class="pay"><p class="lab">Ihr monatliches Geld</p><div class="bar" data-bar="b"><span class="k"></span><span class="d"></span></div></div>
     <p class="say" data-say="b" aria-live="polite">Sie zahlen zuerst nur die Zinsen oder wenig zurück. Ein Teil wird investiert.</p>
