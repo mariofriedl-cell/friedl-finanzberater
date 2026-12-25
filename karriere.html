@@ -57,6 +57,8 @@
 }
 </script>
 <script src="/consent.js" defer></script>
+<link rel="stylesheet" href="/seitenrahmen.css">
+<script src="/seitenrahmen.js" defer></script>
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-var-normal.woff2) format('woff2')}
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-var-italic.woff2) format('woff2')}
@@ -95,7 +97,6 @@ header.top{max-width:1280px;margin:0 auto;padding:24px var(--pad);display:flex;a
 .brand{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.2em;font-size:16px;white-space:nowrap}
 .brand img{height:54px;width:auto}
 .nav{display:flex;align-items:center;gap:26px;font-size:16px}.nav a:not(.btn):hover{color:var(--gold)}
-.tabs{display:none}
 
 /* Einstieg */
 .hero{position:relative}
@@ -232,10 +233,11 @@ footer{background:var(--tanne-d);color:#CFC6B6;font-size:13px;line-height:1.6}
 @media(max-width:1100px){
  .nav a:not(.btn){display:none}
  header.top{padding-bottom:14px}
- /* Reiter am Handy: auf allen Leistungsseiten gleich (Vorlage: immobilienfinanzierung.html) */
- .tabs{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:14px}
- .tabs a{flex:1 0 auto;text-align:center;text-decoration:none;background:#0F2B26;border:1px solid #C9A45C;font-size:12.5px;font-weight:700;line-height:1.2;padding:11px 3px;white-space:nowrap}
- @media (max-width:389px){.tabs{gap:4px}.tabs a{font-size:11.5px;padding:11px 2px;letter-spacing:-.01em}}
+ /* Handymenü mit drei Strichen: Aussehen und Verhalten in seitenrahmen.css/.js */
+ header.top{position:relative;z-index:30}
+ .nav{margin-left:auto}
+ .mf-burger{display:inline-flex}
+ .mf-tabs.open{display:block}
 }
 @media(max-width:900px){
  .hero-in,.story-in,.know,.quiz-layout,.faq-in,.contact-in,.seminar{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -250,7 +252,7 @@ footer{background:var(--tanne-d);color:#CFC6B6;font-size:13px;line-height:1.6}
  .sec{padding:44px 0}
  h1{font-size:37px}h2{font-size:28px}
  header.top{padding-top:16px;padding-bottom:14px;gap:10px}
- .brand{font-size:13px;gap:10px;letter-spacing:.16em}.brand img{height:42px}
+ .brand{font-size:13px;line-height:1.3;gap:10px;letter-spacing:.16em;white-space:normal}.brand img{height:42px}
  .nav .btn{min-height:44px;padding:10px 14px;font-size:14px}
  .hero-in{padding-top:14px;padding-bottom:74px;gap:0}
  .eyebrow{font-size:12px}
@@ -286,12 +288,14 @@ footer{background:var(--tanne-d);color:#CFC6B6;font-size:13px;line-height:1.6}
 }
 @media(max-width:380px){.brand span{display:none}.qz-nav{flex-wrap:wrap}.qz-nav .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(scripting:none) and (max-width:1100px){header.top{flex-wrap:wrap}.mf-burger{display:none}.mf-tabs{display:block;position:static;width:100%}}
 </style></head>
 <body><a class="skip" href="#inhalt">Zum Inhalt springen</a><span id="top"></span>
 <div class="dark hero">
 <header class="top"><a class="brand" href="/" aria-label="Mario Friedl – zur Startseite"><img src="logo-mf-gold.webp" width="218" height="162" alt="MF-Logo"><span>MARIO FRIEDL</span></a>
-<nav class="nav" aria-label="Hauptnavigation"><a href="/">Startseite</a><a href="#geschichte">Mein Einstieg</a><a href="#stufen">Dein Weg</a><a href="#karriere-check">Karriere-Check</a><a href="#faq">Fragen</a><a href="#veranstaltungen">Seminar</a><a class="btn btn-gold" href="#anfrage" data-open-form="infogespraech">Infogespräch</a></nav></header>
-<nav class="tabs wrap" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#geschichte">Mein Einstieg</a><a href="#stufen">Dein Weg</a><a href="#karriere-check">Check</a><a href="#faq">Fragen</a></nav>
+<nav class="nav" aria-label="Hauptnavigation"><a href="/">Startseite</a><a href="#geschichte">Mein Einstieg</a><a href="#stufen">Dein Weg</a><a href="#karriere-check">Karriere-Check</a><a href="#faq">Fragen</a><a href="#veranstaltungen">Seminar</a><a class="btn btn-gold" href="#anfrage" data-open-form="infogespraech">Infogespräch</a></nav>
+<button type="button" class="mf-burger" aria-label="Menü" aria-expanded="false" aria-controls="mfReiter"><i></i><i></i><i></i></button>
+<nav class="mf-tabs" id="mfReiter" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#geschichte">Mein Einstieg</a><a href="#stufen">Dein Weg</a><a href="#karriere-check">Check</a><a href="#faq">Fragen</a></nav></header>
 <section class="wrap hero-in">
 <div class="rise"><p class="eyebrow">Karriere in der Finanzbranche · Graz &amp; Steiermark</p>
 <h1>Neben deinem Job <em>etwas Eigenes</em> aufbauen.</h1>

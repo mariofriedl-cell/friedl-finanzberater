@@ -18,6 +18,18 @@
 .mf-tabs,.mf-kopf .mf-cta-m{display:none}
 .mf-kopf :focus-visible,.mf-fuss :focus-visible{outline:3px solid #C9A45C;outline-offset:3px}
 
+/* Handymenü: drei Striche (.mf-burger) öffnen die Reiter (.mf-tabs). Auch auf Startseite und Karriereseite, Verhalten in seitenrahmen.js */
+.mf-burger{display:none;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:46px;height:44px;padding:0;background:#0F2B26;border:1px solid #C9A45C;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mf-burger i{display:block;width:22px;height:2px;background:#C9A45C;transition:transform .2s,opacity .2s}
+.mf-burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mf-burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.mf-burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mf-burger:focus-visible{outline:3px solid #C9A45C;outline-offset:3px}
+.mf-tabs{position:absolute;left:0;right:0;top:100%;z-index:30;background:#0F2B26;border-top:3px solid #C9A45C;padding:6px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mf-tabs a{display:block;padding:13px 20px;color:#F7F4EE;font-size:16px;font-weight:700;line-height:1.4;text-decoration:none}
+.mf-tabs a+a{border-top:1px solid #2A524A}
+.mf-tabs a:hover{color:#C9A45C}
+
 .mf-fuss{background:#0F2B26;color:#CFC6B6;font-size:13px;line-height:1.6}
 .mf-fuss-in{max-width:1280px;margin:0 auto;padding:36px 40px 32px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:28px 6%}
 .mf-fuss img{display:block;width:130px;height:auto;margin-bottom:12px}
@@ -29,18 +41,19 @@
 
 @media(min-width:900px) and (max-width:1179px){.mf-nav{gap:10px 15px;font-size:14px}.mf-kopf .mf-cta{padding:12px 12px}}
 @media(max-width:899px){
- .mf-kopf{padding:16px 20px 14px;gap:14px 10px;flex-wrap:wrap}
- .mf-logo{gap:10px;font-size:13px;letter-spacing:.18em}.mf-logo img{height:42px}
+ .mf-kopf{padding:16px 20px 14px;gap:10px;flex-wrap:nowrap}
+ .mf-logo{gap:10px;font-size:13px;line-height:1.3;letter-spacing:.18em;white-space:normal}.mf-logo img{height:42px}
  .mf-nav{display:none}
- .mf-kopf .mf-cta-m{display:inline-flex;min-height:44px;padding:12px 14px;font-size:14px}
- .mf-tabs{display:flex;flex-wrap:wrap;gap:5px;width:100%}
- .mf-tabs a{flex:1 0 auto;text-align:center;background:#0F2B26;border:1px solid #C9A45C;font-size:12.5px;font-weight:700;line-height:1.2;padding:11px 3px;white-space:nowrap}
+ .mf-kopf .mf-cta-m{display:inline-flex;margin-left:auto;min-height:44px;padding:12px 14px;font-size:14px}
+ .mf-burger{display:inline-flex}
+ .mf-tabs.open{display:block}
  .mf-fuss{font-size:12px}
  .mf-fuss-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 20px;padding:26px 20px 76px}
  .mf-fuss-in>div{grid-column:1/-1}
  .mf-fuss img{width:104px}
  .mf-fuss nav a{padding:6px 0;font-size:13px}
 }
-@media(max-width:389px){.mf-tabs{gap:4px}.mf-tabs a{font-size:11.5px;padding:11px 2px;letter-spacing:-.01em}}
-@media(max-width:350px){.mf-logo{gap:8px;font-size:12px;letter-spacing:.1em}.mf-logo img{height:36px}.mf-kopf .mf-cta-m{padding:12px 10px;font-size:13px}.mf-tabs a{flex-basis:30%}}
-@media(prefers-reduced-motion:reduce){.mf-kopf .mf-cta{transition:none}}
+@media(max-width:350px){.mf-logo{gap:8px;font-size:12px;letter-spacing:.1em}.mf-logo img{height:36px}.mf-kopf .mf-cta-m{padding:12px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.mf-kopf .mf-cta,.mf-burger i{transition:none}}
+/* Ohne JavaScript bleiben die Reiter sichtbar */
+@media(scripting:none) and (max-width:899px){.mf-burger{display:none}.mf-tabs{display:block;position:static}.mf-kopf{flex-wrap:wrap}}
