@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
 <title>Finanzierungsangebot vergleichen in Graz | Mario Friedl</title>
-<meta name="description" content="Sie haben schon ein Kreditangebot Ihrer Hausbank? Mario Friedl vergleicht es vor der Unterschrift mit Angeboten weiterer Banken. In Graz und der Steiermark.">
+<meta name="description" content="Sie haben schon ein Kreditangebot Ihrer Hausbank? Mario Friedl vergleicht es mit Angeboten weiterer Banken und prüft auch Umschuldungen. In Graz und der Steiermark.">
 <link rel="canonical" href="https://finanzberater-friedl.info/finanzierungsvergleich.html">
 <meta property="og:title" content="Finanzierungsangebot vergleichen in Graz | Mario Friedl">
-<meta property="og:description" content="Sie haben schon ein Kreditangebot Ihrer Hausbank? Mario Friedl vergleicht es vor der Unterschrift mit Angeboten weiterer Banken. In Graz und der Steiermark.">
+<meta property="og:description" content="Sie haben schon ein Kreditangebot Ihrer Hausbank? Mario Friedl vergleicht es mit Angeboten weiterer Banken und prüft auch Umschuldungen. In Graz und der Steiermark.">
 <meta property="og:url" content="https://finanzberater-friedl.info/finanzierungsvergleich.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
@@ -28,7 +28,7 @@
    "@id": "https://finanzberater-friedl.info/finanzierungsvergleich.html",
    "url": "https://finanzberater-friedl.info/finanzierungsvergleich.html",
    "name": "Finanzierungsangebot vergleichen in Graz | Mario Friedl",
-   "description": "Sie haben schon ein Kreditangebot Ihrer Hausbank? Mario Friedl vergleicht es vor der Unterschrift mit Angeboten weiterer Banken. In Graz und der Steiermark.",
+   "description": "Sie haben schon ein Kreditangebot Ihrer Hausbank? Mario Friedl vergleicht es mit Angeboten weiterer Banken und prüft auch Umschuldungen. In Graz und der Steiermark.",
    "inLanguage": "de-AT",
    "about": {
     "@id": "https://finanzberater-friedl.info/finanzierungsvergleich.html#leistung"
@@ -128,6 +128,21 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
 .stairs i{flex:1;background:var(--next,var(--paper))}
 .stairs i:nth-child(1){height:12px}.stairs i:nth-child(2){height:24px}.stairs i:nth-child(3){height:36px}.stairs i:nth-child(4){height:48px}.stairs i:nth-child(5){height:60px}.stairs i:nth-child(6){height:72px}
 
+/* Zuhause */
+.feel{padding-top:64px;padding-bottom:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px 7%;align-items:start}
+.feel ul{list-style:none;grid-row:span 2}
+.feel li{border-top:2px solid var(--gold);padding:18px 0 22px;font-size:clamp(20px,2vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.feel li:nth-child(2){margin-left:8%}.feel li:nth-child(3){margin-left:16%}
+.feel p{color:var(--text);font-size:18px;max-width:32em}
+
+/* Umschuldung */
+.re{background:var(--soft)}
+.re .w{padding-top:52px;padding-bottom:52px;display:grid;grid-template-columns:1fr 1.2fr auto;gap:18px 5%;align-items:center}
+.re h2{font-size:clamp(26px,2.6vw,36px)}
+.re p{color:var(--text)}
+.re a{border:2px solid var(--green);font-weight:700;padding:12px 20px;text-align:center}
+.re a:hover{background:var(--green);color:var(--paper)}
+
 /* Vergleich */
 .cmp{padding-top:64px;padding-bottom:84px}
 .cmp .top2{display:grid;grid-template-columns:1fr 1fr;gap:24px 7%;align-items:end}
@@ -189,11 +204,13 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
 
 @media(max-width:900px){
  .w{padding-left:20px;padding-right:20px}
- .hero,.cmp .top2,.look,.life .w,.second,.faq,.contact .in{grid-template-columns:minmax(0,1fr)}
+ .hero,.cmp .top2,.look,.feel,.re .w,.life .w,.second,.faq,.contact .in{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:26px;padding-bottom:88px;gap:8px}
  .pic{max-width:560px}
  .stairs{height:42px}
  .stairs i:nth-child(1){height:7px}.stairs i:nth-child(2){height:14px}.stairs i:nth-child(3){height:21px}.stairs i:nth-child(4){height:28px}.stairs i:nth-child(5){height:35px}.stairs i:nth-child(6){height:42px}
+ .feel{padding-top:44px;padding-bottom:8px;gap:22px}
+ .re .w{padding-top:44px;padding-bottom:44px}
  .cmp{padding-top:44px;padding-bottom:56px}
  .life .w,.second{padding-top:56px;padding-bottom:56px}
  .faq{padding-top:52px;padding-bottom:44px}
@@ -202,7 +219,7 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
 }
 @media(max-width:600px){
  body{font-size:16px}
- h1{font-size:clamp(36px,10.6vw,44px)}
+ h1{font-size:clamp(35px,10.2vw,43px)}
  .hero .act .btn,.second .btn,.contact .act .btn{width:100%}
  .cmp p,.life .intro,.second .more,.contact p{font-size:17px}
  .steps{grid-template-columns:1fr;margin-top:32px}
@@ -232,26 +249,36 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
   </nav>
   <a class="mf-cta mf-cta-m" href="/?thema=immobilien#kontakt">Erstgespräch</a>
   <button type="button" class="mf-burger" aria-label="Menü" aria-expanded="false" aria-controls="mfReiter"><i></i><i></i><i></i></button>
-  <nav class="mf-tabs" id="mfReiter" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#vergleich">Der Vergleich</a><a href="#leben">Was wäre, wenn</a><a href="#zweite-art">Die zweite Art</a><a href="#fragen">Fragen</a></nav>
+  <nav class="mf-tabs" id="mfReiter" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#vergleich">Der Vergleich</a><a href="#umschuldung">Umschuldung</a><a href="#leben">Was wäre, wenn</a><a href="#zweite-art">Die zweite Art</a><a href="#fragen">Fragen</a></nav>
  </header>
  <main id="inhalt">
  <section class="w hero">
   <div>
-   <p class="kicker">Immobilienkredit: Bevor Sie unterschreiben</p>
-   <h1>Sie haben schon ein Kreditangebot? <em>Vergleichen wir es.</em></h1>
-   <p class="lead">Ihre Hausbank hat Ihnen ein Angebot gemacht. Ich hole für Sie weitere Angebote ein und lege sie daneben.</p>
-   <p class="txt">Vielleicht ist das erste schon das beste. Dann unterschreiben Sie es mit einem guten Gefühl.</p>
+   <p class="kicker">Immobilienkredit und Umschuldung</p>
+   <h1>Ein Zuhause fürs Leben. <em>Und ein Kredit, der dazu passt.</em></h1>
+   <p class="lead">Sie sehen sich schon dort wohnen. Das Angebot der Bank liegt am Tisch, und jetzt fehlt nur noch Ihre Unterschrift.</p>
+   <p class="txt">Nehmen Sie sich davor noch einen Moment. Ich hole weitere Angebote für Sie ein, damit Sie mit einem guten Gefühl unterschreiben. Und wenn Sie schon einen Kredit haben, schaue ich mir auch eine Umschuldung mit Ihnen an.</p>
    <div class="act"><a class="btn" href="/?thema=immobilien#kontakt">Mein Angebot vergleichen lassen</a><a class="line" href="#zweite-art">Es gibt auch eine zweite Art</a></div>
   </div>
   <div class="pic">
    <div class="blocks" aria-hidden="true"><i></i><i></i><i></i></div>
-   <img src="mario-friedl-gespraech-800.webp" alt="Mario Friedl im Beratungsgespräch" width="800" height="962" fetchpriority="high" style="object-position:50% 22%">
+   <img src="leistung-finanzierung-1200.webp" alt="Ein Paar plant zwischen Umzugskartons das neue Zuhause" width="1200" height="514" fetchpriority="high">
    <ul class="offers"><li>Angebot Ihrer Hausbank <span>liegt vor</span></li><li>Weitere Angebote <span>frage ich für Sie an</span></li></ul>
   </div>
  </section>
  </main>
  <div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
+
+<section class="w feel light" id="zuhause">
+ <h2>Es geht um viel mehr <em>als um einen Kredit.</em></h2>
+ <ul>
+  <li>Der erste Abend im eigenen Wohnzimmer.</li>
+  <li>Kinder, die durch den Garten laufen.</li>
+  <li>Ein Ort, an dem Sie ankommen.</li>
+ </ul>
+ <p>Dafür nehmen Sie viel Geld in die Hand, oft für 30 Jahre. Darum soll neben der Rate auch noch Platz für Urlaub, Familie und schöne Momente bleiben. <strong>Genau so schaue ich mir Ihr Angebot an.</strong></p>
+</section>
 
 <section class="w cmp light" id="vergleich">
  <div class="top2">
@@ -271,6 +298,14 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
    <div><dt>Früher zurückzahlen</dt><dd>Geht das, und was kostet es?</dd></div>
    <div><dt>Spielraum</dt><dd>Was ist möglich, wenn sich in Ihrem Leben etwas ändert?</dd></div>
   </dl>
+ </div>
+</section>
+
+<section class="re light" id="umschuldung">
+ <div class="w">
+  <h2>Sie zahlen schon <em>einen Kredit?</em></h2>
+  <p>Auch den schaue ich mir gerne an. Wir prüfen, ob eine Umschuldung Ihre monatliche Belastung verringern kann und was sie insgesamt kostet.</p>
+  <a href="/?thema=immobilien#kontakt">Umschuldung prüfen lassen</a>
  </div>
 </section>
 
@@ -299,8 +334,8 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
    <a class="btn" href="/?thema=immobilien#kontakt">Die zweite Art erklären lassen</a>
   </div>
   <ul class="kinds">
-   <li><h3>Die bekannte Art</h3><p>Sie zahlen von Anfang an Zinsen und Rückzahlung, bis der Kredit weg ist.</p></li>
-   <li><h3>Die zweite Art</h3><p>Sie zahlen zuerst nur die Zinsen oder wenig zurück. Ein Teil wird investiert. Wertpapiere schwanken, Verluste sind möglich. Wie das genau funktioniert, zeige ich Ihnen im Gespräch.</p></li>
+   <li><h3>Die bekannte Art</h3><p>Mit jeder Rate zahlen Sie Zinsen und einen Teil des Kredits zurück. Ihre Schulden werden so vom ersten Monat an kleiner.</p></li>
+   <li><h3>Die zweite Art</h3><p>In den ersten ein bis fünf Jahren zahlen Sie vor allem die Zinsen. Gleichzeitig bauen Sie sich in einem Wertpapierdepot Rücklagen auf. Wie lange Sie das machen möchten, besprechen wir gemeinsam.</p><p>Der Kredit wird in dieser Zeit kaum kleiner. Wertpapiere schwanken, auch Verluste sind möglich.</p><p><strong>Wie das im Detail aussieht, sehen Sie in meiner Beratung.</strong></p></li>
   </ul>
  </div>
 </section>
@@ -312,7 +347,6 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
    <details><summary>Was kostet der Vergleich?</summary><p>Das Erstgespräch ist kostenlos. Eine Provision erhalte ich erst, wenn ein Kredit zustande kommt. Sie ist im Kredit enthalten. Über Kosten und Vergütung informiere ich Sie vor dem Abschluss schriftlich.</p></details>
    <details><summary>Was brauchen Sie von mir?</summary><p>Am besten das Angebot Ihrer Bank und das ESIS-Merkblatt dazu. Das ist ein einheitliches Informationsblatt, mit dem sich Kreditangebote gut vergleichen lassen. Alles Weitere sage ich Ihnen im Gespräch.</p></details>
    <details><summary>Ich habe noch kein Angebot. Bin ich hier richtig?</summary><p>Ja. Dann frage ich gleich bei mehreren Banken für Sie an. Sie brauchen auch noch keine Immobilie.</p></details>
-   <details><summary>Ich habe schon unterschrieben. Ist es zu spät?</summary><p>Einen laufenden Kredit können wir trotzdem anschauen. Ich prüfe gerne, ob eine Umschuldung Ihre monatliche Belastung verringern kann und was sie insgesamt kostet.</p></details>
  </div>
 </section>
 
