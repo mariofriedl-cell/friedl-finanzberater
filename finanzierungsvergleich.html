@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action https://formspree.io; object-src 'none'; base-uri 'self'">
 <title>Finanzierungsangebot vergleichen in Graz | Mario Friedl</title>
 <meta name="description" content="Sie haben schon ein Kreditangebot Ihrer Hausbank? Mario Friedl vergleicht es mit Angeboten weiterer Banken und prüft auch Umschuldungen. In Graz und der Steiermark.">
 <link rel="canonical" href="https://finanzberater-friedl.info/finanzierungsvergleich.html">
@@ -202,6 +203,21 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
 .contact .act{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center}
 .contact .meta{font-size:15px;margin-top:18px}
 
+/* Formular */
+.contact .in{grid-template-columns:.85fr 1.15fr;align-items:start}
+form{display:flex;flex-direction:column;gap:14px;grid-row:span 2}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:var(--paper);border:0;border-radius:0;color:var(--green);font:inherit;font-size:16px;padding:12px;min-height:48px}
+.field textarea{resize:vertical;min-height:92px;display:block}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.contact .hint{font-size:14px;line-height:1.45;margin-top:6px;max-width:none}
+.contact .hint a{text-decoration:underline}
+.hp{position:absolute;left:-9999px}
+form .btn{border:0;cursor:pointer;align-self:flex-start;font-size:17px;min-height:52px}
+form .btn:disabled{opacity:.75;cursor:default}
+.status{display:none}.status.visible{display:block;background:var(--paper);color:var(--green);padding:16px 18px;font-weight:700}
+.status.error{border-left:6px solid #A54840}
+
 @media(max-width:900px){
  .w{padding-left:20px;padding-right:20px}
  .hero,.cmp .top2,.look,.feel,.re .w,.life .w,.second,.faq,.contact .in{grid-template-columns:minmax(0,1fr)}
@@ -216,6 +232,8 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
  .faq{padding-top:52px;padding-bottom:44px}
  .contact .in{padding-top:24px}
  .contact .in .frame{order:2}
+ form{grid-row:auto}
+ form .btn{width:100%}
 }
 @media(max-width:600px){
  body{font-size:16px}
@@ -245,9 +263,9 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
   <nav class="mf-nav" aria-label="Hauptmenü">
    <a href="/">Startseite</a><a href="/#ueber-mich">Über mich</a><a href="/#ablauf">Ablauf</a><a href="/#fragen">Fragen</a><a href="/#veranstaltungen">Veranstaltungen</a><a href="/karriere.html">Karriere</a>
    <div class="mf-dd"><button type="button" class="mf-ddb" aria-expanded="false" aria-controls="mfThemen">Beratungsthemen ▾</button><div class="mf-ddp" id="mfThemen"><div><a href="/immobilienfinanzierung.html">Immobilienfinanzierung</a><a href="/kredit-mit-plan.html">Privat- &amp; Konsumkredite</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></div></div></div>
-   <a class="mf-cta" href="/?thema=immobilien#kontakt">Kostenloses Erstgespräch anfragen</a>
+   <a class="mf-cta" href="#kontakt">Kostenloses Erstgespräch anfragen</a>
   </nav>
-  <a class="mf-cta mf-cta-m" href="/?thema=immobilien#kontakt">Erstgespräch</a>
+  <a class="mf-cta mf-cta-m" href="#kontakt">Erstgespräch</a>
   <button type="button" class="mf-burger" aria-label="Menü" aria-expanded="false" aria-controls="mfReiter"><i></i><i></i><i></i></button>
   <nav class="mf-tabs" id="mfReiter" aria-label="Seitenbereiche"><a href="/">Startseite</a><a href="#vergleich">Der Vergleich</a><a href="#umschuldung">Umschuldung</a><a href="#leben">Was wäre, wenn</a><a href="#zweite-art">Die zweite Art</a><a href="#fragen">Fragen</a></nav>
  </header>
@@ -258,7 +276,7 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
    <h1>Ein Zuhause fürs Leben. <em>Und ein Kredit, der dazu passt.</em></h1>
    <p class="lead">Sie sehen sich schon dort wohnen. Das Angebot der Bank liegt am Tisch, und jetzt fehlt nur noch Ihre Unterschrift.</p>
    <p class="txt">Nehmen Sie sich davor noch einen Moment. Ich hole weitere Angebote für Sie ein, damit Sie mit einem guten Gefühl unterschreiben. Und wenn Sie schon einen Kredit haben, schaue ich mir auch eine Umschuldung mit Ihnen an.</p>
-   <div class="act"><a class="btn" href="/?thema=immobilien#kontakt">Mein Angebot vergleichen lassen</a><a class="line" href="#zweite-art">Es gibt auch eine zweite Art</a></div>
+   <div class="act"><a class="btn" href="#kontakt" data-topic="Angebot vergleichen">Mein Angebot vergleichen lassen</a><a class="line" href="#zweite-art">Es gibt auch eine zweite Art</a></div>
   </div>
   <div class="pic">
    <div class="blocks" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -305,7 +323,7 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
  <div class="w">
   <h2>Sie zahlen schon <em>einen Kredit?</em></h2>
   <p>Auch den schaue ich mir gerne an. Wir prüfen, ob eine Umschuldung Ihre monatliche Belastung verringern kann und was sie insgesamt kostet.</p>
-  <a href="/?thema=immobilien#kontakt">Umschuldung prüfen lassen</a>
+  <a href="#kontakt" data-topic="Umschuldung prüfen">Umschuldung prüfen lassen</a>
  </div>
 </section>
 
@@ -331,7 +349,7 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
   <div>
    <h2>Es gibt eine zweite Art zu finanzieren. <em>Kennen Sie die schon?</em></h2>
    <p class="more">Viele haben davon noch nie gehört. Sie passt nicht für jeden, und sie ist nicht von vornherein die bessere. Anhören kostet nichts.</p>
-   <a class="btn" href="/?thema=immobilien#kontakt">Die zweite Art erklären lassen</a>
+   <a class="btn" href="#kontakt" data-topic="Zweite Art der Finanzierung">Die zweite Art erklären lassen</a>
   </div>
   <ul class="kinds">
    <li><h3>Die bekannte Art</h3><p>Mit jeder Rate zahlen Sie Zinsen und einen Teil des Kredits zurück. Ihre Schulden werden so vom ersten Monat an kleiner.</p></li>
@@ -354,13 +372,25 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
  <div class="top" aria-hidden="true"><div class="stairs"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
  <div class="dark">
   <div class="w in">
-   <div class="frame"><img src="mario-friedl-schreibtisch-900.webp" alt="Mario Friedl an seinem Schreibtisch" width="900" height="1083" loading="lazy"></div>
-   <div>
+   <div class="c-info">
     <h2>Zeigen Sie mir Ihr Angebot. <em>Dann schauen wir weiter.</em></h2>
     <p>Sie müssen nichts abschließen. Nach dem Gespräch wissen Sie, worauf es bei Ihrem Angebot ankommt und ob sich ein Vergleich lohnt.</p>
-    <div class="act"><a class="btn" href="/?thema=immobilien#kontakt">Kostenloses Erstgespräch anfragen</a><a href="tel:+436605256328"><strong>+43 660 5256328</strong></a></div>
+    <p>Lieber telefonisch? <a href="tel:+436605256328"><strong>+43 660 5256328</strong></a></p>
     <p class="meta">60 bis 90 Minuten · im Büro in der Herrgottwiesgasse 119/1, 8020 Graz, telefonisch oder per Video<br>Ob und zu welchen Bedingungen finanziert wird, entscheidet die Bank.</p>
    </div>
+   <form id="contactForm" tabindex="-1" aria-labelledby="form-title" action="https://formspree.io/f/mdagqzag" method="POST" novalidate>
+    <div><h3 id="form-title">Kostenloses Erstgespräch anfragen</h3><p class="hint">Felder mit * sind Pflichtfelder.</p></div>
+    <div class="field"><label for="name">Ihr Name *</label><input id="name" name="name" autocomplete="name" required aria-required="true" maxlength="120"></div>
+    <div class="field"><label for="email">Ihre E-Mail *</label><input id="email" name="email" type="email" autocomplete="email" required aria-required="true" maxlength="250" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.at"></div>
+    <div class="field"><label for="phone">Telefon (optional)</label><input id="phone" name="telefon" type="tel" autocomplete="tel" maxlength="60"></div>
+    <div class="field"><label for="topic">Worum geht es? (optional)</label><select name="thema" id="topic"><option value="">Bitte wählen …</option><option>Angebot vergleichen</option><option>Neue Finanzierung</option><option>Umschuldung prüfen</option><option>Zweite Art der Finanzierung</option><option>Anderes Anliegen</option></select></div>
+    <div class="field"><label for="message">Nachricht (optional)</label><textarea name="nachricht" id="message" rows="3" maxlength="1200" aria-describedby="message-hint"></textarea><p class="hint" id="message-hint">Bitte keine Kontonummern, Vertragsdaten oder sonstigen sensiblen Finanzdaten angeben.</p></div>
+    <input type="hidden" name="_subject" value="Neue Anfrage: Finanzierungsvergleich – finanzberater-friedl.info"><input type="hidden" name="herkunftsseite" value="finanzierungsvergleich"><div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <p class="hint">Ich verwende Ihre Angaben zur Bearbeitung Ihrer Anfrage und zur Kontaktaufnahme. Zur technischen Übermittlung nutze ich Formspree (USA). Mehr dazu in der <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+    <button class="btn" id="submit" type="submit">Erstgespräch anfragen</button>
+    <div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div>
+   </form>
+   <div class="frame"><img src="mario-friedl-schreibtisch-900.webp" alt="Mario Friedl an seinem Schreibtisch" width="900" height="1083" loading="lazy"></div>
   </div>
  </div>
 </section>
@@ -374,8 +404,35 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
    <p>© 2026 Mario Friedl · Partner der EQUALITY EH GmbH · FN 462897 g · Haftungsdach: TopTen / FiNUM.Private Finance AG</p>
   </div>
   <nav aria-label="Beratungsthemen"><b>Beratungsthemen</b><a href="/immobilienfinanzierung.html">Immobilienfinanzierung</a><a href="/kredit-mit-plan.html">Privat- &amp; Konsumkredite</a><a href="/geldanlage-wertpapiere.html">Geldanlage &amp; Wertpapiere</a><a href="/gold-edelmetalle.html">Gold &amp; Edelmetalle</a><a href="/pensionsplanung.html">Pensionsplanung</a><a href="/kindersparplan.html">Kindersparplan</a></nav>
-  <nav aria-label="Kontakt und Rechtliches"><b>Kontakt &amp; Rechtliches</b><a href="/">Startseite</a><a href="/?thema=immobilien#kontakt">Kontakt</a><a href="/#fragen">Häufige Fragen</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
+  <nav aria-label="Kontakt und Rechtliches"><b>Kontakt &amp; Rechtliches</b><a href="/">Startseite</a><a href="#kontakt">Kontakt</a><a href="/#fragen">Häufige Fragen</a><a href="mailto:mario.friedl@equality-co.at">E-Mail schreiben</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-einstellungen" data-mf-cookie-settings>Cookie-Einstellungen</a><a href="https://www.fma.gv.at/finanzdienstleister/wertpapierdienstleister/abfrage-vgv-und-wpv/" target="_blank" rel="noopener">FMA-Vermittlerliste ↗</a></nav>
  </div>
 </footer>
+<script>
+/* Kontaktformular: gleicher Ablauf wie auf kredit-mit-plan.html */
+(function(){
+ var form=document.getElementById('contactForm'),topic=document.getElementById('topic'),box=document.getElementById('status'),submit=document.getElementById('submit');
+ var sending=false,sent=false;
+ document.addEventListener('click',function(e){var t=e.target.closest('[data-topic]');if(t)topic.value=t.getAttribute('data-topic');});
+ function show(text,error){box.textContent=text;box.className='status visible'+(error?' error':'');box.focus();}
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(sending||sent||!form.reportValidity()||form.elements._gotcha.value)return;
+  sending=true;submit.disabled=true;submit.setAttribute('aria-busy','true');submit.textContent='Wird gesendet …';
+  var data=new FormData(form);if(!data.get('thema'))data.set('thema','Finanzierungsvergleich: kein Anliegen gewählt');
+  var controller=new AbortController(),timeout=setTimeout(function(){controller.abort();},12000);
+  try{
+   var response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});
+   var result=null;try{result=await response.json();}catch(e){}
+   /* Erfolg erst nach bestätigter Annahme durch Formspree (HTTP 2xx und ok:true) */
+   if(!response.ok||!result||result.ok!==true)throw new Error('Anfrage nicht bestätigt');
+   sent=true;form.reset();submit.textContent='Anfrage gesendet';
+   show('Vielen Dank für Ihre Anfrage. Ich melde mich innerhalb von 24 Stunden an Werktagen persönlich bei Ihnen.');
+   /* nur mit Statistik-Einwilligung (consent.js), ohne Formularinhalte */
+   try{if(window.mfConsent&&window.mfConsent.track)window.mfConsent.track('generate_lead',{lead_source:'finanzierungsvergleich'});}catch(e){}
+  }catch(error){show('Die Zustellung konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es gleich noch einmal oder rufen Sie mich direkt an: +43 660 5256328, oder schreiben Sie mir an mario.friedl@equality-co.at.',true);}
+  finally{clearTimeout(timeout);sending=false;submit.removeAttribute('aria-busy');if(!sent){submit.disabled=false;submit.textContent='Erstgespräch anfragen';}}
+ });
+})();
+</script>
 </body>
 </html>
