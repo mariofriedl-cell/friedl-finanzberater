@@ -129,13 +129,6 @@ em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-s
 .stairs i{flex:1;background:var(--next,var(--paper))}
 .stairs i:nth-child(1){height:12px}.stairs i:nth-child(2){height:24px}.stairs i:nth-child(3){height:36px}.stairs i:nth-child(4){height:48px}.stairs i:nth-child(5){height:60px}.stairs i:nth-child(6){height:72px}
 
-/* Zuhause */
-.feel{padding-top:64px;padding-bottom:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px 7%;align-items:start}
-.feel ul{list-style:none;grid-row:span 2}
-.feel li{border-top:2px solid var(--gold);padding:18px 0 22px;font-size:clamp(20px,2vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.feel li:nth-child(2){margin-left:8%}.feel li:nth-child(3){margin-left:16%}
-.feel p{color:var(--text);font-size:18px;max-width:32em}
-
 /* Umschuldung */
 .re{background:var(--soft)}
 .re .w{padding-top:52px;padding-bottom:52px;display:grid;grid-template-columns:1fr 1.2fr auto;gap:18px 5%;align-items:center}
@@ -220,12 +213,11 @@ form .btn:disabled{opacity:.75;cursor:default}
 
 @media(max-width:900px){
  .w{padding-left:20px;padding-right:20px}
- .hero,.cmp .top2,.look,.feel,.re .w,.life .w,.second,.faq,.contact .in{grid-template-columns:minmax(0,1fr)}
+ .hero,.cmp .top2,.look,.re .w,.life .w,.second,.faq,.contact .in{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:26px;padding-bottom:88px;gap:8px}
  .pic{max-width:560px}
  .stairs{height:42px}
  .stairs i:nth-child(1){height:7px}.stairs i:nth-child(2){height:14px}.stairs i:nth-child(3){height:21px}.stairs i:nth-child(4){height:28px}.stairs i:nth-child(5){height:35px}.stairs i:nth-child(6){height:42px}
- .feel{padding-top:44px;padding-bottom:8px;gap:22px}
  .re .w{padding-top:44px;padding-bottom:44px}
  .cmp{padding-top:44px;padding-bottom:56px}
  .life .w,.second{padding-top:56px;padding-bottom:56px}
@@ -272,31 +264,21 @@ form .btn:disabled{opacity:.75;cursor:default}
  <main id="inhalt">
  <section class="w hero">
   <div>
-   <p class="kicker">Immobilienkredit und Umschuldung</p>
-   <h1>Ein Zuhause fürs Leben. <em>Und ein Kredit, der dazu passt.</em></h1>
-   <p class="lead">Sie sehen sich schon dort wohnen. Das Angebot der Bank liegt am Tisch, und jetzt fehlt nur noch Ihre Unterschrift.</p>
-   <p class="txt">Nehmen Sie sich davor noch einen Moment. Ich hole weitere Angebote für Sie ein, damit Sie mit einem guten Gefühl unterschreiben. Und wenn Sie schon einen Kredit haben, schaue ich mir auch eine Umschuldung mit Ihnen an.</p>
+   <p class="kicker">Immobilienkredit: Bevor Sie unterschreiben</p>
+   <h1>Sie haben schon ein Kreditangebot? <em>Vergleichen wir es.</em></h1>
+   <p class="lead">Ihre Hausbank hat Ihnen ein Angebot gemacht. Ich hole für Sie weitere Angebote ein und lege sie daneben.</p>
+   <p class="txt">Vielleicht ist das erste schon das beste. Dann unterschreiben Sie es mit einem guten Gefühl.</p>
    <div class="act"><a class="btn" href="#kontakt" data-topic="Angebot vergleichen">Mein Angebot vergleichen lassen</a><a class="line" href="#zweite-art">Es gibt auch eine zweite Art</a></div>
   </div>
   <div class="pic">
    <div class="blocks" aria-hidden="true"><i></i><i></i><i></i></div>
-   <img src="leistung-finanzierung-1200.webp" alt="Ein Paar plant zwischen Umzugskartons das neue Zuhause" width="1200" height="514" fetchpriority="high">
+   <img src="mario-friedl-gespraech-800.webp" alt="Mario Friedl im Beratungsgespräch" width="800" height="962" fetchpriority="high" style="object-position:50% 22%">
    <ul class="offers"><li>Angebot Ihrer Hausbank <span>liegt vor</span></li><li>Weitere Angebote <span>frage ich für Sie an</span></li></ul>
   </div>
  </section>
  </main>
  <div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
-
-<section class="w feel light" id="zuhause">
- <h2>Es geht um viel mehr <em>als um einen Kredit.</em></h2>
- <ul>
-  <li>Der erste Abend im eigenen Wohnzimmer.</li>
-  <li>Kinder, die durch den Garten laufen.</li>
-  <li>Ein Ort, an dem Sie ankommen.</li>
- </ul>
- <p>Dafür nehmen Sie viel Geld in die Hand, oft für 30 Jahre. Darum soll neben der Rate auch noch Platz für Urlaub, Familie und schöne Momente bleiben. <strong>Genau so schaue ich mir Ihr Angebot an.</strong></p>
-</section>
 
 <section class="w cmp light" id="vergleich">
  <div class="top2">
