@@ -175,9 +175,10 @@ details .ask{margin:0 22px 22px;padding:14px 18px;background:var(--green);color:
 .second h2{font-size:clamp(32px,4vw,56px)}
 .kinds{list-style:none}
 .kinds li{padding:24px 28px 26px}
-.kinds li:first-child{background:var(--mid);margin-right:15%}
-.kinds li:last-child{background:var(--gold);color:var(--green)}
-.kinds p{margin-top:8px}
+.kinds li:first-child{background:var(--mid);color:var(--paper)}
+.kinds li:nth-child(2){background:var(--gold);color:var(--green)}
+.kinds p{font-size:clamp(19px,1.7vw,22px);line-height:1.3;margin-top:10px}
+.kinds b{display:inline-block;min-width:5.2em;font-size:1.25em;letter-spacing:-.02em}
 .second .more{color:var(--light);font-size:18px;margin-top:20px;max-width:32em}
 .second .btn{margin-top:28px}
 
@@ -238,7 +239,7 @@ form .btn:disabled{opacity:.75;cursor:default}
  .look{margin-top:40px}.look dl{grid-template-columns:1fr}
  summary{font-size:18px;padding:14px 18px}
  details p{padding:0 18px 16px}details .ask{margin:0 18px 18px}
- .kinds li{padding:20px}.kinds li:first-child{margin-right:10%}
+ .kinds li{padding:20px}
  .second{gap:0}.second>div{display:contents}.second .kinds{order:1;margin-top:28px}.second .btn{order:2;margin-top:24px}
  .offers{margin-left:0}
  .frame{margin-right:14px}
@@ -330,12 +331,13 @@ form .btn:disabled{opacity:.75;cursor:default}
  <div class="w second">
   <div>
    <h2>Es gibt eine zweite Art zu finanzieren. <em>Kennen Sie die schon?</em></h2>
-   <p class="more">Viele haben davon noch nie gehört. Sie passt nicht für jeden, und sie ist nicht von vornherein die bessere. Anhören kostet nichts.</p>
+   <p class="more">Angenommen, Sie zahlen 1.500 Euro im Monat. Diesen Betrag zahlen Sie bei beiden Varianten. Nur bei der zweiten sparen Sie dabei etwas an.</p>
+   <p class="more"><strong>Wie das im Detail aussieht, erfahren Sie in meiner Beratung.</strong></p>
    <a class="btn" href="#kontakt" data-topic="Zweite Art der Finanzierung">Die zweite Art erklären lassen</a>
   </div>
   <ul class="kinds">
-   <li><h3>Die bekannte Art</h3><p>Mit jeder Rate zahlen Sie Zinsen und einen Teil des Kredits zurück. Ihre Schulden werden so vom ersten Monat an kleiner.</p></li>
-   <li><h3>Die zweite Art</h3><p>In den ersten ein bis fünf Jahren zahlen Sie vor allem die Zinsen. Gleichzeitig bauen Sie sich in einem Wertpapierdepot Rücklagen auf. Wie lange Sie das machen möchten, besprechen wir gemeinsam.</p><p>Der Kredit wird in dieser Zeit kaum kleiner. Wertpapiere schwanken, auch Verluste sind möglich.</p><p><strong>Wie das im Detail aussieht, sehen Sie in meiner Beratung.</strong></p></li>
+   <li><h3>Variante 1</h3><p><b>1.500 Euro</b> an die Bank</p></li>
+   <li><h3>Variante 2</h3><p><b>1.000 Euro</b> an die Bank</p><p><b>500 Euro</b> werden angespart</p></li>
   </ul>
  </div>
 </section>
