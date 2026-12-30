@@ -311,19 +311,19 @@ address{font-style:normal;font-size:15px;line-height:1.75;overflow-wrap:anywhere
   <div class="head"><h2>Was bleibt. <em>Was fehlt.</em></h2><p class="txt">Drei Angaben, und Sie sehen, wie viel Ihnen später im Monat fehlen könnte.</p></div>
   <div class="calc">
    <div class="in">
-    <div class="f"><label for="p">Meine Pension pro Monat, netto (€)</label><input id="p" type="number" inputmode="numeric" min="0" step="50" value="1800"></div>
-    <div class="f"><label for="b">So viel möchte ich zum Leben haben (€)</label><input id="b" type="number" inputmode="numeric" min="0" step="50" value="2200"></div>
+    <div class="f"><label for="p">Meine Pension, netto (€), 14× im Jahr</label><input id="p" type="number" inputmode="numeric" min="0" step="50" value="1800"></div>
+    <div class="f"><label for="b">So viel möchte ich jeden Monat zum Leben haben (€)</label><input id="b" type="number" inputmode="numeric" min="0" step="50" value="2200"></div>
     <div class="f"><label for="y">So lange dauert es bis zur Pension <output id="yo">25 Jahre</output></label><input id="y" type="range" min="0" max="45" value="25"></div>
-    <p class="note">Tragen Sie die Beträge so ein, wie Sie sie heute empfinden. Die Teuerung rechnet der Rechner dazu.</p>
+    <p class="note">Die 14 Auszahlungen rechnet der Rechner auf 12 Monate um. Tragen Sie die Beträge so ein, wie Sie sie heute empfinden. Die Teuerung rechnet der Rechner dazu.</p>
    </div>
    <div class="then" aria-live="polite">
     <p class="lab" id="th">In 25 Jahren fehlen Ihnen jeden Monat</p>
-    <b class="main" id="fz">742 €</b>
-    <p id="he">Heute wären es 400 €. Der Rest kommt durch die Teuerung dazu.</p>
-    <p class="total">Auf 20 Jahre Pension sind das rund <strong id="to">178.000 €</strong>.</p>
+    <b class="main" id="fz">185 €</b>
+    <p id="he">Heute wären es 100 €. Der Rest kommt durch die Teuerung dazu.</p>
+    <p class="total">Auf 20 Jahre Pension sind das rund <strong id="to">44.000 €</strong>.</p>
    </div>
   </div>
-  <p class="calc-foot">Vereinfachtes Beispiel mit 2,5 % Teuerung pro Jahr, keine Pensionsberechnung. Annahme: Ihre Pension ist in heutiger Kaufkraft angegeben. Ohne 13. und 14. Pension, Zinsen und Steueränderungen.</p>
+  <p class="calc-foot">Vereinfachtes Beispiel mit 2,5 % Teuerung pro Jahr, keine Pensionsberechnung. Annahme: Ihre Pension ist in heutiger Kaufkraft angegeben. Die 13. und 14. Pension sind eingerechnet (14 gleich hohe Nettobeträge, auf 12 Monate verteilt). Ohne Zinsen und Steueränderungen.</p>
   <div class="konto"><p><b>Wie hoch wird Ihre Pension?</b> Das zeigt Ihnen Ihr Pensionskonto. Wir können es gemeinsam anschauen.</p><a class="ul" href="https://www.pv.at/web/pension/pensionshoehe" target="_blank" rel="noopener">Zur Pensionsversicherung ↗</a></div>
  </div>
 </section>
@@ -428,7 +428,7 @@ var $=function(i){return document.getElementById(i)};
 function eur(n){return Math.round(n).toLocaleString('de-DE')+' €'}
 function val(i){return Math.min(100000,Math.max(0,Number($(i).value)||0))}
 function calc(){
- var p=val('p'),b=val('b'),y=val('y'),f=Math.pow(1.025,y),gap=Math.max(0,b-p),j=y+(y===1?' Jahr':' Jahre');
+ var p=val('p'),b=val('b'),y=val('y'),f=Math.pow(1.025,y),gap=Math.max(0,Math.round(b-p*14/12)),j=y+(y===1?' Jahr':' Jahre');
  $('yo').textContent=j;
  $('th').textContent=gap===0?'Nach diesen Angaben fehlt Ihnen':y===0?'Ihnen fehlen jeden Monat':'In '+y+(y===1?' Jahr':' Jahren')+' fehlen Ihnen jeden Monat';
  $('fz').textContent=eur(gap*f);
